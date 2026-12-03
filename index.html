@@ -2859,7 +2859,7 @@ function normalizeDateInput(val) {
 function normalizeUrl(url) {
   const s = String(url || '').trim();
   if (!s) return '';
-  if (/^https?:\/\//i.test(s)) return s;
+  if (/^(https?:\/\/|\.?\/)/i.test(s)) return s;
   return `https://${s}`;
 }
 
@@ -4753,10 +4753,17 @@ function renderDocumentsTab(documents, courses, isAdmin) {
                         ${ICONS.book} Xem nội dung
                       </button>
                     ` : ''}
-                    ${d.url ? `
-                      <a class="btn btn-primary btn-xs" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">
-                        ${ICONS.external} ${d.content ? 'Mở Drive' : 'Mở liên kết'}
+                    ${d.downloadUrl ? `
+                      <a class="btn btn-primary btn-xs" href="${escapeHtml(normalizeUrl(d.downloadUrl))}" download="${escapeHtml(d.fileName || '')}">
+                        ${ICONS.download} Tải về${d.fileSize ? ` (${escapeHtml(d.fileSize)})` : ''}
                       </a>
+                    ` : ''}
+                    ${d.url ? `
+                      <a class="btn ${d.downloadUrl ? 'btn-soft' : 'btn-primary'} btn-xs" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">
+                        ${ICONS.external} Mở liên kết
+                      </a>
+                    ` : ''}
+                    ${(d.downloadUrl || d.url) ? `
                       <button type="button" class="btn btn-outline btn-xs" data-copy-doc="${escapeHtml(d.id)}" title="Copy link gửi Zalo">
                         ${ICONS.copy}
                       </button>
@@ -4817,7 +4824,10 @@ function bindDocumentHandlers(container, documents, courses) {
     btn.addEventListener('click', async () => {
       const d = documents.find((x) => x.id === btn.dataset.copyDoc);
       if (!d) return;
-      const txt = `📂 TÀI LIỆU LỚP N1 (QLKT 32B): ${d.title}\n• Phân loại: ${d.category}\n• Ghi chú: ${d.description || '—'}\n🔗 Link truy cập: ${normalizeUrl(d.url)}`;
+      const targetLink = d.downloadUrl
+        ? new URL(normalizeUrl(d.downloadUrl), window.location.href).href
+        : normalizeUrl(d.url);
+      const txt = `📂 TÀI LIỆU LỚP N1 (QLKT 32B): ${d.title}\n• Phân loại: ${d.category}\n• Ghi chú: ${d.description || '—'}\n🔗 Link tải / truy cập: ${targetLink}`;
       await copyToClipboard(txt);
       showToast(`Đã copy link tài liệu "${d.title}" gửi Zalo!`, 'success');
     });
@@ -4875,14 +4885,18 @@ function openDocumentReaderModal(d) {
       </div>
     `,
     footerHtml: `
-      ${d.url ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">${ICONS.external} Mở kho Google Drive</a>` : ''}
+      ${d.downloadUrl ? `<a class="btn btn-gold btn-sm" href="${escapeHtml(normalizeUrl(d.downloadUrl))}" download="${escapeHtml(d.fileName || '')}">${ICONS.download} Tải slide gốc${d.fileSize ? ` (${escapeHtml(d.fileSize)})` : ''}</a>` : ''}
+      ${d.url ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">${ICONS.external} Mở liên kết</a>` : ''}
       <button type="button" class="btn btn-zalo btn-sm" id="btnCopyDocContent">${ICONS.copy} Copy tóm tắt gửi Zalo</button>
       <button type="button" class="btn btn-primary btn-sm" id="btnCloseDocReader">Đóng</button>
     `,
     onOpen: (_, footer) => {
       footer.querySelector('#btnCloseDocReader')?.addEventListener('click', closeModal);
       footer.querySelector('#btnCopyDocContent')?.addEventListener('click', async () => {
-        const plain = `📘 ${d.title.toUpperCase()}\n\n${d.content}${d.url ? `\n\n🔗 Kho Drive tài liệu: ${normalizeUrl(d.url)}` : ''}`;
+        const shareUrl = d.downloadUrl
+          ? new URL(normalizeUrl(d.downloadUrl), window.location.href).href
+          : (d.url ? normalizeUrl(d.url) : '');
+        const plain = `📘 ${d.title.toUpperCase()}\n\n${d.content}${shareUrl ? `\n\n🔗 Tải slide gốc: ${shareUrl}` : ''}`;
         await copyToClipboard(plain);
         showToast('Đã copy nội dung bài giảng gửi Zalo!', 'success');
       });
