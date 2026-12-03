@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Cổng Thông Tin Lớp N1 - Cao học QLKT 32B (TMU)</title>
   <meta name="description" content="Cổng thông tin quản lý lớp học, danh bạ kết nối, lịch sinh nhật, sự kiện giao lưu và thời khóa biểu học tập của Lớp N1 - Cao học Quản lý Kinh tế 32B (Trường Đại học Thương mại)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2868,11 +2871,12 @@ function showToast(message, type = 'info') {
 
 
 // === js/store.js ===
-// Reactive Store with JSON seed loading + LocalStorage persistence
+// Reactive Store with Cache-Bypassing Live JSON Sync + Smart LocalStorage Overlay
 
-const STORAGE_KEY_DATA = 'tmu_n1_32b_portal_data_v9';
-const STORAGE_KEY_STUDENTS = 'tmu_n1_32b_students_v6';
+const STORAGE_KEY_DATA = 'tmu_n1_32b_portal_data_live';
+const STORAGE_KEY_STUDENTS = 'tmu_n1_32b_students_live';
 const STORAGE_KEY_ADMIN = 'tmu_n1_32b_is_admin_v2';
+const STORAGE_KEY_SERVER_SIG = 'tmu_n1_32b_server_sig';
 
 function normalizeStudentRecord(s, idx = 0) {
   const rawHobbies = s.soThich ?? s.hobbies ?? [];
@@ -2924,25 +2928,52 @@ class PortalStore {
     }
   }
 
+  async _fetchLiveJson(paths) {
+    const bust = `t=${Date.now()}`;
+    let lastErr;
+    for (const p of paths) {
+      try {
+        const sep = p.includes('?') ? '&' : '?';
+        const r = await fetch(`${p}${sep}${bust}`, { cache: 'no-store' });
+        if (r.ok) return await r.json();
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr || new Error('Không thể tải dữ liệu JSON');
+  }
+
   async init() {
-    const savedStudents = this._readJSON(STORAGE_KEY_STUDENTS);
-    const savedData = this._readJSON(STORAGE_KEY_DATA);
     this.isAdmin = sessionStorage.getItem(STORAGE_KEY_ADMIN) === 'true';
 
-    const fetchJsonWithFallback = async (paths) => {
-      let lastErr;
-      for (const p of paths) {
-        try {
-          const r = await fetch(p, { cache: 'no-store' });
-          if (r.ok) return await r.json();
-        } catch (e) { lastErr = e; }
-      }
-      throw lastErr || new Error('Không tìm thấy file dữ liệu JSON');
-    };
+    // Always fetch the latest server JSON with timestamp cache-buster
     const [seedStudents, seedData] = await Promise.all([
-      fetchJsonWithFallback(['./data/students.json', './students.json']),
-      fetchJsonWithFallback(['./data/portal-data.json', './portal-data.json'])
+      this._fetchLiveJson(['./data/students.json', './students.json']),
+      this._fetchLiveJson(['./data/portal-data.json', './portal-data.json'])
     ]);
+
+    // Compute lightweight fingerprint of server data so any server update automatically invalidates stale localStorage!
+    const serverSig = JSON.stringify({
+      sLen: seedStudents.length,
+      sHash: seedStudents.map((s) => `${s.mhv}:${s.sdt || ''}:${(s.soThich || []).length}`).join('|'),
+      dVer: seedData?.meta?.dataVersion || '',
+      docs: (seedData?.documents || []).map((d) => d.id).join(','),
+      courses: (seedData?.courses || []).map((c) => `${c.code}:${(c.sessions || []).length}`).join(','),
+      anns: (seedData?.announcements || []).map((a) => a.id).join(',')
+    });
+
+    const prevSig = localStorage.getItem(STORAGE_KEY_SERVER_SIG);
+    const serverChanged = prevSig !== serverSig;
+
+    if (serverChanged) {
+      // Server JSON was updated -> clear stale local overrides so everyone sees fresh data immediately!
+      localStorage.removeItem(STORAGE_KEY_STUDENTS);
+      localStorage.removeItem(STORAGE_KEY_DATA);
+      localStorage.setItem(STORAGE_KEY_SERVER_SIG, serverSig);
+    }
+
+    const savedStudents = serverChanged ? null : this._readJSON(STORAGE_KEY_STUDENTS);
+    const savedData = serverChanged ? null : this._readJSON(STORAGE_KEY_DATA);
 
     const rawStudents = Array.isArray(savedStudents) && savedStudents.length ? savedStudents : seedStudents;
     this.students = rawStudents.map((s, idx) => normalizeStudentRecord(s, idx));
@@ -3006,6 +3037,7 @@ class PortalStore {
   async resetToSeed() {
     localStorage.removeItem(STORAGE_KEY_STUDENTS);
     localStorage.removeItem(STORAGE_KEY_DATA);
+    localStorage.removeItem(STORAGE_KEY_SERVER_SIG);
     await this.init();
   }
 
