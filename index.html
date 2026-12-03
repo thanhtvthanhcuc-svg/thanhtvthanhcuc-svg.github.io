@@ -1767,6 +1767,118 @@ svg {
   }
 }
 
+/* Dashboard Smart Class-Day Reminder Card */
+.class-reminder-card {
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  border: 1.5px solid #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 68%, #eff6ff 100%);
+  box-shadow: 0 8px 24px -10px rgba(217, 119, 6, 0.22);
+}
+.class-reminder-card.is-tomorrow {
+  border-color: #93c5fd;
+  background: linear-gradient(135deg, #eff6ff 0%, #ffffff 75%);
+  box-shadow: 0 6px 20px -10px rgba(37, 99, 235, 0.16);
+}
+.class-reminder-card.is-upcoming {
+  border-color: var(--border-color);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  padding: 14px 18px;
+}
+.class-reminder-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.class-reminder-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #b45309;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.class-reminder-card.is-tomorrow .class-reminder-kicker {
+  color: #1d4ed8;
+  background: #dbeafe;
+  border-color: #bfdbfe;
+}
+.class-reminder-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.class-reminder-item {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--navy-700);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.class-reminder-item.is-online {
+  border-left-color: #4f46e5;
+}
+.class-reminder-item.is-exam {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+.class-reminder-item.is-discussion {
+  border-left-color: #d97706;
+}
+.class-reminder-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+.class-reminder-checklist {
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.class-reminder-checklist strong {
+  color: var(--navy-900);
+}
+.class-reminder-next-strip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@media (max-width: 640px) {
+  .class-reminder-card {
+    padding: 14px;
+  }
+  .class-reminder-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 /* === css/timetable.css === */
 /* Pro Academic Timetable, Weekly Grid & Monthly Calendar Styles */
@@ -5411,6 +5523,294 @@ function openDocumentForm(existing, courses, onSaved) {
 
 
 
+const DASH_WEEKDAYS = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+const DASH_SHIFT_INFO = {
+  1: { label: 'Ca 1', time: '07:30 – 11:30', startMin: 7 * 60 + 30, endMin: 11 * 60 + 30 },
+  2: { label: 'Ca 2', time: '13:30 – 17:30', startMin: 13 * 60 + 30, endMin: 17 * 60 + 30 },
+  3: { label: 'Ca 3', time: '17:20 – 20:00', startMin: 17 * 60 + 20, endMin: 20 * 60 }
+};
+
+function dashParseISO(iso) {
+  const [y, m, d] = String(iso || '').split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+function dashToISO(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function dashWeekday(iso) {
+  return DASH_WEEKDAYS[dashParseISO(iso).getDay()] || '';
+}
+
+function dashParseTimeRangeMins(timeStr, shift) {
+  const m = String(timeStr || '').match(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/);
+  if (m) {
+    return {
+      startMin: Number(m[1]) * 60 + Number(m[2]),
+      endMin: Number(m[3]) * 60 + Number(m[4])
+    };
+  }
+  const fallback = DASH_SHIFT_INFO[shift] || DASH_SHIFT_INFO[3];
+  return { startMin: fallback.startMin, endMin: fallback.endMin };
+}
+
+function getSessionLiveBadge(item, isToday) {
+  if (item.kind === 'exam') {
+    return isToday
+      ? `<span class="badge badge-danger">Thi hôm nay</span>`
+      : `<span class="badge badge-danger">Lịch thi</span>`;
+  }
+  if (!isToday) {
+    return `<span class="badge badge-info">Ngày mai</span>`;
+  }
+  const now = new Date();
+  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const { startMin, endMin } = dashParseTimeRangeMins(item.time, item.shift);
+  if (nowMin < startMin) {
+    const diff = startMin - nowMin;
+    if (diff <= 15) return `<span class="badge badge-danger">Vào lớp sau ${diff} phút</span>`;
+    if (diff <= 120) return `<span class="badge badge-gold">Còn ${diff} phút nữa vào lớp</span>`;
+    const hrs = Math.floor(diff / 60);
+    const rem = diff % 60;
+    return `<span class="badge badge-info">Bắt đầu sau ${hrs}g${rem ? ` ${rem}p` : ''}</span>`;
+  }
+  if (nowMin <= endMin) {
+    return `<span class="badge badge-success">Đang diễn ra</span>`;
+  }
+  return `<span class="badge badge-neutral">Đã kết thúc</span>`;
+}
+
+function collectDashboardSchedule(courses) {
+  const list = [];
+  (courses || []).forEach((c) => {
+    (c.sessions || []).forEach((s) => {
+      if (!s.date) return;
+      const sh = Number(s.shift) || 3;
+      list.push({
+        kind: 'class',
+        date: s.date,
+        shift: sh,
+        shiftLabel: DASH_SHIFT_INFO[sh]?.label || `Ca ${sh}`,
+        time: s.time || DASH_SHIFT_INFO[sh]?.time || '',
+        periods: s.periods || '',
+        room: s.room || (s.isOnline ? 'Online (MS Teams)' : ''),
+        isOnline: Boolean(s.isOnline),
+        isDiscussion: Boolean(s.isDiscussion),
+        course: c
+      });
+    });
+    if (c.examDate) {
+      list.push({
+        kind: 'exam',
+        date: c.examDate,
+        shift: 1,
+        shiftLabel: 'Thi hết HP',
+        time: 'Theo thông báo Viện ĐTSĐH',
+        periods: 'Thi hết học phần',
+        room: 'Trường ĐH Thương mại',
+        isOnline: false,
+        isDiscussion: false,
+        course: c
+      });
+    }
+  });
+  list.sort((a, b) => a.date.localeCompare(b.date) || a.shift - b.shift);
+  return list;
+}
+
+function renderClassReminderCard(courses) {
+  const entries = collectDashboardSchedule(courses);
+  if (!entries.length) return '';
+
+  const todayISO = getTodayISO();
+  const tmr = dashParseISO(todayISO);
+  tmr.setDate(tmr.getDate() + 1);
+  const tomorrowISO = dashToISO(tmr);
+
+  const todayItems = entries.filter((e) => e.date === todayISO);
+  const tomorrowItems = entries.filter((e) => e.date === tomorrowISO);
+  const nextItem = entries.find((e) => e.date > todayISO);
+
+  // Case 1: TODAY has class or exam!
+  if (todayItems.length > 0) {
+    const hasExam = todayItems.some((x) => x.kind === 'exam');
+    return `
+      <section class="class-reminder-card" aria-label="Nhắc lịch học hôm nay">
+        <div class="class-reminder-head">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="class-reminder-kicker">
+              <span class="live-dot"></span>
+              ${hasExam ? 'HÔM NAY CÓ LỊCH THI' : 'NHẮC LỊCH HỌC HÔM NAY'}
+            </span>
+            <strong style="color:var(--navy-900);font-size:1rem;">${dashWeekday(todayISO)}, ${formatDateVN(todayISO)}</strong>
+            <span class="badge badge-navy">${todayItems.length} buổi</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-zalo btn-xs" id="btnCopyClassReminder" data-remind-day="today">
+              ${ICONS.copy} Copy nhắc lịch gửi Zalo
+            </button>
+            <button type="button" class="btn btn-outline btn-xs" data-nav="academics">Xem TKB đầy đủ</button>
+          </div>
+        </div>
+
+        <div class="class-reminder-list">
+          ${todayItems.map((item) => renderReminderSessionItem(item, true)).join('')}
+        </div>
+
+        ${tomorrowItems.length > 0 ? `
+          <div class="class-reminder-next-strip">
+            <div>
+              <strong style="color:var(--navy-900);">Ngày mai (${dashWeekday(tomorrowISO)}, ${formatDateVN(tomorrowISO)}):</strong>
+              ${tomorrowItems.map((t) => `${t.shiftLabel} (${t.time}) • ${escapeHtml(t.course.shortName || t.course.name)} — ${escapeHtml(t.room)}`).join(' &nbsp;|&nbsp; ')}
+            </div>
+            <button type="button" class="btn btn-ghost btn-xs" data-nav="academics">Chi tiết &rarr;</button>
+          </div>
+        ` : ''}
+      </section>
+    `;
+  }
+
+  // Case 2: TOMORROW has class or exam!
+  if (tomorrowItems.length > 0) {
+    return `
+      <section class="class-reminder-card is-tomorrow" aria-label="Nhắc lịch học ngày mai">
+        <div class="class-reminder-head">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="class-reminder-kicker">NHẮC LỊCH HỌC NGÀY MAI</span>
+            <strong style="color:var(--navy-900);font-size:1rem;">${dashWeekday(tomorrowISO)}, ${formatDateVN(tomorrowISO)}</strong>
+            <span class="badge badge-navy">${tomorrowItems.length} buổi</span>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-zalo btn-xs" id="btnCopyClassReminder" data-remind-day="tomorrow">
+              ${ICONS.copy} Copy nhắc lịch ngày mai (Zalo)
+            </button>
+            <button type="button" class="btn btn-outline btn-xs" data-nav="academics">Xem TKB</button>
+          </div>
+        </div>
+
+        <div class="class-reminder-list">
+          ${tomorrowItems.map((item) => renderReminderSessionItem(item, false)).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  // Case 3: Next upcoming class in a few days (compact reminder strip)
+  if (nextItem) {
+    const daysLeft = getDaysFromToday(nextItem.date);
+    return `
+      <section class="class-reminder-card is-upcoming" aria-label="Buổi học sắp tới">
+        <div class="flex justify-between items-center flex-wrap gap-2">
+          <div class="flex items-center gap-2 flex-wrap" style="font-size:0.88rem;">
+            <span class="badge badge-navy">Buổi học tiếp theo • Còn ${daysLeft} ngày</span>
+            <strong style="color:var(--navy-900);">${escapeHtml(nextItem.course.name)}</strong>
+            <span class="text-secondary">
+              ${dashWeekday(nextItem.date)}, ${formatDateVN(nextItem.date)} • ${nextItem.shiftLabel} (${escapeHtml(nextItem.time)}) • ${escapeHtml(nextItem.room)}
+            </span>
+          </div>
+          <button type="button" class="btn btn-soft btn-xs" data-nav="academics">Xem Thời khóa biểu &rarr;</button>
+        </div>
+      </section>
+    `;
+  }
+
+  return '';
+}
+
+function renderReminderSessionItem(item, isToday) {
+  const c = item.course;
+  const isExam = item.kind === 'exam';
+  const cls = isExam ? 'is-exam' : item.isDiscussion ? 'is-discussion' : item.isOnline ? 'is-online' : '';
+
+  const notes = [];
+  if (isExam) {
+    notes.push('Mang theo thẻ học viên/CCCD, có mặt trước giờ thi tối thiểu 15 phút theo thông báo Viện ĐTSĐH.');
+  } else if (item.isOnline) {
+    notes.push('Đăng nhập MS Teams trước 5–10 phút bằng tài khoản <strong>@mailsv.tmu.edu.vn</strong>, ổn định đường truyền và điểm danh đầy đủ.');
+  } else {
+    notes.push(`Có mặt đúng giờ tại <strong>${escapeHtml(item.room)}</strong> (Trường ĐH Thương mại), mang theo slide/tài liệu học phần.`);
+  }
+  if (item.isDiscussion) {
+    notes.push('<strong>Lưu ý buổi Thảo luận (TL):</strong> Các nhóm chuẩn bị sẵn slide trình bày, phân công người thuyết trình và câu hỏi phản biện.');
+  }
+
+  return `
+    <article class="class-reminder-item ${cls}">
+      <div class="flex justify-between items-center gap-2 flex-wrap">
+        <div class="flex items-center gap-1 flex-wrap">
+          <span class="badge badge-navy">${escapeHtml(item.shiftLabel)} · ${escapeHtml(item.time)}</span>
+          ${item.periods ? `<span class="badge badge-neutral">${escapeHtml(item.periods)}</span>` : ''}
+          ${item.isDiscussion ? `<span class="badge badge-gold">Thảo luận (TL)</span>` : ''}
+        </div>
+        ${getSessionLiveBadge(item, isToday)}
+      </div>
+
+      <div>
+        <h4 style="font-size:1rem;color:var(--navy-900);line-height:1.35;">${escapeHtml(c.name)} <span class="text-muted" style="font-weight:500;font-size:0.84rem;">(${escapeHtml(c.code)})</span></h4>
+        <div class="class-reminder-meta mt-1">
+          <span><strong>Giảng viên:</strong> ${escapeHtml(c.lecturer)}</span>
+          <span><strong>Hình thức / Phòng:</strong> ${escapeHtml(item.room)}</span>
+        </div>
+      </div>
+
+      <div class="class-reminder-checklist">
+        <strong>Lưu ý chuẩn bị:</strong> ${notes.join(' ')}
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        ${item.isOnline && c.teamsUrl ? `
+          <a class="btn btn-teams btn-xs" href="${escapeHtml(normalizeUrl(c.teamsUrl))}" target="_blank" rel="noopener">
+            ${ICONS.external} Vào lớp MS Teams
+          </a>
+          <button type="button" class="btn btn-outline btn-xs" data-dash-copy-teams="${escapeHtml(c.id)}">
+            ${ICONS.copy} Copy link Teams
+          </button>
+        ` : ''}
+        <button type="button" class="btn btn-soft btn-xs" data-nav="academics" data-acad-open="documents">
+          ${ICONS.folder} Mở tài liệu môn
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function buildClassReminderZalo(courses, targetDay) {
+  const entries = collectDashboardSchedule(courses);
+  const todayISO = getTodayISO();
+  const tmr = dashParseISO(todayISO);
+  tmr.setDate(tmr.getDate() + 1);
+  const targetISO = targetDay === 'tomorrow' ? dashToISO(tmr) : todayISO;
+  const items = entries.filter((e) => e.date === targetISO);
+  if (!items.length) return '';
+
+  const label = targetDay === 'tomorrow' ? 'NGÀY MAI' : 'HÔM NAY';
+  const lines = [
+    `📢 NHẮC LỊCH HỌC ${label} (${dashWeekday(targetISO)}, ${formatDateVN(targetISO)}) — LỚP 32BQLKT.N1`,
+    `━━━━━━━━━━━━━━━━━━━━━━`
+  ];
+  items.forEach((it, idx) => {
+    const c = it.course;
+    lines.push(`\n${idx + 1}. ${c.name.toUpperCase()} (${c.code})`);
+    lines.push(`• Thời gian: ${it.shiftLabel} (${it.time})${it.periods ? ` — ${it.periods}` : ''}${it.isDiscussion ? ' [Thảo luận]' : ''}`);
+    lines.push(`• Giảng viên: ${c.lecturer}`);
+    lines.push(`• Địa điểm / Hình thức: ${it.room}`);
+    if (it.isOnline && c.teamsUrl) {
+      lines.push(`• Link MS Teams: ${normalizeUrl(c.teamsUrl)}`);
+      lines.push(`• Lưu ý: Anh/chị vào lớp trước 5–10 phút bằng tài khoản @mailsv.tmu.edu.vn để ổn định đường truyền và điểm danh.`);
+    } else if (it.kind === 'exam') {
+      lines.push(`• Lưu ý: Mang theo thẻ học viên/CCCD, có mặt trước giờ thi ít nhất 15 phút.`);
+    } else {
+      lines.push(`• Lưu ý: Anh/chị có mặt đúng giờ tại ${it.room} (Trường ĐH Thương mại) và mang theo tài liệu học phần.`);
+    }
+    if (it.isDiscussion) {
+      lines.push(`• Chuẩn bị Thảo luận: Các nhóm rà soát slide thuyết trình và phân công trình bày.`);
+    }
+  });
+  lines.push(`\n🔗 Xem đầy đủ TKB & tải tài liệu lớp: https://thanhtvthanhcuc-svg.github.io/`);
+  return lines.join('\n');
+}
+
 function renderDashboard(container, navigate) {
   const students = store.students;
   const data = store.data;
@@ -5461,6 +5861,9 @@ function renderDashboard(container, navigate) {
         </button>
       </div>
     </section>
+
+    <!-- Smart Class-Day Reminder (Today / Tomorrow / Next Session) -->
+    ${renderClassReminderCard(data.courses || [])}
 
     <!-- 4 Quick KPIs -->
     <section class="kpi-grid" aria-label="Thống kê nhanh">
@@ -5580,6 +5983,15 @@ function renderDashboard(container, navigate) {
       }
       navigate(el.dataset.nav);
     });
+  });
+
+  // Copy today/tomorrow class reminder for Zalo
+  container.querySelector('#btnCopyClassReminder')?.addEventListener('click', async (e) => {
+    const day = e.currentTarget.dataset.remindDay || 'today';
+    const msg = buildClassReminderZalo(store.data.courses || [], day);
+    if (!msg) return;
+    await copyToClipboard(msg);
+    showToast('Đã copy tin nhắn nhắc lịch học chi tiết gửi nhóm Zalo!', 'success');
   });
 
   // Quick copy MS Teams link from Dashboard
