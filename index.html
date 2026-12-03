@@ -4754,11 +4754,11 @@ function renderDocumentsTab(documents, courses, isAdmin) {
                       </button>
                     ` : ''}
                     ${d.downloadUrl ? `
-                      <a class="btn btn-primary btn-xs" href="${escapeHtml(normalizeUrl(d.downloadUrl))}" download="${escapeHtml(d.fileName || '')}">
+                      <a class="btn btn-primary btn-xs" href="${escapeHtml(normalizeUrl(d.downloadUrl))}" download="${escapeHtml(d.fileName || '')}" target="_blank" rel="noopener">
                         ${ICONS.download} Tải về${d.fileSize ? ` (${escapeHtml(d.fileSize)})` : ''}
                       </a>
                     ` : ''}
-                    ${d.url ? `
+                    ${d.url && d.url !== d.downloadUrl ? `
                       <a class="btn ${d.downloadUrl ? 'btn-soft' : 'btn-primary'} btn-xs" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">
                         ${ICONS.external} Mở liên kết
                       </a>
@@ -4885,8 +4885,8 @@ function openDocumentReaderModal(d) {
       </div>
     `,
     footerHtml: `
-      ${d.downloadUrl ? `<a class="btn btn-gold btn-sm" href="${escapeHtml(normalizeUrl(d.downloadUrl))}" download="${escapeHtml(d.fileName || '')}">${ICONS.download} Tải slide gốc${d.fileSize ? ` (${escapeHtml(d.fileSize)})` : ''}</a>` : ''}
-      ${d.url ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">${ICONS.external} Mở liên kết</a>` : ''}
+      ${d.downloadUrl ? `<a class="btn btn-gold btn-sm" href="${escapeHtml(normalizeUrl(d.downloadUrl))}" download="${escapeHtml(d.fileName || '')}" target="_blank" rel="noopener">${ICONS.download} Tải slide gốc${d.fileSize ? ` (${escapeHtml(d.fileSize)})` : ''}</a>` : ''}
+      ${d.url && d.url !== d.downloadUrl ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">${ICONS.external} Mở liên kết</a>` : ''}
       <button type="button" class="btn btn-zalo btn-sm" id="btnCopyDocContent">${ICONS.copy} Copy tóm tắt gửi Zalo</button>
       <button type="button" class="btn btn-primary btn-sm" id="btnCloseDocReader">Đóng</button>
     `,
