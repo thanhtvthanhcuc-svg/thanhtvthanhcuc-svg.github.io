@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "className": "Lớp N1 - Cao học QLKT 32B (TMU)",
+    "subtitle": "Trường Đại học Thương mại • Khóa 32B • Chuyên ngành Quản lý Kinh tế",
+    "adminPin": "322026",
+    "lastUpdated": "2026-12-02"
+  },
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "Lịch học chính thức 2 học phần đầu tiên (03/12 – 26/12/2026) & Link MS Teams",
+      "category": "Học tập",
+      "date": "2026-12-02",
+      "author": "Trần Văn Thành (Lớp trưởng)",
+      "pinned": true,
+      "content": "Lớp 32BQLKT.N1 bắt đầu học từ Thứ 5 (03/12/2026) Ca 3 (17h20) Online trên MS Teams môn Phương pháp NCKH (TS. Phạm Thị Minh Uyên) và Thứ 6 (04/12) Ca 3 Online môn Thực hành tìm kiếm thông tin trên mạng Internet (PGS.TS. Nguyễn Trần Hưng). Thứ 7 học trực tiếp tại Hội trường V702 (Ca 1 từ 07h30, Ca 2 từ 13h30). Lịch thi hết 2 học phần dự kiến: 10/01/2027."
+    },
+    {
+      "id": "ann-2",
+      "title": "Mời thành viên Lớp N1 gửi thông tin cá nhân để cập nhật Danh bạ kết nối!",
+      "category": "Thông báo chung",
+      "date": "2026-12-02",
+      "author": "Trần Văn Thành (Lớp trưởng)",
+      "pinned": true,
+      "content": "Anh chị em gửi giúp Lớp trưởng thông tin SĐT/Zalo, Cơ quan công tác, Lĩnh vực, Quê quán và Sở thích để Ban Cán Sự cập nhật lên Danh bạ Kết nối, giúp cả lớp N1 dễ làm quen và giao lưu nhé!"
+    },
+    {
+      "id": "ann-3",
+      "title": "Lưu ý rà soát thông tin Viện SĐH (trùng họ tên & xác minh giới tính)",
+      "category": "Học tập",
+      "date": "2026-12-02",
+      "author": "Trần Văn Thành (Lớp trưởng)",
+      "pinned": true,
+      "content": "Trong danh sách 46 học viên lớp N1 có 2 bạn trùng hoàn toàn họ tên Trần Quang Minh (26BM0110074 & 26BM0110075), 1 bạn khác đầu mã (Lê Thảo My - 25AHTTS11), và 2 hồ sơ cần xác minh lại giới tính (Ngô Tùng Lâm, Phạm Lê Hoài Long). Các bạn vui lòng xác nhận sớm với Lớp trưởng để báo Viện ĐTSĐH."
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-1",
+      "title": "Gặp mặt đầu khóa & Giao lưu làm quen tập thể Lớp N1",
+      "category": "Gặp mặt đầu khóa",
+      "date": "2026-12-19",
+      "time": "18:30 - 21:30",
+      "location": "Khu vực Cầu Giấy / Mỹ Đình (Gần Trường Đại học Thương mại)",
+      "mapsUrl": "https://maps.google.com/?q=Truong+Dai+hoc+Thuong+mai+79+Ho+Tung+Mau+Ha+Noi",
+      "estimatedBudget": 13500000,
+      "perPersonNote": "Dự kiến ~300.000đ/người (sẽ chốt chính xác theo danh sách điểm danh)",
+      "albumUrl": "",
+      "description": "Buổi gặp mặt giao lưu đầu khóa của đại gia đình N1 - Cao học QLKT 32B (TMU), kết nối các anh chị 8x, 9x và các bạn trẻ 2k sau buổi học Thứ 7.",
+      "status": "Sắp tới",
+      "attendance": {
+        "26BM0110094": "Có mặt"
+      }
+    }
+  ],
+  "courses": [
+    {
+      "id": "crs-nckh0218",
+      "hp": 1,
+      "color": "indigo",
+      "name": "Phương pháp nghiên cứu khoa học",
+      "shortName": "Phương pháp NCKH",
+      "department": "Phương pháp NCKH",
+      "code": "NCKH0218",
+      "classCode": "1NCKH32B1",
+      "courseType": "Bắt buộc (BB)",
+      "structure": "20, 20",
+      "credits": 2,
+      "status": "Đang học",
+      "lecturer": "TS. Phạm Thị Minh Uyên",
+      "lecturerPhone": "",
+      "lecturerEmail": "",
+      "teamsUrl": "https://teams.microsoft.com/l/team/19%3A7GQY_FWgeWw9IoXs_VVNHVFENg5ZzjO9IDfD4Jxg_6w1%40thread.tacv2/conversations?groupId=05e718d3-bff6-4013-b1ee-0b7604cac26f&tenantId=7327729a-d8b0-4a8d-ab19-7e175a6a6e30",
+      "schedule": "Thứ 5 Ca 3 (17:20 Online) & Thứ 7 Ca 1 (07:30 V702)",
+      "dateRange": "03/12/2026 - 26/12/2026",
+      "sessions": [
+        { "date": "2026-12-03", "shift": 3, "time": "17:20 - 20:00", "periods": "3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": false },
+        { "date": "2026-12-05", "shift": 1, "time": "07:30 - 11:30", "periods": "4.5 tiết", "room": "Hội trường V702", "isOnline": false, "isDiscussion": false },
+        { "date": "2026-12-10", "shift": 3, "time": "17:20 - 20:00", "periods": "3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": false },
+        { "date": "2026-12-12", "shift": 1, "time": "07:30 - 11:30", "periods": "4.5 tiết", "room": "Hội trường V702", "isOnline": false, "isDiscussion": false },
+        { "date": "2026-12-17", "shift": 3, "time": "17:20 - 20:00", "periods": "3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": false },
+        { "date": "2026-12-19", "shift": 1, "time": "07:30 - 11:30", "periods": "2 LT + 2.5 TL", "room": "Hội trường V702", "isOnline": false, "isDiscussion": true },
+        { "date": "2026-12-24", "shift": 3, "time": "17:20 - 20:00", "periods": "TL: 3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": true },
+        { "date": "2026-12-26", "shift": 1, "time": "07:30 - 11:30", "periods": "TL: 4.5 tiết", "room": "Hội trường V702", "isOnline": false, "isDiscussion": true }
+      ],
+      "examDate": "2027-01-10",
+      "deadline": "2026-12-19",
+      "deadlineTitle": "Thảo luận (TL) từ 19/12 & 24–26/12/2026",
+      "driveUrl": "",
+      "note": "Lớp HC: 32BQLKT.N1 • Lịch thi hết học phần 1 & 2 dự kiến: 10/01/2027."
+    },
+    {
+      "id": "crs-tktt0318",
+      "hp": 2,
+      "color": "teal",
+      "name": "Thực hành tìm kiếm thông tin trên mạng Internet",
+      "shortName": "Thực hành TKTT Internet",
+      "department": "Kinh doanh số",
+      "code": "TKTT0318",
+      "classCode": "1TKTT32B1",
+      "courseType": "Bắt buộc (BB)",
+      "structure": "0, 60",
+      "credits": 2,
+      "status": "Đang học",
+      "lecturer": "PGS.TS. Nguyễn Trần Hưng",
+      "lecturerPhone": "",
+      "lecturerEmail": "",
+      "teamsUrl": "https://teams.cloud.microsoft/l/team/19%3A6Dqu9B4edbq2gBs0Bm5grKHo6forWMFEjk0CD_LhO5c1%40thread.tacv2/conversations?groupId=06280093-8598-47fb-a5d6-455ebaa733f7&tenantId=7327729a-d8b0-4a8d-ab19-7e175a6a6e30",
+      "schedule": "Thứ 6 Ca 3 (17:20 Online) & Thứ 7 Ca 2 (13:30 V702)",
+      "dateRange": "03/12/2026 - 26/12/2026",
+      "sessions": [
+        { "date": "2026-12-04", "shift": 3, "time": "17:20 - 20:00", "periods": "3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": false },
+        { "date": "2026-12-05", "shift": 2, "time": "13:30 - 17:30", "periods": "4.5 tiết", "room": "Hội trường V702", "isOnline": false, "isDiscussion": false },
+        { "date": "2026-12-11", "shift": 3, "time": "17:20 - 20:00", "periods": "3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": false },
+        { "date": "2026-12-12", "shift": 2, "time": "13:30 - 17:30", "periods": "4.5 tiết", "room": "Hội trường V702", "isOnline": false, "isDiscussion": false },
+        { "date": "2026-12-18", "shift": 3, "time": "17:20 - 20:00", "periods": "3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": false },
+        { "date": "2026-12-19", "shift": 2, "time": "13:30 - 17:30", "periods": "4.5 tiết", "room": "Hội trường V702", "isOnline": false, "isDiscussion": false },
+        { "date": "2026-12-25", "shift": 3, "time": "17:20 - 20:00", "periods": "3 tiết", "room": "Online (MS Teams)", "isOnline": true, "isDiscussion": false },
+        { "date": "2026-12-26", "shift": 2, "time": "13:30 - 17:30", "periods": "4.5 tiết", "room": "Hội trường V702", "isOnline": false, "isDiscussion": false }
+      ],
+      "examDate": "2027-01-10",
+      "deadline": "2026-12-26",
+      "deadlineTitle": "Hoàn thành thực hành trước ngày thi 10/01/2027",
+      "driveUrl": "",
+      "note": "Lớp HC: 32BQLKT.N1 • Cấu trúc 0, 60 (thực hành) • Thi dự kiến: 10/01/2027."
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-1",
+      "title": "Kênh MS Teams & Học liệu môn Phương pháp NCKH (1NCKH32B1)",
+      "courseCode": "NCKH0218",
+      "category": "Slide bài giảng",
+      "url": "https://teams.microsoft.com/l/team/19%3A7GQY_FWgeWw9IoXs_VVNHVFENg5ZzjO9IDfD4Jxg_6w1%40thread.tacv2/conversations?groupId=05e718d3-bff6-4013-b1ee-0b7604cac26f&tenantId=7327729a-d8b0-4a8d-ab19-7e175a6a6e30",
+      "description": "Truy cập tab Files trên MS Teams lớp TS. Phạm Thị Minh Uyên để tải slide bài giảng và hướng dẫn phiên Thảo luận (TL).",
+      "date": "2026-12-03",
+      "author": "Trần Văn Thành (Lớp trưởng)"
+    },
+    {
+      "id": "doc-2",
+      "title": "Kênh MS Teams & Bài thực hành môn TKTT trên mạng Internet (1TKTT32B1)",
+      "courseCode": "TKTT0318",
+      "category": "Bài tập / Thảo luận",
+      "url": "https://teams.cloud.microsoft/l/team/19%3A6Dqu9B4edbq2gBs0Bm5grKHo6forWMFEjk0CD_LhO5c1%40thread.tacv2/conversations?groupId=06280093-8598-47fb-a5d6-455ebaa733f7&tenantId=7327729a-d8b0-4a8d-ab19-7e175a6a6e30",
+      "description": "Link lớp MS Teams của PGS.TS. Nguyễn Trần Hưng — chứa bài thực hành, tài nguyên tìm kiếm học thuật và thông báo học phần.",
+      "date": "2026-12-03",
+      "author": "Trần Văn Thành (Lớp trưởng)"
+    },
+    {
+      "id": "doc-3",
+      "title": "Cổng thông tin Viện Đào tạo Sau đại học — Trường ĐH Thương mại",
+      "courseCode": "CHUNG",
+      "category": "Biểu mẫu Viện SĐH",
+      "url": "https://sdh.tmu.edu.vn/",
+      "description": "Tra cứu quy chế đào tạo thạc sĩ, lịch thi chính thức, mẫu đơn xác nhận/điều chỉnh thông tin học viên.",
+      "date": "2026-12-03",
+      "author": "Trần Văn Thành (Lớp trưởng)"
+    }
+  ],
+  "savedGroups": null
+}

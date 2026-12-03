@@ -1,0 +1,78 @@
+:root {
+  /* TMU Academic Navy & Gold Palette */
+  --navy-950: #091a2f;
+  --navy-900: #0f2a4a;
+  --navy-800: #173a64;
+  --navy-700: #1f4e84;
+  --navy-100: #e8f0fa;
+  --navy-50: #f2f6fc;
+
+  --gold-600: #b4740d;
+  --gold-500: #d98a12;
+  --gold-400: #f59e0b;
+  --gold-100: #fef3c7;
+  --gold-50: #fffbeb;
+
+  /* Neutrals */
+  --bg-page: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #eef2f6;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-color: rgba(15, 23, 42, 0.09);
+  --border-strong: #cbd5e1;
+
+  /* Semantic */
+  --success-600: #047857;
+  --success-500: #059669;
+  --success-100: #d1fae5;
+  --success-50: #ecfdf5;
+
+  --danger-600: #b91c1c;
+  --danger-500: #dc2626;
+  --danger-100: #fee2e2;
+  --danger-50: #fef2f2;
+
+  --warning-600: #b45309;
+  --warning-500: #d97706;
+  --warning-100: #fef3c7;
+  --warning-50: #fffbeb;
+
+  --info-600: #0369a1;
+  --info-500: #0284c7;
+  --info-100: #e0f2fe;
+  --info-50: #f0f9ff;
+
+  /* Generation Badges */
+  --gen-8x-bg: #eef2ff;
+  --gen-8x-text: #3730a3;
+  --gen-9x-bg: #e0f2fe;
+  --gen-9x-text: #075985;
+  --gen-2k-bg: #ccfbf1;
+  --gen-2k-text: #115e59;
+
+  /* Layout & Spacing */
+  --sidebar-width: 268px;
+  --topbar-height: 68px;
+  --bottom-nav-height: 68px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --transition: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "stt": 1,
+    "mhv": "32BQLKT001",
+    "hoTen": "Họ và tên đầy đủ (VD: Nguyễn Văn A)",
+    "ngaySinh": "1990-05-15",
+    "gioiTinh": "Nam",
+    "sdt": "0912345678",
+    "coQuan": "Chức vụ - Tên Cơ quan / Công ty",
+    "linhVuc": "Tài chính - Ngân hàng",
+    "queQuan": "Hà Nội",
+    "soThich": ["Café", "Pickleball", "Đọc sách"],
+    "vaiTro": "Lớp trưởng",
+    "ghiChu": "Thông tin giới thiệu ngắn hoặc ghi chú đặc biệt",
+    "canhBao": []
+  },
+  {
+    "stt": 2,
+    "mhv": "32BQLKT002",
+    "hoTen": "Họ và tên thành viên 2",
+    "ngaySinh": "1996-11-20",
+    "gioiTinh": "Nữ",
+    "sdt": "0987654321",
+    "coQuan": "Chuyên viên - Sở Kế hoạch và Đầu tư",
+    "linhVuc": "Quản lý Nhà nước",
+    "queQuan": "Hải Phòng",
+    "soThich": ["Du lịch", "Yoga"],
+    "vaiTro": "Thành viên",
+    "ghiChu": "",
+    "canhBao": ["Cần xác minh SĐT"]
+  }
+]

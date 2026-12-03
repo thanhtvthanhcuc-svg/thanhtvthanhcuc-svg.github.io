@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cổng Thông Tin Lớp N1 - Cao học QLKT 32B (TMU)</title>
+  <meta name="description" content="Cổng thông tin quản lý lớp học, danh bạ kết nối, lịch sinh nhật, sự kiện giao lưu và thời khóa biểu học tập của Lớp N1 - Cao học Quản lý Kinh tế 32B (Trường Đại học Thương mại)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css?v=9" />
+  <link rel="stylesheet" href="./css/base.css?v=9" />
+  <link rel="stylesheet" href="./css/components.css?v=9" />
+  <link rel="stylesheet" href="./css/timetable.css?v=9" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
+        <div class="brand-emblem" aria-hidden="true">TMU</div>
+        <div class="brand-text">
+          <div class="brand-title">Lớp N1 • QLKT 32B</div>
+          <div class="brand-sub">Cao học Đại học Thương mại</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="role-toggle-btn" id="sidebarRoleBtn"></button>
+        <div class="sidebar-tools" id="sidebarAdminTools" hidden>
+          <button type="button" class="btn btn-ghost btn-sm w-full" id="btnExportAllBackup">
+            Sao lưu toàn bộ JSON
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm w-full text-danger" id="btnResetDemoData">
+            Khôi phục dữ liệu gốc
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <span class="brand-emblem brand-emblem-sm">TMU</span>
+            <div>
+              <div class="mobile-brand-title">Lớp N1 - QLKT 32B</div>
+              <div class="mobile-brand-sub" id="mobilePageTitle">Tổng quan</div>
+            </div>
+          </div>
+          <div class="desktop-page-header">
+            <h1 class="page-heading" id="desktopPageTitle">Tổng quan lớp học</h1>
+            <p class="page-subheading" id="desktopPageSubtitle">Cổng Thông Tin Lớp N1 - Cao học QLKT 32B (TMU)</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="role-status-badge" id="topbarRoleBadge"></div>
+          <button type="button" class="btn btn-outline btn-sm mobile-role-btn" id="topbarRoleBtn"></button>
+        </div>
+      </header>
+
+      <!-- Admin Banner -->
+      <div class="admin-banner" id="adminBanner" hidden>
+        <div class="admin-banner-inner">
+          <div class="admin-banner-text">
+            <span class="admin-dot"></span>
+            <strong>Chế độ Ban Cán Sự (Quản trị):</strong> Bạn có quyền thêm, sửa, xóa dữ liệu, cập nhật thời khóa biểu và điểm danh sự kiện. Mọi thay đổi được lưu tự động trên trình duyệt.
+          </div>
+          <div class="admin-banner-actions">
+            <button type="button" class="btn btn-xs btn-amber-outline" id="btnAdminSettings">Đổi PIN / Sao lưu</button>
+            <button type="button" class="btn btn-xs btn-amber-solid" id="btnExitAdmin">Thoát về Thành viên</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- View Container -->
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Đang tải dữ liệu Cổng Thông Tin Lớp N1...</p>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Điều hướng di động"></nav>
+  </div>
+
+  <!-- Reusable Modal Root -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" id="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng cửa sổ">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter" hidden></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js?v=14"></script>
+</body>
+</html>
