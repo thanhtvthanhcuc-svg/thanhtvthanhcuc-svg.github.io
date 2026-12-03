@@ -1702,6 +1702,71 @@ svg {
   opacity: 0.92;
 }
 
+/* Live Cloud Sync Status Pill */
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+.sync-pill:hover {
+  border-color: var(--navy-300);
+  background: #fff;
+}
+.sync-pill .sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+  flex-shrink: 0;
+}
+.sync-pill.synced {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+.sync-pill.synced .sync-dot {
+  background: #10b981;
+}
+.sync-pill.syncing {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+.sync-pill.syncing .sync-dot {
+  background: #3b82f6;
+  animation: syncPulse 1s infinite;
+}
+.sync-pill.error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+.sync-pill.error .sync-dot {
+  background: #ef4444;
+}
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+@media (max-width: 520px) {
+  .sync-pill span:last-child {
+    display: none;
+  }
+  .sync-pill {
+    padding: 6px 8px;
+  }
+}
+
 
 /* === css/timetable.css === */
 /* Pro Academic Timetable, Weekly Grid & Monthly Calendar Styles */
@@ -2428,6 +2493,7 @@ svg {
         </div>
 
         <div class="topbar-right">
+          <button type="button" class="sync-pill" id="topbarSyncBadge" hidden title="Bấm để đồng bộ dữ liệu mới nhất"></button>
           <div class="role-status-badge" id="topbarRoleBadge"></div>
           <button type="button" class="btn btn-outline btn-sm mobile-role-btn" id="topbarRoleBtn"></button>
         </div>
@@ -2965,12 +3031,14 @@ function showToast(message, type = 'info') {
 
 
 // === js/store.js ===
-// Reactive Store with Cache-Bypassing Live JSON Sync + Smart LocalStorage Overlay
+// Reactive Store with Real-Time Google Apps Script Cloud Sync + LocalStorage Fallback
 
 const STORAGE_KEY_DATA = 'tmu_n1_32b_portal_data_live';
 const STORAGE_KEY_STUDENTS = 'tmu_n1_32b_students_live';
 const STORAGE_KEY_ADMIN = 'tmu_n1_32b_is_admin_v2';
+const STORAGE_KEY_ADMIN_PIN = 'tmu_n1_32b_admin_pin_session';
 const STORAGE_KEY_SERVER_SIG = 'tmu_n1_32b_server_sig';
+const STORAGE_KEY_CLOUD_REV = 'tmu_n1_32b_cloud_rev';
 
 function normalizeStudentRecord(s, idx = 0) {
   const rawHobbies = s.soThich ?? s.hobbies ?? [];
@@ -3008,7 +3076,16 @@ class PortalStore {
     this.students = [];
     this.data = null;
     this.isAdmin = false;
+    this.syncUrl = '';
+    this.syncStatus = 'idle'; // 'idle' | 'syncing' | 'synced' | 'offline' | 'error'
+    this.lastSyncAt = null;
+    this.cloudRev = '0';
     this.listeners = new Set();
+    this._statusListeners = new Set();
+    this._seedData = null;
+    this._seedStudents = null;
+    this._pollTimer = null;
+    this._inFlightSaves = 0;
   }
 
   subscribe(fn) {
@@ -3016,8 +3093,23 @@ class PortalStore {
     return () => this.listeners.delete(fn);
   }
 
-  notify() {
+  subscribeStatus(fn) {
+    this._statusListeners.add(fn);
+    return () => this._statusListeners.delete(fn);
+  }
+
+  notify(reason = 'data') {
     for (const fn of this.listeners) {
+      fn(this, reason);
+    }
+  }
+
+  _setSyncStatus(status) {
+    this.syncStatus = status;
+    if (status === 'synced') {
+      this.lastSyncAt = new Date();
+    }
+    for (const fn of this._statusListeners) {
       fn(this);
     }
   }
@@ -3037,16 +3129,133 @@ class PortalStore {
     throw lastErr || new Error('Không thể tải dữ liệu JSON');
   }
 
+  async _cloudGet(params = '') {
+    if (!this.syncUrl) return null;
+    const sep = this.syncUrl.includes('?') ? '&' : '?';
+    const url = `${this.syncUrl}${sep}${params ? params + '&' : ''}t=${Date.now()}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (!json || !json.ok) throw new Error(json?.error || 'Cloud error');
+      return json;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async _cloudPost(payload) {
+    if (!this.syncUrl) return { ok: false, skipped: true };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      // text/plain;charset=utf-8 avoids CORS preflight OPTIONS on Google Apps Script
+      const res = await fetch(this.syncUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (!json || !json.ok) throw new Error(json?.error || 'Cloud write failed');
+      return json;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  _applyCloudVotes(portalData, votes) {
+    if (!portalData || !Array.isArray(portalData.events) || !votes || typeof votes !== 'object') return;
+    portalData.events.forEach((evt) => {
+      if (!evt || !evt.id) return;
+      if (votes[evt.id] && typeof votes[evt.id] === 'object') {
+        evt.attendance = { ...votes[evt.id] };
+      } else if (!evt.attendance) {
+        evt.attendance = {};
+      }
+    });
+  }
+
+  _mergeSeedAssetsIntoCloud(cloudData, seedData) {
+    if (!cloudData || !seedData) return cloudData;
+    const merged = structuredClone(cloudData);
+    if (!merged.meta) merged.meta = {};
+    if (seedData.meta?.syncUrl) merged.meta.syncUrl = seedData.meta.syncUrl;
+
+    // Non-destructively ensure any newly published static documents/downloadUrls appear
+    if (Array.isArray(seedData.documents)) {
+      if (!Array.isArray(merged.documents)) merged.documents = [];
+      const existingById = new Map(merged.documents.map((d) => [d.id, d]));
+      seedData.documents.forEach((sd) => {
+        const cur = existingById.get(sd.id);
+        if (!cur) {
+          merged.documents.push(structuredClone(sd));
+        } else if (sd.downloadUrl && !cur.downloadUrl) {
+          cur.downloadUrl = sd.downloadUrl;
+          cur.fileName = sd.fileName || cur.fileName;
+          cur.fileSize = sd.fileSize || cur.fileSize;
+          if (sd.url) cur.url = sd.url;
+        }
+      });
+    }
+    return merged;
+  }
+
   async init() {
     this.isAdmin = sessionStorage.getItem(STORAGE_KEY_ADMIN) === 'true';
 
-    // Always fetch the latest server JSON with timestamp cache-buster
+    // 1. Fetch static seed files
     const [seedStudents, seedData] = await Promise.all([
       this._fetchLiveJson(['./data/students.json', './students.json']),
       this._fetchLiveJson(['./data/portal-data.json', './portal-data.json'])
     ]);
+    this._seedStudents = seedStudents;
+    this._seedData = seedData;
+    this.syncUrl = String(seedData?.meta?.syncUrl || '').trim();
 
-    // Compute lightweight fingerprint of server data so any server update automatically invalidates stale localStorage!
+    // 2. If Cloud Sync is configured, always prioritize live Cloud data!
+    if (this.syncUrl) {
+      this._setSyncStatus('syncing');
+      try {
+        const cloud = await this._cloudGet();
+        this.cloudRev = String(cloud.rev || '0');
+        localStorage.setItem(STORAGE_KEY_CLOUD_REV, this.cloudRev);
+
+        const baseData = cloud.portalData && cloud.portalData.meta
+          ? this._mergeSeedAssetsIntoCloud(cloud.portalData, seedData)
+          : structuredClone(seedData);
+        this._applyCloudVotes(baseData, cloud.votes);
+
+        const baseStudents = Array.isArray(cloud.students) && cloud.students.length
+          ? cloud.students
+          : seedStudents;
+
+        this.data = baseData;
+        this.students = baseStudents.map((s, idx) => normalizeStudentRecord(s, idx));
+        if (!Array.isArray(this.data.documents)) {
+          this.data.documents = Array.isArray(seedData.documents) ? seedData.documents : [];
+        }
+
+        // Cache locally for offline resilience
+        try {
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+          localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(this.students));
+        } catch (_) {}
+
+        this._setSyncStatus('synced');
+        this.notify('init');
+        this._startLivePolling();
+        return;
+      } catch (err) {
+        console.warn('[PortalStore] Cloud sync offline, falling back to local cache:', err);
+        this._setSyncStatus('offline');
+      }
+    }
+
+    // 3. Offline / Non-cloud fallback
     const serverSig = JSON.stringify({
       sLen: seedStudents.length,
       sHash: seedStudents.map((s) => `${s.mhv}:${s.sdt || ''}:${(s.soThich || []).length}`).join('|'),
@@ -3057,10 +3266,9 @@ class PortalStore {
     });
 
     const prevSig = localStorage.getItem(STORAGE_KEY_SERVER_SIG);
-    const serverChanged = prevSig !== serverSig;
+    const serverChanged = !this.syncUrl && prevSig !== serverSig;
 
     if (serverChanged) {
-      // Server JSON was updated -> clear stale local overrides so everyone sees fresh data immediately!
       localStorage.removeItem(STORAGE_KEY_STUDENTS);
       localStorage.removeItem(STORAGE_KEY_DATA);
       localStorage.setItem(STORAGE_KEY_SERVER_SIG, serverSig);
@@ -3075,7 +3283,65 @@ class PortalStore {
     if (!Array.isArray(this.data.documents)) {
       this.data.documents = Array.isArray(seedData.documents) ? seedData.documents : [];
     }
-    this.notify();
+    this.notify('init');
+    if (this.syncUrl) this._startLivePolling();
+  }
+
+  _startLivePolling() {
+    if (this._pollTimer || !this.syncUrl) return;
+    this._pollTimer = setInterval(() => {
+      if (document.visibilityState === 'visible' && this._inFlightSaves === 0) {
+        this.checkForUpdates();
+      }
+    }, 20000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && this._inFlightSaves === 0) {
+        this.checkForUpdates();
+      }
+    });
+  }
+
+  async checkForUpdates(force = false) {
+    if (!this.syncUrl) return false;
+    try {
+      if (!force) {
+        const meta = await this._cloudGet('meta=1');
+        if (String(meta.rev || '0') === String(this.cloudRev)) {
+          if (this.syncStatus !== 'synced') this._setSyncStatus('synced');
+          return false;
+        }
+      }
+      this._setSyncStatus('syncing');
+      const cloud = await this._cloudGet();
+      this.cloudRev = String(cloud.rev || '0');
+      localStorage.setItem(STORAGE_KEY_CLOUD_REV, this.cloudRev);
+
+      if (cloud.portalData && cloud.portalData.meta) {
+        this.data = this._mergeSeedAssetsIntoCloud(cloud.portalData, this._seedData);
+      }
+      this._applyCloudVotes(this.data, cloud.votes);
+      if (Array.isArray(cloud.students) && cloud.students.length) {
+        this.students = cloud.students.map((s, idx) => normalizeStudentRecord(s, idx));
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+        localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(this.students));
+      } catch (_) {}
+
+      this._setSyncStatus('synced');
+      this.notify('remote');
+      return true;
+    } catch (err) {
+      console.warn('[PortalStore] Poll error:', err);
+      this._setSyncStatus('offline');
+      return false;
+    }
+  }
+
+  _getAdminPin() {
+    return sessionStorage.getItem(STORAGE_KEY_ADMIN_PIN) || this.data?.meta?.adminPin || '322026';
   }
 
   _readJSON(key) {
@@ -3087,6 +3353,53 @@ class PortalStore {
     }
   }
 
+  // Atomic student / officer attendance voting (works publicly without Admin PIN!)
+  async voteAttendance(eventId, mhv, status) {
+    const evt = (this.data?.events || []).find((e) => e.id === eventId);
+    if (!evt) return { ok: false, error: 'Event not found' };
+    if (!evt.attendance) evt.attendance = {};
+    const prevVal = evt.attendance[mhv] || '';
+    evt.attendance[mhv] = status;
+
+    try {
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+    } catch (_) {}
+
+    if (!this.syncUrl) {
+      return { ok: true, synced: false };
+    }
+
+    this._inFlightSaves++;
+    this._setSyncStatus('syncing');
+    try {
+      const res = await this._cloudPost({
+        action: 'vote',
+        eventId,
+        mhv,
+        status
+      });
+      this.cloudRev = String(res.rev || this.cloudRev);
+      if (res.eventVotes && typeof res.eventVotes === 'object') {
+        evt.attendance = { ...res.eventVotes };
+        try {
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+        } catch (_) {}
+      }
+      this._setSyncStatus('synced');
+      return { ok: true, synced: true };
+    } catch (err) {
+      // Revert optimistic update if cloud rejected or failed
+      evt.attendance[mhv] = prevVal;
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+      } catch (_) {}
+      this._setSyncStatus('error');
+      return { ok: false, synced: false, error: err.message };
+    } finally {
+      this._inFlightSaves--;
+    }
+  }
+
   saveStudents() {
     this.students.forEach((s, i) => {
       s.stt = i + 1;
@@ -3094,22 +3407,101 @@ class PortalStore {
     try {
       localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(this.students));
     } catch (_) {}
-    this.notify();
+    this.notify('local');
+
+    if (this.syncUrl && this.isAdmin) {
+      this._pushStudentsToCloud();
+    }
   }
 
-  saveData() {
+  async _pushStudentsToCloud() {
+    this._inFlightSaves++;
+    this._setSyncStatus('syncing');
+    try {
+      const res = await this._cloudPost({
+        action: 'save_students',
+        pin: this._getAdminPin(),
+        students: this.students
+      });
+      this.cloudRev = String(res.rev || this.cloudRev);
+      this._setSyncStatus('synced');
+    } catch (err) {
+      console.error('[PortalStore] Failed to sync students:', err);
+      this._setSyncStatus('error');
+    } finally {
+      this._inFlightSaves--;
+    }
+  }
+
+  saveData(overridePin = null) {
     try {
       localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
     } catch (_) {}
-    this.notify();
+    this.notify('local');
+
+    if (this.syncUrl && this.isAdmin) {
+      this._pushPortalDataToCloud(overridePin);
+    }
+  }
+
+  async _pushPortalDataToCloud(overridePin = null) {
+    this._inFlightSaves++;
+    this._setSyncStatus('syncing');
+    try {
+      const res = await this._cloudPost({
+        action: 'save_portal_data',
+        pin: overridePin || this._getAdminPin(),
+        portalData: this.data
+      });
+      this.cloudRev = String(res.rev || this.cloudRev);
+      if (res.votes) {
+        this._applyCloudVotes(this.data, res.votes);
+        try {
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+        } catch (_) {}
+      }
+      this._setSyncStatus('synced');
+      return true;
+    } catch (err) {
+      console.error('[PortalStore] Failed to sync portalData:', err);
+      this._setSyncStatus('error');
+      return false;
+    } finally {
+      this._inFlightSaves--;
+    }
+  }
+
+  async pushAllToCloud() {
+    if (!this.syncUrl || !this.isAdmin) return false;
+    this._inFlightSaves++;
+    this._setSyncStatus('syncing');
+    try {
+      const res = await this._cloudPost({
+        action: 'save_all',
+        pin: this._getAdminPin(),
+        portalData: this.data,
+        students: this.students
+      });
+      this.cloudRev = String(res.rev || this.cloudRev);
+      this._setSyncStatus('synced');
+      return true;
+    } catch (err) {
+      console.error('[PortalStore] pushAllToCloud failed:', err);
+      this._setSyncStatus('error');
+      return false;
+    } finally {
+      this._inFlightSaves--;
+    }
   }
 
   loginAdmin(pin) {
-    const expected = this.data?.meta?.adminPin || '322026';
-    if (String(pin).trim() === String(expected)) {
+    const cleanPin = String(pin).trim();
+    const expected = String(this.data?.meta?.adminPin || '322026').trim();
+    if (cleanPin === expected) {
       this.isAdmin = true;
       sessionStorage.setItem(STORAGE_KEY_ADMIN, 'true');
-      this.notify();
+      sessionStorage.setItem(STORAGE_KEY_ADMIN_PIN, cleanPin);
+      this.notify('auth');
       return true;
     }
     return false;
@@ -3118,13 +3510,17 @@ class PortalStore {
   logoutAdmin() {
     this.isAdmin = false;
     sessionStorage.removeItem(STORAGE_KEY_ADMIN);
-    this.notify();
+    sessionStorage.removeItem(STORAGE_KEY_ADMIN_PIN);
+    this.notify('auth');
   }
 
   updateAdminPin(newPin) {
     if (!this.isAdmin || !newPin || String(newPin).trim().length < 4) return false;
-    this.data.meta.adminPin = String(newPin).trim();
-    this.saveData();
+    const oldPin = this._getAdminPin();
+    const cleanNew = String(newPin).trim();
+    this.data.meta.adminPin = cleanNew;
+    sessionStorage.setItem(STORAGE_KEY_ADMIN_PIN, cleanNew);
+    this.saveData(oldPin);
     return true;
   }
 
@@ -3132,7 +3528,16 @@ class PortalStore {
     localStorage.removeItem(STORAGE_KEY_STUDENTS);
     localStorage.removeItem(STORAGE_KEY_DATA);
     localStorage.removeItem(STORAGE_KEY_SERVER_SIG);
-    await this.init();
+    if (this._seedStudents && this._seedData) {
+      this.students = this._seedStudents.map((s, idx) => normalizeStudentRecord(s, idx));
+      this.data = structuredClone(this._seedData);
+      if (this.syncUrl && this.isAdmin) {
+        await this.pushAllToCloud();
+      }
+      this.notify('reset');
+    } else {
+      await this.init();
+    }
   }
 
   replaceStudents(newStudents) {
@@ -3146,13 +3551,23 @@ class PortalStore {
     if (!payload || typeof payload !== 'object') return false;
     if (Array.isArray(payload.students) && payload.students.length) {
       this.students = payload.students.map((s, idx) => normalizeStudentRecord(s, idx));
-      this.saveStudents();
+      try {
+        localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(this.students));
+      } catch (_) {}
     }
     if (payload.portalData && payload.portalData.meta) {
+      const keepSyncUrl = this.syncUrl || payload.portalData.meta.syncUrl || '';
       this.data = payload.portalData;
+      if (keepSyncUrl) this.data.meta.syncUrl = keepSyncUrl;
       if (!Array.isArray(this.data.documents)) this.data.documents = [];
-      this.saveData();
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+      } catch (_) {}
     }
+    if (this.syncUrl && this.isAdmin) {
+      this.pushAllToCloud();
+    }
+    this.notify('restore');
     return true;
   }
 }
@@ -6267,9 +6682,9 @@ function renderEvents(container) {
     });
   });
 
-  // Tick Có mặt / Bận (available to all members + organizers, preserving scroll position!)
+  // Tick Có mặt / Bận (available to all members + organizers, synced online!)
   container.querySelectorAll('[data-tick-att]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const [evtId, mhv, targetVal] = btn.dataset.tickAtt.split('|');
       const evt = store.data.events.find((e) => e.id === evtId);
       if (!evt) return;
@@ -6278,20 +6693,34 @@ function renderEvents(container) {
 
       if (!evt.attendance) evt.attendance = {};
       const current = normalizeAttendanceStatus(evt.attendance[mhv]);
-      evt.attendance[mhv] = current === targetVal ? '' : targetVal;
-      store.saveData();
+      const nextStatus = current === targetVal ? '' : targetVal;
+
       const stu = store.students.find((s) => s.mhv === mhv);
-      if (stu) {
-        showToast(
-          evt.attendance[mhv]
-            ? `${stu.hoTen}: Đã tick "${evt.attendance[mhv]}"`
-            : `${stu.hoTen}: Đã bỏ tick phản hồi`,
-          evt.attendance[mhv] === 'Có mặt' ? 'success' : 'info'
-        );
-      }
+      const promise = store.voteAttendance(evtId, mhv, nextStatus);
       renderEvents(container);
       const restoredBox = container.querySelector(`[data-checklist-scroll="${CSS.escape(evtId)}"]`);
       if (restoredBox) restoredBox.scrollTop = savedScrollTop;
+
+      const res = await promise;
+      if (res.ok) {
+        if (stu) {
+          const suffix = res.synced ? ' (đã lưu trực tuyến)' : '';
+          showToast(
+            nextStatus
+              ? `${stu.hoTen}: Đã chọn "${nextStatus}"${suffix}`
+              : `${stu.hoTen}: Đã bỏ chọn${suffix}`,
+            nextStatus === 'Có mặt' ? 'success' : 'info'
+          );
+        }
+        const curBox = container.querySelector(`[data-checklist-scroll="${CSS.escape(evtId)}"]`);
+        const curScroll = curBox ? curBox.scrollTop : savedScrollTop;
+        renderEvents(container);
+        const afterBox = container.querySelector(`[data-checklist-scroll="${CSS.escape(evtId)}"]`);
+        if (afterBox) afterBox.scrollTop = curScroll;
+      } else {
+        showToast('Không thể lưu phản hồi trực tuyến. Vui lòng kiểm tra mạng và thử lại!', 'error');
+        renderEvents(container);
+      }
     });
   });
 
@@ -6771,6 +7200,36 @@ function renderShell() {
 
   document.getElementById('adminBanner').hidden = !isAdmin;
   document.getElementById('sidebarAdminTools').hidden = !isAdmin;
+  renderSyncBadge();
+}
+
+function renderSyncBadge() {
+  const el = document.getElementById('topbarSyncBadge');
+  if (!el) return;
+  if (!store.syncUrl) {
+    el.hidden = true;
+    return;
+  }
+  el.hidden = false;
+  const st = store.syncStatus;
+  if (st === 'syncing') {
+    el.className = 'sync-pill syncing';
+    el.innerHTML = `<span class="sync-dot"></span><span>Đang đồng bộ...</span>`;
+  } else if (st === 'synced') {
+    el.className = 'sync-pill synced';
+    el.innerHTML = `<span class="sync-dot"></span><span>Trực tuyến</span>`;
+    if (store.lastSyncAt) {
+      el.title = `Đã đồng bộ trực tuyến lúc ${store.lastSyncAt.toLocaleTimeString('vi-VN')} • Bấm để làm mới`;
+    }
+  } else if (st === 'error') {
+    el.className = 'sync-pill error';
+    el.innerHTML = `<span class="sync-dot"></span><span>Lỗi lưu</span>`;
+    el.title = 'Đồng bộ trực tuyến bị gián đoạn • Bấm để thử lại';
+  } else {
+    el.className = 'sync-pill offline';
+    el.innerHTML = `<span class="sync-dot"></span><span>Ngoại tuyến</span>`;
+    el.title = 'Đang xem bản lưu tạm • Bấm để kết nối lại';
+  }
 }
 
 function renderCurrentView() {
@@ -6844,6 +7303,22 @@ function openAdminSettingsModal() {
         </div>
       </form>
 
+      <div class="card card-padded mb-3" style="background:var(--navy-50);border-color:var(--navy-100);">
+        <div class="flex justify-between items-center flex-wrap gap-2 mb-1">
+          <strong style="font-size:0.92rem;color:var(--navy-900);">Đồng bộ trực tuyến (Google Cloud)</strong>
+          <span class="badge ${store.syncStatus === 'synced' ? 'badge-success' : 'badge-neutral'}">${store.syncUrl ? (store.syncStatus === 'synced' ? 'Đang kết nối' : 'Đang đồng bộ / Chờ mạng') : 'Chưa bật'}</span>
+        </div>
+        <p class="text-secondary mb-2" style="font-size:0.82rem;">
+          Mọi thay đổi của Ban Cán Sự và lượt chọn <strong>Có mặt / Bận</strong> của 46 học viên được tự động lưu đồng bộ lên Google Sheet lớp.
+        </p>
+        ${store.syncUrl ? `
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-primary btn-xs" id="btnForcePushCloud">Đẩy toàn bộ dữ liệu lên Cloud</button>
+            <button type="button" class="btn btn-outline btn-xs" id="btnForcePullCloud">Tải lại từ Cloud</button>
+          </div>
+        ` : ''}
+      </div>
+
       <div class="card card-padded" style="background:var(--bg-subtle);">
         <h4 style="font-size:0.95rem;color:var(--navy-900);margin-bottom:8px;">Quản lý & Đồng bộ file dữ liệu</h4>
         <p class="text-secondary mb-2" style="font-size:0.84rem;">
@@ -6863,6 +7338,17 @@ function openAdminSettingsModal() {
     footerHtml: `<button type="button" class="btn btn-primary" id="btnCloseSet">Đóng</button>`,
     onOpen: (body, footer) => {
       footer.querySelector('#btnCloseSet')?.addEventListener('click', closeModal);
+      body.querySelector('#btnForcePushCloud')?.addEventListener('click', async () => {
+        const ok = await store.pushAllToCloud();
+        showToast(ok ? 'Đã đồng bộ toàn bộ dữ liệu lớp lên Google Cloud!' : 'Lỗi đồng bộ lên Cloud. Kiểm tra lại mã PIN hoặc mạng.', ok ? 'success' : 'error');
+      });
+      body.querySelector('#btnForcePullCloud')?.addEventListener('click', async () => {
+        await store.checkForUpdates(true);
+        closeModal();
+        showToast('Đã tải bản dữ liệu mới nhất từ Google Cloud!', 'success');
+        renderShell();
+        renderCurrentView();
+      });
       body.querySelector('#pinChangeForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
@@ -6912,6 +7398,27 @@ async function bootstrap() {
   document.getElementById('topbarRoleBtn')?.addEventListener('click', handleRoleToggle);
   document.getElementById('btnExitAdmin')?.addEventListener('click', handleRoleToggle);
   document.getElementById('btnAdminSettings')?.addEventListener('click', openAdminSettingsModal);
+
+  document.getElementById('topbarSyncBadge')?.addEventListener('click', async () => {
+    const updated = await store.checkForUpdates(true);
+    if (store.syncStatus === 'synced') {
+      showToast(updated ? 'Đã cập nhật dữ liệu mới nhất từ hệ thống!' : 'Dữ liệu đang ở bản mới nhất.', 'success');
+    } else {
+      showToast('Không thể kết nối máy chủ đồng bộ. Vui lòng thử lại.', 'error');
+    }
+  });
+
+  store.subscribeStatus(() => renderSyncBadge());
+  store.subscribe((_, reason) => {
+    if (reason === 'remote') {
+      const modalOpen = !document.getElementById('modalBackdrop')?.hidden;
+      const activeTag = document.activeElement?.tagName;
+      if (!modalOpen && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+        renderShell();
+        renderCurrentView();
+      }
+    }
+  });
 
   document.getElementById('btnExportAllBackup')?.addEventListener('click', () => {
     downloadFile(
