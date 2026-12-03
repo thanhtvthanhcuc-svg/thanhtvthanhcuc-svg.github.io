@@ -6293,9 +6293,14 @@ function renderDocumentsTab(documents, courses, isAdmin) {
                 <div class="text-muted" style="font-size:0.76rem;">Đăng bởi: ${escapeHtml(d.author || 'Ban Cán Sự')}</div>
 
                 <div class="flex items-center gap-2 flex-wrap" style="padding-top:10px;border-top:1px solid var(--border-color);">
+                  ${d.content ? `
+                    <button type="button" class="btn btn-gold btn-xs" data-read-doc="${escapeHtml(d.id)}">
+                      ${ICONS.book} Xem nội dung
+                    </button>
+                  ` : ''}
                   ${d.url ? `
                     <a class="btn btn-primary btn-xs" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">
-                      ${ICONS.external} Mở tài liệu
+                      ${ICONS.external} ${d.content ? 'Mở Drive' : 'Mở tài liệu'}
                     </a>
                     <button type="button" class="btn btn-zalo btn-xs" data-copy-doc="${escapeHtml(d.id)}">
                       ${ICONS.copy} Copy Zalo
@@ -6343,6 +6348,13 @@ function bindDocumentHandlers(container, documents, courses) {
     renderAcademics(container);
   });
 
+  container.querySelectorAll('[data-read-doc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const d = documents.find((x) => x.id === btn.dataset.readDoc);
+      if (d) openDocumentReaderModal(d);
+    });
+  });
+
   container.querySelectorAll('[data-copy-doc]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const d = documents.find((x) => x.id === btn.dataset.copyDoc);
@@ -6372,6 +6384,51 @@ function bindDocumentHandlers(container, documents, courses) {
       showToast('Đã xóa tài liệu.', 'success');
       renderAcademics(container);
     });
+  });
+}
+
+function openDocumentReaderModal(d) {
+  const formattedLines = String(d.content || '')
+    .split('\n')
+    .map((line) => {
+      const trimmed = line.trim();
+      if (!trimmed) return '<div style="height:8px;"></div>';
+      if (trimmed.startsWith('## ')) {
+        return `<h4 style="color:var(--navy-900);font-size:1rem;margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--border-color);">${escapeHtml(trimmed.slice(3))}</h4>`;
+      }
+      if (trimmed.startsWith('- ') || trimmed.startsWith('• ')) {
+        return `<div style="padding-left:14px;position:relative;margin:4px 0;font-size:0.9rem;color:var(--text-primary);"><span style="position:absolute;left:0;color:var(--gold-600);font-weight:700;">•</span>${escapeHtml(trimmed.slice(2))}</div>`;
+      }
+      return `<p style="margin:4px 0;font-size:0.9rem;color:var(--text-secondary);">${escapeHtml(trimmed)}</p>`;
+    })
+    .join('');
+
+  openModal({
+    title: d.title,
+    large: true,
+    bodyHtml: `
+      <div class="flex items-center gap-2 flex-wrap mb-3">
+        <span class="badge badge-navy">${escapeHtml(d.category || 'Slide bài giảng')}</span>
+        <span class="badge badge-info">📚 ${escapeHtml(d.courseCode || '')}</span>
+        <span class="text-muted" style="font-size:0.8rem;">Cập nhật: ${formatDateVN(d.date)} • ${escapeHtml(d.author || '')}</span>
+      </div>
+      <div class="card card-padded" style="background:var(--bg-subtle);max-height:58vh;overflow-y:auto;">
+        ${formattedLines}
+      </div>
+    `,
+    footerHtml: `
+      ${d.url ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">${ICONS.external} Mở kho Google Drive</a>` : ''}
+      <button type="button" class="btn btn-zalo btn-sm" id="btnCopyDocContent">${ICONS.copy} Copy tóm tắt gửi Zalo</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnCloseDocReader">Đóng</button>
+    `,
+    onOpen: (_, footer) => {
+      footer.querySelector('#btnCloseDocReader')?.addEventListener('click', closeModal);
+      footer.querySelector('#btnCopyDocContent')?.addEventListener('click', async () => {
+        const plain = `📘 ${d.title.toUpperCase()}\n\n${d.content}${d.url ? `\n\n🔗 Kho Drive tài liệu: ${normalizeUrl(d.url)}` : ''}`;
+        await copyToClipboard(plain);
+        showToast('Đã copy nội dung bài giảng gửi Zalo!', 'success');
+      });
+    }
   });
 }
 
@@ -6419,6 +6476,10 @@ function openDocumentForm(existing, courses, onSaved) {
           <label class="form-label">Mô tả ngắn / Hướng dẫn sử dụng</label>
           <textarea class="textarea" name="description" placeholder="VD: Tài liệu đọc trước buổi thảo luận ngày 19/12...">${escapeHtml(existing?.description || '')}</textarea>
         </div>
+        <div class="form-field">
+          <label class="form-label">Nội dung tóm tắt / Đề cương đọc trực tiếp (tùy chọn)</label>
+          <textarea class="textarea" style="min-height:110px;" name="content" placeholder="Dùng ## Tiêu đề mục và - gạch đầu dòng để hiển thị đẹp...">${escapeHtml(existing?.content || '')}</textarea>
+        </div>
       </form>
     `,
     footerHtml: `
@@ -6438,7 +6499,8 @@ function openDocumentForm(existing, courses, onSaved) {
           url: normalizeUrl(fd.get('url')),
           date: String(fd.get('date') || getTodayISO()),
           author: String(fd.get('author') || 'Ban Cán Sự').trim(),
-          description: String(fd.get('description') || '').trim()
+          description: String(fd.get('description') || '').trim(),
+          content: String(fd.get('content') || '').trim()
         };
         if (!Array.isArray(store.data.documents)) store.data.documents = [];
         if (isEdit) {
