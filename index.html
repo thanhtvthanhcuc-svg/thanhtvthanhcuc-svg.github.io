@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>Cổng Thông Tin Lớp N1 - Cao học QLKT 32B (TMU)</title>
-  <meta name="description" content="Cổng thông tin quản lý lớp học, danh bạ kết nối, lịch sinh nhật, sự kiện giao lưu và thời khóa biểu học tập của Lớp N1 - Cao học Quản lý Kinh tế 32B (Trường Đại học Thương mại)." />
+  <meta name="description" content="Cổng thông tin Lớp N1 - Cao học Quản lý Kinh tế K32B (Trường Đại học Thương mại): Thời khóa biểu, Tài liệu học tập, Danh bạ học viên, Sự kiện và Lịch sinh nhật." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -2286,6 +2286,100 @@ svg {
   text-decoration: none !important;
 }
 
+/* Structured Document Folders */
+.doc-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 860px) {
+  .doc-folder-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+}
+
+.doc-folder-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-xs);
+}
+
+.doc-folder-btn:hover {
+  border-color: var(--navy-700);
+  transform: translateY(-1px);
+}
+
+.doc-folder-btn.active {
+  background: var(--navy-50);
+  border: 2px solid var(--navy-800);
+  box-shadow: 0 4px 12px rgba(15, 42, 74, 0.08);
+}
+
+.doc-folder-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-soft, var(--navy-100));
+  color: var(--c-main, var(--navy-900));
+  flex-shrink: 0;
+}
+
+.doc-folder-name {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--navy-900);
+  line-height: 1.3;
+}
+
+.doc-folder-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.doc-folder-section {
+  margin-bottom: 22px;
+}
+
+.doc-folder-section:last-child {
+  margin-bottom: 0;
+}
+
+.doc-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--c-main, var(--navy-800));
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+}
+
+.doc-section-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
   </style>
 </head>
 <body>
@@ -2296,7 +2390,7 @@ svg {
         <div class="brand-emblem" aria-hidden="true">TMU</div>
         <div class="brand-text">
           <div class="brand-title">Lớp N1 • QLKT 32B</div>
-          <div class="brand-sub">Cao học Đại học Thương mại</div>
+          <div class="brand-sub">Viện ĐTSĐH • ĐH Thương mại</div>
         </div>
       </div>
 
@@ -2344,11 +2438,11 @@ svg {
         <div class="admin-banner-inner">
           <div class="admin-banner-text">
             <span class="admin-dot"></span>
-            <strong>Chế độ Ban Cán Sự (Quản trị):</strong> Bạn có quyền thêm, sửa, xóa dữ liệu, cập nhật thời khóa biểu và điểm danh sự kiện. Mọi thay đổi được lưu tự động trên trình duyệt.
+            <strong>Chế độ Ban Cán Sự:</strong> Có quyền thêm, chỉnh sửa, xóa thông báo, thời khóa biểu, tài liệu, danh bạ và sự kiện.
           </div>
           <div class="admin-banner-actions">
             <button type="button" class="btn btn-xs btn-amber-outline" id="btnAdminSettings">Đổi PIN / Sao lưu</button>
-            <button type="button" class="btn btn-xs btn-amber-solid" id="btnExitAdmin">Thoát về Thành viên</button>
+            <button type="button" class="btn btn-xs btn-amber-solid" id="btnExitAdmin">Thoát Admin</button>
           </div>
         </div>
       </div>
@@ -2381,7 +2475,7 @@ svg {
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script type="module">
+  <script>
 // === js/utils.js ===
 // Core utility functions for Lớp N1 - Cao học QLKT 32B (TMU)
 
@@ -3066,1732 +3160,6 @@ class PortalStore {
 const store = new PortalStore();
 
 
-// === js/views/dashboard.js ===
-
-
-
-function renderDashboard(container, navigate) {
-  const students = store.students;
-  const data = store.data;
-  const isAdmin = store.isAdmin;
-
-  const maleCount = students.filter((s) => s.gioiTinh === 'Nam').length;
-  const femaleCount = students.length - maleCount;
-  const gen8x = students.filter((s) => getGeneration(s.ngaySinh) === '8x').length;
-  const gen9x = students.filter((s) => getGeneration(s.ngaySinh) === '9x').length;
-  const gen2k = students.filter((s) => getGeneration(s.ngaySinh) === '2k').length;
-
-  const activeCourses = (data.courses || []).filter((c) => c.status === 'Đang học' || c.status === 'Sắp học');
-  const nextExamCourse = activeCourses
-    .filter((c) => c.examDate)
-    .sort((a, b) => a.examDate.localeCompare(b.examDate))[0];
-  const upcomingCourseDeadlines = activeCourses
-    .filter((c) => c.deadline)
-    .sort((a, b) => a.deadline.localeCompare(b.deadline));
-  const nextDeadline = upcomingCourseDeadlines[0];
-
-  const upcomingEvents = (data.events || [])
-    .filter((e) => e.status === 'Sắp tới')
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const nextEvent = upcomingEvents[0];
-  const nextEventGoing = nextEvent
-    ? Object.values(nextEvent.attendance || {}).filter((v) => v === 'Có mặt' || v === 'Tham gia').length
-    : 0;
-
-  const radar = getBirthdayRadar(students);
-  const pinnedAnnouncements = (data.announcements || [])
-    .filter((a) => a.pinned)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3);
-
-  const otherAnnouncementsCount = (data.announcements || []).length - pinnedAnnouncements.length;
-  const connectedStudents = students.filter(isProfileConnected);
-  const connectedPct = students.length ? Math.round((connectedStudents.length / students.length) * 100) : 0;
-
-  container.innerHTML = `
-    <section class="hero-banner">
-      <div class="hero-kicker">★ TRƯỜNG ĐẠI HỌC THƯƠNG MẠI • TMU</div>
-      <h2 class="hero-title">Chào mừng đến với ${escapeHtml(data.meta.className)}</h2>
-      <p class="hero-desc">
-        Không gian kết nối ${students.length} học viên từ 8x đến 2k — tập trung Danh bạ chuyên môn, Lịch sinh nhật, Giao lưu sự kiện và Thời khóa biểu học tập.
-      </p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-gold btn-sm" data-nav="directory">
-          ${ICONS.users} Danh bạ ${students.length} thành viên
-        </button>
-        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" data-nav="academics">
-          ${ICONS.book} Xem Thời khóa biểu
-        </button>
-      </div>
-    </section>
-
-    <!-- 4 Quick KPIs -->
-    <section class="kpi-grid" aria-label="Thống kê nhanh">
-      <div class="kpi-card clickable" data-nav="directory">
-        <div class="kpi-top">
-          <span class="kpi-label">Sĩ số lớp học</span>
-          <span class="kpi-icon navy">${ICONS.users}</span>
-        </div>
-        <div class="kpi-value">${students.length} học viên</div>
-        <div class="kpi-sub">${maleCount} Nam · ${femaleCount} Nữ &nbsp;|&nbsp; ${gen8x} (8x) · ${gen9x} (9x) · ${gen2k} (2k)</div>
-      </div>
-
-      <div class="kpi-card clickable" data-nav="directory">
-        <div class="kpi-top">
-          <span class="kpi-label">Hồ sơ đã kết nối</span>
-          <span class="kpi-icon green">${ICONS.check}</span>
-        </div>
-        <div class="kpi-value text-success">${connectedStudents.length}/${students.length}</div>
-        <div class="kpi-sub">${connectedPct}% thành viên đã chia sẻ nghề nghiệp & sở thích</div>
-      </div>
-
-      <div class="kpi-card clickable" data-nav="academics">
-        <div class="kpi-top">
-          <span class="kpi-label">Học phần hiện tại / sắp tới</span>
-          <span class="kpi-icon sky">${ICONS.book}</span>
-        </div>
-        <div class="kpi-value">${activeCourses.length} môn học</div>
-        <div class="kpi-sub">
-          ${nextExamCourse
-            ? `Thi dự kiến: ${formatDateVN(nextExamCourse.examDate)} • ${escapeHtml(activeCourses.map((c) => c.code).join(', '))}`
-            : (nextDeadline ? `Hạn gần nhất: ${formatDateVN(nextDeadline.deadline)} (${escapeHtml(nextDeadline.code)})` : 'Chưa có lịch học mới')
-          }
-        </div>
-      </div>
-
-      <div class="kpi-card clickable" data-nav="events">
-        <div class="kpi-top">
-          <span class="kpi-label">Sự kiện sắp tới</span>
-          <span class="kpi-icon amber">${ICONS.calendar}</span>
-        </div>
-        <div class="kpi-value">${upcomingEvents.length} sự kiện</div>
-        <div class="kpi-sub">
-          ${nextEvent ? `${formatDateVN(nextEvent.date)} • ${nextEventGoing}/${students.length} có mặt` : 'Chưa có sự kiện mới'}
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick MS Teams Online Classrooms Strip -->
-    ${activeCourses.some((c) => c.teamsUrl) ? `
-      <section class="card card-padded mb-3" style="background:linear-gradient(135deg,#eef2ff 0%,#ffffff 75%);border-color:#c7d2fe;">
-        <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="live-dot"></span>
-            <strong style="color:var(--navy-900);font-size:0.98rem;">💻 Link vào lớp học Online (MS Teams) — Lớp 32BQLKT.N1</strong>
-          </div>
-          <button type="button" class="btn btn-soft btn-xs" data-nav="academics">Xem chi tiết Thời khóa biểu &rarr;</button>
-        </div>
-        <div class="form-grid form-grid-2" style="gap:10px;">
-          ${activeCourses.filter((c) => c.teamsUrl).map((c) => `
-            <div class="flex justify-between items-center gap-2 flex-wrap" style="background:#fff;border:1px solid var(--border-color);border-radius:12px;padding:10px 14px;">
-              <div style="min-width:0;">
-                <div class="font-bold" style="color:var(--navy-900);font-size:0.92rem;">${escapeHtml(c.name)}</div>
-                <div class="text-muted" style="font-size:0.78rem;">${escapeHtml(c.lecturer)} • ${escapeHtml(c.schedule)}</div>
-              </div>
-              <div class="flex gap-1 flex-wrap">
-                <a class="btn btn-teams btn-xs" href="${escapeHtml(normalizeUrl(c.teamsUrl))}" target="_blank" rel="noopener">
-                  ${ICONS.external} Vào MS Teams
-                </a>
-                <button type="button" class="btn btn-outline btn-xs" data-dash-copy-teams="${escapeHtml(c.id)}" title="Copy link MS Teams">${ICONS.copy}</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-    ` : ''}
-
-    <div class="two-col-grid">
-      <!-- Pinned Announcements -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title">${ICONS.pin} Bảng tin & Thông báo ghim (Top 3)</h3>
-          <div class="flex gap-1 items-center">
-            ${otherAnnouncementsCount > 0 ? `<button type="button" class="btn btn-ghost btn-xs" id="btnViewAllAnn">Xem tất cả (${data.announcements.length})</button>` : ''}
-            ${isAdmin ? `<button type="button" class="btn btn-primary btn-xs" id="btnAddAnnouncement">${ICONS.plus} Đăng tin</button>` : ''}
-          </div>
-        </div>
-        <div class="card-body">
-          ${pinnedAnnouncements.length === 0
-            ? `<div class="empty-state">Chưa có thông báo ghim nào từ Ban Cán Sự.</div>`
-            : pinnedAnnouncements.map((ann) => renderAnnouncementItem(ann, isAdmin)).join('')
-          }
-        </div>
-      </section>
-
-      <!-- Birthday Radar -->
-      <section class="card">
-        <div class="card-header">
-          <h3 class="card-title">${ICONS.cake} Radar Sinh nhật (Tháng ${radar.currentMonth})</h3>
-          <button type="button" class="btn btn-soft btn-xs" data-nav="birthdays">Lịch 12 tháng &rarr;</button>
-        </div>
-        <div class="card-body">
-          ${renderRadarSection('🎂 Sinh nhật HÔM NAY', radar.todayList, true)}
-          ${renderRadarSection('🎈 Sắp tới trong 7 ngày', radar.weekList, false)}
-          ${renderRadarSection(`📅 Tất cả sinh nhật Tháng ${radar.currentMonth}`, radar.monthList, false, true)}
-        </div>
-      </section>
-    </div>
-
-    <!-- Community Connection Spotlight -->
-    <section class="card mt-3">
-      <div class="card-header">
-        <div>
-          <h3 class="card-title">${ICONS.users} Góc Kết nối thành viên Lớp N1</h3>
-          <div class="text-muted" style="font-size:0.82rem;margin-top:2px;">
-            ${connectedStudents.length}/${students.length} thành viên (${connectedPct}%) đã chia sẻ thông tin nghề nghiệp & sở thích để dễ giao lưu
-          </div>
-        </div>
-        <div class="flex gap-2 flex-wrap">
-          <button type="button" class="btn btn-soft btn-xs" data-nav="directory">Xem đủ ${students.length} người &rarr;</button>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="progress-track mb-3">
-          <div class="progress-fill" style="width:${Math.max(connectedPct, 4)}%;"></div>
-        </div>
-        ${connectedStudents.length === 0
-          ? `<div class="empty-state">Chưa có thành viên nào cập nhật thông tin kết nối. Hãy là người đầu tiên chia sẻ!</div>`
-          : `<div class="three-col-grid">
-              ${connectedStudents.slice(0, 6).map((s) => `
-                <div style="background:var(--bg-subtle);border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;">
-                  <div class="flex items-center justify-between gap-2 mb-1">
-                    <strong style="color:var(--navy-900);">${escapeHtml(s.hoTen)}</strong>
-                    <span class="badge ${getGenerationBadgeClass(getGeneration(s.ngaySinh))}">${getGeneration(s.ngaySinh)}</span>
-                  </div>
-                  ${s.vaiTro !== 'Thành viên' ? `<span class="badge badge-gold mb-2">★ ${escapeHtml(s.vaiTro)}</span>` : ''}
-                  ${s.coQuan ? `<div style="font-size:0.83rem;color:var(--text-secondary);">🏢 ${escapeHtml(s.coQuan)}</div>` : ''}
-                  ${s.linhVuc ? `<div style="font-size:0.83rem;color:var(--navy-700);font-weight:600;">💼 ${escapeHtml(s.linhVuc)}</div>` : ''}
-                  ${s.queQuan ? `<div style="font-size:0.82rem;color:var(--text-muted);">📍 Quê quán: ${escapeHtml(s.queQuan)}</div>` : ''}
-                  ${(s.soThich || []).length ? `<div class="flex gap-1 flex-wrap mt-2">${s.soThich.map((h) => `<span class="chip">${escapeHtml(h)}</span>`).join('')}</div>` : ''}
-                </div>
-              `).join('')}
-            </div>`
-        }
-      </div>
-    </section>
-  `;
-
-  // Navigation clicks
-  container.querySelectorAll('[data-nav]').forEach((el) => {
-    el.addEventListener('click', () => navigate(el.dataset.nav));
-  });
-
-  // Quick copy MS Teams link from Dashboard
-  container.querySelectorAll('[data-dash-copy-teams]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const c = (store.data.courses || []).find((x) => x.id === btn.dataset.dashCopyTeams);
-      if (!c || !c.teamsUrl) return;
-      await copyToClipboard(`💻 Link học Online MS Teams — ${c.name} (${c.classCode || c.code})\n👨‍🏫 GV: ${c.lecturer}\n🔗 ${normalizeUrl(c.teamsUrl)}`);
-      showToast(`Đã copy link MS Teams môn ${c.name}!`, 'success');
-    });
-  });
-
-  // Copy birthday wish buttons
-  container.querySelectorAll('[data-copy-wish]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const mhv = btn.dataset.copyWish;
-      const student = store.students.find((s) => s.mhv === mhv);
-      if (!student) return;
-      const wish = buildBirthdayWishZalo(student);
-      await copyToClipboard(wish);
-      showToast(`Đã copy lời chúc Zalo cho ${student.hoTen}!`, 'success');
-    });
-  });
-
-  // View all announcements (with Admin edit/delete support!)
-  container.querySelector('#btnViewAllAnn')?.addEventListener('click', () => {
-    openModal({
-      title: `Tất cả thông báo lớp (${data.announcements.length})`,
-      large: true,
-      bodyHtml: (data.announcements || [])
-        .slice()
-        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.date.localeCompare(a.date))
-        .map((ann) => renderAnnouncementItem(ann, isAdmin))
-        .join(''),
-      onOpen: (body) => {
-        body.querySelectorAll('[data-edit-ann]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const ann = data.announcements.find((a) => a.id === btn.dataset.editAnn);
-            if (ann) {
-              closeModal();
-              openAnnouncementForm(ann, () => renderDashboard(container, navigate));
-            }
-          });
-        });
-        body.querySelectorAll('[data-del-ann]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (!confirm('Xóa thông báo này khỏi bảng tin lớp?')) return;
-            data.announcements = data.announcements.filter((a) => a.id !== btn.dataset.delAnn);
-            store.saveData();
-            closeModal();
-            showToast('Đã xóa thông báo.', 'success');
-            renderDashboard(container, navigate);
-          });
-        });
-      }
-    });
-  });
-
-  // Admin announcement CRUD
-  container.querySelector('#btnAddAnnouncement')?.addEventListener('click', () => {
-    openAnnouncementForm(null, () => renderDashboard(container, navigate));
-  });
-
-  container.querySelectorAll('[data-edit-ann]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const ann = data.announcements.find((a) => a.id === btn.dataset.editAnn);
-      if (ann) openAnnouncementForm(ann, () => renderDashboard(container, navigate));
-    });
-  });
-
-  container.querySelectorAll('[data-del-ann]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!confirm('Xóa thông báo này khỏi bảng tin lớp?')) return;
-      data.announcements = data.announcements.filter((a) => a.id !== btn.dataset.delAnn);
-      store.saveData();
-      showToast('Đã xóa thông báo.', 'success');
-      renderDashboard(container, navigate);
-    });
-  });
-}
-
-function renderAnnouncementItem(ann, isAdmin) {
-  const catClass =
-    ann.category === 'Học tập' ? 'badge-info' :
-    ann.category === 'Sự kiện' ? 'badge-gold' :
-    ann.category === 'Tài chính' ? 'badge-success' : 'badge-navy';
-
-  return `
-    <article class="announcement-item ${ann.pinned ? 'pinned' : ''}">
-      <div class="flex justify-between items-center gap-2 flex-wrap mb-2">
-        <div class="flex items-center gap-1 flex-wrap">
-          ${ann.pinned ? `<span class="badge badge-gold">📌 Ghim</span>` : ''}
-          <span class="badge ${catClass}">${escapeHtml(ann.category)}</span>
-          <span class="text-muted" style="font-size:0.78rem;">${formatDateVN(ann.date)}</span>
-        </div>
-        ${isAdmin ? `
-          <div class="flex gap-1">
-            <button type="button" class="btn btn-ghost btn-xs" data-edit-ann="${escapeHtml(ann.id)}" title="Sửa">${ICONS.edit}</button>
-            <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-ann="${escapeHtml(ann.id)}" title="Xóa">${ICONS.trash}</button>
-          </div>
-        ` : ''}
-      </div>
-      <h4 style="font-size:0.97rem;color:var(--navy-900);margin-bottom:6px;">${escapeHtml(ann.title)}</h4>
-      <p style="font-size:0.87rem;color:var(--text-secondary);">${escapeHtml(ann.content)}</p>
-      <div class="text-muted mt-1" style="font-size:0.77rem;">Người đăng: ${escapeHtml(ann.author)}</div>
-    </article>
-  `;
-}
-
-function renderRadarSection(title, list, isToday, compact = false) {
-  if (!list.length) {
-    if (isToday) {
-      return `
-        <div class="radar-group">
-          <div class="radar-label">${title}</div>
-          <div class="text-muted" style="font-size:0.84rem;padding:6px 0;">Hôm nay chưa có thành viên nào sinh nhật.</div>
-        </div>
-      `;
-    }
-    return '';
-  }
-
-  return `
-    <div class="radar-group">
-      <div class="radar-label">${title} (${list.length})</div>
-      ${list.map((s) => {
-        const gen = getGeneration(s.ngaySinh);
-        const dayBadge = s._daysLeft === 0
-          ? `<span class="badge badge-gold">Hôm nay!</span>`
-          : (s._daysLeft > 0 && s._daysLeft <= 7)
-            ? `<span class="badge badge-info">Còn ${s._daysLeft} ngày</span>`
-            : `<span class="badge badge-neutral">Ngày ${formatDayMonth(s.ngaySinh)}</span>`;
-
-        return `
-          <div class="radar-item ${s._daysLeft === 0 ? 'today' : ''}">
-            <div style="min-width:0;">
-              <div class="flex items-center gap-1 flex-wrap">
-                <strong style="color:var(--navy-900);font-size:0.92rem;">${escapeHtml(s.hoTen)}</strong>
-                <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
-                ${dayBadge}
-              </div>
-              ${!compact ? `<div class="text-muted" style="font-size:0.78rem;margin-top:2px;">${formatDateVN(s.ngaySinh)} • ${escapeHtml(s.linhVuc || '')}</div>` : ''}
-            </div>
-            <button type="button" class="btn btn-zalo btn-xs" data-copy-wish="${escapeHtml(s.mhv)}" title="Copy lời chúc Zalo">
-              ${ICONS.copy} Copy Zalo
-            </button>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `;
-}
-
-function openAnnouncementForm(existing, onSaved) {
-  const isEdit = Boolean(existing);
-  openModal({
-    title: isEdit ? 'Chỉnh sửa thông báo' : 'Đăng thông báo mới từ Ban Cán Sự',
-    bodyHtml: `
-      <form id="annForm" class="form-grid">
-        <div class="form-field">
-          <label class="form-label">Tiêu đề thông báo *</label>
-          <input class="input" name="title" required value="${escapeHtml(existing?.title || '')}" placeholder="VD: Lịch thi hết môn Kinh tế Vĩ mô..." />
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Phân loại</label>
-            <select class="select" name="category">
-              ${['Học tập', 'Sự kiện', 'Thông báo chung'].map((c) => `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label">Ngày đăng</label>
-            <input class="input" type="date" name="date" value="${escapeHtml(existing?.date || getTodayISO())}" />
-          </div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Người đăng</label>
-          <input class="input" name="author" value="${escapeHtml(existing?.author || 'Ban Cán Sự Lớp N1')}" />
-        </div>
-        <div class="form-field">
-          <label class="form-label">Nội dung chi tiết *</label>
-          <textarea class="textarea" name="content" required placeholder="Nhập nội dung thông báo rõ ràng...">${escapeHtml(existing?.content || '')}</textarea>
-        </div>
-        <label class="flex items-center gap-2" style="cursor:pointer;">
-          <input type="checkbox" name="pinned" ${existing ? (existing.pinned ? 'checked' : '') : 'checked'} />
-          <span class="form-label">Ghim lên Bảng tin Trang chủ (Top 3)</span>
-        </label>
-      </form>
-    `,
-    footerHtml: `
-      <button type="button" class="btn btn-outline" id="btnCancelAnn">Hủy</button>
-      <button type="submit" form="annForm" class="btn btn-primary">${isEdit ? 'Lưu thay đổi' : 'Đăng thông báo'}</button>
-    `,
-    onOpen: (body, footer) => {
-      footer.querySelector('#btnCancelAnn')?.addEventListener('click', closeModal);
-      body.querySelector('#annForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const item = {
-          id: existing?.id || uid('ann'),
-          title: String(fd.get('title')).trim(),
-          category: String(fd.get('category')),
-          date: String(fd.get('date')) || getTodayISO(),
-          author: String(fd.get('author')).trim() || 'Ban Cán Sự',
-          content: String(fd.get('content')).trim(),
-          pinned: fd.get('pinned') === 'on'
-        };
-        if (isEdit) {
-          const idx = store.data.announcements.findIndex((a) => a.id === existing.id);
-          if (idx !== -1) store.data.announcements[idx] = item;
-        } else {
-          store.data.announcements.unshift(item);
-        }
-        store.saveData();
-        closeModal();
-        showToast(isEdit ? 'Đã cập nhật thông báo.' : 'Đã đăng thông báo mới!', 'success');
-        onSaved();
-      });
-    }
-  });
-}
-
-
-// === js/views/directory.js ===
-
-
-
-const viewState = {
-  mode: 'card', // 'card' | 'table'
-  search: '',
-  generation: 'all',
-  field: 'all',
-  hobby: 'all',
-  connectFilter: 'all', // 'all' | 'connected' | 'missing'
-  onlyWarnings: false
-};
-
-function renderDirectory(container) {
-  const students = store.students;
-  const isAdmin = store.isAdmin;
-  const dupSet = getDuplicateNameSet(students);
-
-  const connectedCount = students.filter(isProfileConnected).length;
-  const connectedPct = students.length ? Math.round((connectedCount / students.length) * 100) : 0;
-
-  const fields = [...new Set(students.map((s) => s.linhVuc).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
-  const hobbies = [...new Set(students.flatMap((s) => s.soThich || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
-  const warningTotal = students.filter((s) => getEffectiveWarnings(s, dupSet).length > 0).length;
-
-  const filtered = students.filter((s) => {
-    const gen = getGeneration(s.ngaySinh);
-    if (viewState.generation !== 'all' && gen !== viewState.generation) return false;
-    if (viewState.field !== 'all' && s.linhVuc !== viewState.field) return false;
-    if (viewState.hobby !== 'all' && !(s.soThich || []).includes(viewState.hobby)) return false;
-    if (viewState.connectFilter === 'connected' && !isProfileConnected(s)) return false;
-    if (viewState.connectFilter === 'missing' && isProfileConnected(s)) return false;
-    const warns = getEffectiveWarnings(s, dupSet);
-    if (viewState.onlyWarnings && warns.length === 0) return false;
-    if (viewState.search) {
-      const q = normalizeText(viewState.search);
-      const hay = normalizeText(
-        `${s.stt} ${s.mhv} ${s.hoTen} ${s.sdt} ${s.zalo} ${s.coQuan} ${s.linhVuc} ${s.queQuan} ${(s.soThich || []).join(' ')} ${s.gioiThieu} ${s.vaiTro} ${s.ghiChu}`
-      );
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  container.innerHTML = `
-    <!-- Networking & Profile Completion Hub -->
-    <section class="card card-padded mb-3" style="background:linear-gradient(135deg, #f2f6fc 0%, #ffffff 70%);border-color:var(--navy-100);">
-      <div class="flex justify-between items-center flex-wrap gap-3">
-        <div style="flex:1;min-width:240px;">
-          <div class="flex items-center gap-2 flex-wrap mb-1">
-            <strong style="color:var(--navy-900);font-size:1.02rem;">🤝 Góc Kết nối thành viên Lớp N1</strong>
-            <span class="badge badge-navy">${connectedCount}/${students.length} hồ sơ đã có thông tin kết nối (${connectedPct}%)</span>
-          </div>
-          <p class="text-secondary" style="font-size:0.86rem;margin-bottom:8px;">
-            Tra cứu nhanh ngành nghề, cơ quan, quê quán và sở thích chung của ${students.length} học viên lớp N1 để dễ làm quen và kết nối giao lưu.
-          </p>
-          <div class="progress-track" style="max-width:420px;">
-            <div class="progress-fill" style="width:${Math.max(connectedPct, 4)}%;"></div>
-          </div>
-        </div>
-
-        ${isAdmin ? `
-          <div class="flex gap-2 flex-wrap">
-            <button type="button" class="btn btn-zalo btn-sm" id="btnCopyCalloutZalo">
-              ${ICONS.copy} Mời lớp gửi thông tin (Zalo)
-            </button>
-          </div>
-        ` : ''}
-      </div>
-
-      ${(fields.length || hobbies.length) ? `
-        <div class="mt-3" style="padding-top:10px;border-top:1px solid var(--border-color);">
-          <div class="flex items-center gap-1 flex-wrap" style="font-size:0.8rem;">
-            <span class="text-muted font-semibold" style="margin-right:4px;">Kết nối nhanh theo chủ đề:</span>
-            ${fields.slice(0, 6).map((f) =>
-              `<button type="button" class="btn btn-xs ${viewState.field === f ? 'btn-primary' : 'btn-soft'}" data-quick-field="${escapeHtml(f)}">💼 ${escapeHtml(f)}</button>`
-            ).join('')}
-            ${hobbies.slice(0, 8).map((h) =>
-              `<button type="button" class="btn btn-xs ${viewState.hobby === h ? 'btn-gold' : 'btn-outline'}" data-quick-hobby="${escapeHtml(h)}">⚡ ${escapeHtml(h)}</button>`
-            ).join('')}
-          </div>
-        </div>
-      ` : ''}
-    </section>
-
-    <div class="toolbar">
-      <div class="toolbar-row">
-        <div class="search-box">
-          ${ICONS.search}
-          <input type="search" class="input" id="dirSearch" placeholder="Tìm tên, MHV, cơ quan, quê quán, sở thích, SĐT..." value="${escapeHtml(viewState.search)}" />
-        </div>
-
-        <select class="select select-inline" id="dirGen" aria-label="Lọc theo thế hệ">
-          <option value="all">Thế hệ: Tất cả</option>
-          <option value="8x" ${viewState.generation === '8x' ? 'selected' : ''}>Thế hệ 8x</option>
-          <option value="9x" ${viewState.generation === '9x' ? 'selected' : ''}>Thế hệ 9x</option>
-          <option value="2k" ${viewState.generation === '2k' ? 'selected' : ''}>Thế hệ 2k</option>
-        </select>
-
-        <select class="select select-inline" id="dirConnect" aria-label="Trạng thái thông tin kết nối">
-          <option value="all" ${viewState.connectFilter === 'all' ? 'selected' : ''}>Thông tin: Tất cả</option>
-          <option value="connected" ${viewState.connectFilter === 'connected' ? 'selected' : ''}>Đã có TT kết nối (${connectedCount})</option>
-          <option value="missing" ${viewState.connectFilter === 'missing' ? 'selected' : ''}>Chưa cập nhật (${students.length - connectedCount})</option>
-        </select>
-
-        <select class="select select-inline" id="dirField" aria-label="Lọc theo lĩnh vực">
-          <option value="all">Ngành nghề: Tất cả</option>
-          ${fields.map((f) => `<option value="${escapeHtml(f)}" ${viewState.field === f ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('')}
-        </select>
-
-        <select class="select select-inline" id="dirHobby" aria-label="Lọc theo sở thích">
-          <option value="all">Sở thích: Tất cả</option>
-          ${hobbies.map((h) => `<option value="${escapeHtml(h)}" ${viewState.hobby === h ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('')}
-        </select>
-      </div>
-
-      <div class="toolbar-row justify-between">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="badge badge-navy">Hiển thị ${filtered.length} / ${students.length} học viên</span>
-          <button type="button" class="btn btn-xs ${viewState.onlyWarnings ? 'btn-gold' : 'btn-outline'}" id="btnFilterWarn">
-            ${ICONS.alert} Cần lưu ý (${warningTotal})
-          </button>
-          ${(viewState.search || viewState.generation !== 'all' || viewState.field !== 'all' || viewState.hobby !== 'all' || viewState.connectFilter !== 'all' || viewState.onlyWarnings)
-            ? `<button type="button" class="btn btn-ghost btn-xs" id="btnResetFilters">Xóa bộ lọc</button>`
-            : ''}
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          <div class="tabs" role="tablist" aria-label="Chế độ hiển thị">
-            <button type="button" class="tab-btn ${viewState.mode === 'card' ? 'active' : ''}" data-view-mode="card">
-              ${ICONS.grid} Thẻ
-            </button>
-            <button type="button" class="tab-btn ${viewState.mode === 'table' ? 'active' : ''}" data-view-mode="table">
-              ${ICONS.list} Bảng
-            </button>
-          </div>
-
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportCSV">${ICONS.download} CSV</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportJSON">${ICONS.download} JSON</button>
-          ${isAdmin ? `
-            <button type="button" class="btn btn-soft btn-sm" id="btnImportData">${ICONS.upload} Import</button>
-            <button type="button" class="btn btn-primary btn-sm" id="btnAddStudent">${ICONS.plus} Thêm HV</button>
-          ` : ''}
-        </div>
-      </div>
-    </div>
-
-    ${filtered.length === 0
-      ? `<div class="empty-state">Không tìm thấy học viên phù hợp với bộ lọc hiện tại.</div>`
-      : viewState.mode === 'card'
-        ? `<div class="three-col-grid">${filtered.map((s) => renderStudentCard(s, dupSet, isAdmin)).join('')}</div>`
-        : renderStudentTable(filtered, dupSet, isAdmin)
-    }
-  `;
-
-  // Networking Hub Buttons
-  container.querySelector('#btnCopyCalloutZalo')?.addEventListener('click', async () => {
-    await copyToClipboard(buildProfileCalloutZalo(store.students));
-    showToast('Đã copy tin nhắn mời lớp gửi thông tin kết nối vào nhóm Zalo!', 'success');
-  });
-
-  container.querySelectorAll('[data-quick-field]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const val = btn.dataset.quickField;
-      viewState.field = viewState.field === val ? 'all' : val;
-      renderDirectory(container);
-    });
-  });
-
-  container.querySelectorAll('[data-quick-hobby]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const val = btn.dataset.quickHobby;
-      viewState.hobby = viewState.hobby === val ? 'all' : val;
-      renderDirectory(container);
-    });
-  });
-
-  // Filter events
-  const searchInput = container.querySelector('#dirSearch');
-  searchInput?.addEventListener('input', (e) => {
-    viewState.search = e.target.value;
-    renderDirectory(container);
-    const nextInput = container.querySelector('#dirSearch');
-    if (nextInput) {
-      nextInput.focus();
-      nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
-    }
-  });
-
-  container.querySelector('#dirGen')?.addEventListener('change', (e) => {
-    viewState.generation = e.target.value;
-    renderDirectory(container);
-  });
-
-  container.querySelector('#dirConnect')?.addEventListener('change', (e) => {
-    viewState.connectFilter = e.target.value;
-    renderDirectory(container);
-  });
-
-  container.querySelector('#dirField')?.addEventListener('change', (e) => {
-    viewState.field = e.target.value;
-    renderDirectory(container);
-  });
-
-  container.querySelector('#dirHobby')?.addEventListener('change', (e) => {
-    viewState.hobby = e.target.value;
-    renderDirectory(container);
-  });
-
-  container.querySelector('#btnFilterWarn')?.addEventListener('click', () => {
-    viewState.onlyWarnings = !viewState.onlyWarnings;
-    renderDirectory(container);
-  });
-
-  container.querySelector('#btnResetFilters')?.addEventListener('click', () => {
-    viewState.search = '';
-    viewState.generation = 'all';
-    viewState.field = 'all';
-    viewState.hobby = 'all';
-    viewState.connectFilter = 'all';
-    viewState.onlyWarnings = false;
-    renderDirectory(container);
-  });
-
-  container.querySelectorAll('[data-view-mode]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      viewState.mode = btn.dataset.viewMode;
-      renderDirectory(container);
-    });
-  });
-
-  // Export CSV / JSON
-  container.querySelector('#btnExportCSV')?.addEventListener('click', () => {
-    downloadFile('danh-ba-lop-n1-qlkt32b.csv', studentsToCSV(store.students), 'text/csv;charset=utf-8');
-    showToast('Đã xuất danh bạ ra file CSV (mở chuẩn trên Excel).', 'success');
-  });
-
-  container.querySelector('#btnExportJSON')?.addEventListener('click', () => {
-    downloadFile('students.json', JSON.stringify(store.students, null, 2), 'application/json;charset=utf-8');
-    showToast('Đã xuất file students.json chuẩn cấu trúc.', 'success');
-  });
-
-  // Admin: Import & Add
-  container.querySelector('#btnImportData')?.addEventListener('click', () => {
-    openImportModal(() => renderDirectory(container));
-  });
-
-  container.querySelector('#btnAddStudent')?.addEventListener('click', () => {
-    openStudentForm(null, () => renderDirectory(container));
-  });
-
-  // Detail / Admin Edit / Delete triggers
-  container.querySelectorAll('[data-view-student]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const s = store.students.find((x) => x.mhv === btn.dataset.viewStudent);
-      if (s) openStudentDetailModal(s, dupSet, isAdmin, () => renderDirectory(container));
-    });
-  });
-
-  container.querySelectorAll('[data-edit-student]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const s = store.students.find((x) => x.mhv === btn.dataset.editStudent);
-      if (s) openStudentForm(s, () => renderDirectory(container));
-    });
-  });
-
-  container.querySelectorAll('[data-del-student]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const s = store.students.find((x) => x.mhv === btn.dataset.delStudent);
-      if (!s) return;
-      if (!confirm(`Xóa học viên ${s.hoTen} (${s.mhv}) khỏi danh bạ?`)) return;
-      store.students = store.students.filter((x) => x.mhv !== s.mhv);
-      store.saveStudents();
-      showToast(`Đã xóa hồ sơ ${s.hoTen}.`, 'success');
-      renderDirectory(container);
-    });
-  });
-}
-
-function renderStudentCard(s, dupSet, isAdmin) {
-  const gen = getGeneration(s.ngaySinh);
-  const avatarCls = gen === '8x' ? 'avatar-8x' : gen === '9x' ? 'avatar-9x' : 'avatar-2k';
-  const warnings = getEffectiveWarnings(s, dupSet);
-  const isOfficer = s.vaiTro && s.vaiTro !== 'Thành viên';
-  const connected = isProfileConnected(s);
-  const zaloTarget = s.zalo || s.sdt;
-  const zaloHref = zaloTarget
-    ? (zaloTarget.startsWith('http') ? zaloTarget : `https://zalo.me/${encodeURIComponent(zaloTarget.replace(/\s+/g, ''))}`)
-    : '';
-
-  return `
-    <article class="student-card ${warnings.length ? 'has-warning' : ''}">
-      <div class="student-card-head">
-        <div class="avatar ${avatarCls}">${escapeHtml(getInitials(s.hoTen))}</div>
-        <div style="min-width:0;flex:1;">
-          <div class="flex items-center gap-1 flex-wrap">
-            <h3 class="student-name">${escapeHtml(s.hoTen)}</h3>
-          </div>
-          <div class="student-meta">#${s.stt} • ${escapeHtml(s.mhv)} • ${formatDateVN(s.ngaySinh)} (${escapeHtml(s.gioiTinh)})</div>
-          <div class="flex gap-1 flex-wrap mt-1">
-            <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
-            ${isOfficer ? `<span class="badge badge-gold">★ ${escapeHtml(s.vaiTro)}</span>` : ''}
-            ${connected ? `<span class="badge badge-success">✓ Đã kết nối</span>` : ''}
-            ${warnings.map((w) => `<span class="badge badge-danger">⚠ ${escapeHtml(w)}</span>`).join('')}
-          </div>
-        </div>
-      </div>
-
-      ${connected ? `
-        <div class="student-info-list">
-          ${s.coQuan ? `<div class="student-info-row">${ICONS.building} <span>${escapeHtml(s.coQuan)}</span></div>` : ''}
-          ${s.linhVuc ? `<div class="student-info-row">${ICONS.briefcase} <span><strong>${escapeHtml(s.linhVuc)}</strong></span></div>` : ''}
-          ${s.queQuan ? `<div class="student-info-row">${ICONS.mapPin} <span>Quê quán: ${escapeHtml(s.queQuan)}</span></div>` : ''}
-          ${s.gioiThieu ? `<div style="font-size:0.83rem;color:var(--text-secondary);background:var(--bg-subtle);padding:8px 10px;border-radius:8px;margin-top:2px;">“${escapeHtml(s.gioiThieu)}”</div>` : ''}
-        </div>
-      ` : `
-        <div style="font-size:0.84rem;color:var(--text-muted);background:var(--bg-subtle);padding:10px 12px;border-radius:10px;border:1px dashed var(--border-strong);">
-          Chưa bổ sung thông tin nghề nghiệp & sở thích kết nối.
-          ${s.ghiChu ? `<div style="color:var(--warning-600);margin-top:4px;font-size:0.8rem;">📌 ${escapeHtml(s.ghiChu)}</div>` : ''}
-        </div>
-      `}
-
-      ${(s.soThich || []).length ? `
-        <div class="flex gap-1 flex-wrap">
-          ${s.soThich.slice(0, 5).map((h) => `<span class="chip">${escapeHtml(h)}</span>`).join('')}
-        </div>
-      ` : ''}
-
-      <div class="student-card-actions">
-        <button type="button" class="btn btn-soft btn-xs" data-view-student="${escapeHtml(s.mhv)}">Xem hồ sơ</button>
-        ${zaloHref ? `<a class="btn btn-zalo btn-xs" href="${zaloHref}" target="_blank" rel="noopener">Zalo</a>` : ''}
-        ${s.sdt ? `<a class="btn btn-outline btn-xs" href="tel:${encodeURIComponent(s.sdt)}">${ICONS.phone} Gọi</a>` : ''}
-        ${isAdmin ? `
-          <button type="button" class="btn btn-ghost btn-xs" style="margin-left:auto;" data-edit-student="${escapeHtml(s.mhv)}" title="Sửa (Admin)">${ICONS.edit}</button>
-          <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-student="${escapeHtml(s.mhv)}" title="Xóa">${ICONS.trash}</button>
-        ` : ''}
-      </div>
-    </article>
-  `;
-}
-
-function renderStudentTable(list, dupSet, isAdmin) {
-  return `
-    <div class="card">
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>STT</th>
-              <th>MHV</th>
-              <th>Họ và tên</th>
-              <th>Ngày sinh / Thế hệ</th>
-              <th>Giới tính</th>
-              <th>SĐT / Zalo</th>
-              <th>Cơ quan / Công ty</th>
-              <th>Lĩnh vực</th>
-              <th>Quê quán</th>
-              <th>Sở thích</th>
-              <th>Thao tác</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${list.map((s) => {
-              const gen = getGeneration(s.ngaySinh);
-              const warnings = getEffectiveWarnings(s, dupSet);
-              return `
-                <tr>
-                  <td>${s.stt}</td>
-                  <td><code>${escapeHtml(s.mhv)}</code></td>
-                  <td>
-                    <div class="font-bold" style="color:var(--navy-900);">
-                      ${escapeHtml(s.hoTen)}
-                      ${s.vaiTro !== 'Thành viên' ? `<span class="badge badge-gold" style="margin-left:4px;">${escapeHtml(s.vaiTro)}</span>` : ''}
-                    </div>
-                    ${warnings.length ? `<div class="flex gap-1 flex-wrap mt-1">${warnings.map((w) => `<span class="badge badge-danger">⚠ ${escapeHtml(w)}</span>`).join('')}</div>` : ''}
-                  </td>
-                  <td>
-                    ${formatDateVN(s.ngaySinh)}
-                    <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
-                  </td>
-                  <td>${escapeHtml(s.gioiTinh)}</td>
-                  <td>
-                    ${s.sdt ? `<a href="tel:${encodeURIComponent(s.sdt)}">${escapeHtml(s.sdt)}</a>` : '<span class="text-muted">—</span>'}
-                  </td>
-                  <td style="min-width:190px;">${escapeHtml(s.coQuan || '—')}</td>
-                  <td>${s.linhVuc ? `<span class="badge badge-navy">${escapeHtml(s.linhVuc)}</span>` : '<span class="text-muted">—</span>'}</td>
-                  <td>${escapeHtml(s.queQuan || '—')}</td>
-                  <td>${(s.soThich || []).length ? s.soThich.map((h) => `<span class="chip">${escapeHtml(h)}</span>`).join(' ') : '<span class="text-muted">—</span>'}</td>
-                  <td>
-                    <div class="flex gap-1">
-                      <button type="button" class="btn btn-soft btn-xs" data-view-student="${escapeHtml(s.mhv)}">Chi tiết</button>
-                      ${isAdmin ? `
-                        <button type="button" class="btn btn-ghost btn-xs" data-edit-student="${escapeHtml(s.mhv)}" title="Sửa (Admin)">${ICONS.edit}</button>
-                        <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-student="${escapeHtml(s.mhv)}" title="Xóa">${ICONS.trash}</button>
-                      ` : ''}
-                    </div>
-                  </td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-function openStudentDetailModal(s, dupSet, isAdmin, onRefresh) {
-  const gen = getGeneration(s.ngaySinh);
-  const warnings = getEffectiveWarnings(s, dupSet);
-  const avatarCls = gen === '8x' ? 'avatar-8x' : gen === '9x' ? 'avatar-9x' : 'avatar-2k';
-  const zaloTarget = s.zalo || s.sdt;
-  const zaloHref = zaloTarget
-    ? (zaloTarget.startsWith('http') ? zaloTarget : `https://zalo.me/${encodeURIComponent(zaloTarget.replace(/\s+/g, ''))}`)
-    : '';
-
-  openModal({
-    title: `Hồ sơ thành viên #${s.stt}`,
-    bodyHtml: `
-      <div class="flex items-center gap-3 mb-3">
-        <div class="avatar ${avatarCls}" style="width:60px;height:60px;font-size:1.25rem;">${escapeHtml(getInitials(s.hoTen))}</div>
-        <div>
-          <h3 style="font-size:1.2rem;color:var(--navy-900);">${escapeHtml(s.hoTen)}</h3>
-          <div class="text-muted" style="font-size:0.86rem;">MHV: <strong>${escapeHtml(s.mhv)}</strong> • ${escapeHtml(s.gioiTinh)} • Sinh ngày ${formatDateVN(s.ngaySinh)}</div>
-          <div class="flex gap-1 flex-wrap mt-1">
-            <span class="badge ${getGenerationBadgeClass(gen)}">Thế hệ ${gen}</span>
-            <span class="badge ${s.vaiTro !== 'Thành viên' ? 'badge-gold' : 'badge-neutral'}">${escapeHtml(s.vaiTro)}</span>
-            ${warnings.map((w) => `<span class="badge badge-danger">⚠ ${escapeHtml(w)}</span>`).join('')}
-          </div>
-        </div>
-      </div>
-
-      ${s.gioiThieu ? `
-        <div class="card card-padded mb-3" style="background:var(--navy-50);border-color:var(--navy-100);font-size:0.9rem;color:var(--navy-900);">
-          <strong>💬 Giới thiệu kết nối:</strong> “${escapeHtml(s.gioiThieu)}”
-        </div>
-      ` : ''}
-
-      <div class="card card-padded" style="background:var(--bg-subtle);">
-        <div class="form-grid form-grid-2" style="gap:12px;">
-          <div>
-            <div class="text-muted" style="font-size:0.78rem;">Cơ quan / Công ty</div>
-            <div class="font-semibold">${escapeHtml(s.coQuan || 'Chưa cập nhật')}</div>
-          </div>
-          <div>
-            <div class="text-muted" style="font-size:0.78rem;">Lĩnh vực chuyên môn</div>
-            <div class="font-semibold">${escapeHtml(s.linhVuc || 'Chưa cập nhật')}</div>
-          </div>
-          <div>
-            <div class="text-muted" style="font-size:0.78rem;">Số điện thoại / Zalo</div>
-            <div class="font-semibold">${escapeHtml(s.sdt || s.zalo || 'Chưa cập nhật')}</div>
-          </div>
-          <div>
-            <div class="text-muted" style="font-size:0.78rem;">Quê quán</div>
-            <div class="font-semibold">${escapeHtml(s.queQuan || 'Chưa cập nhật')}</div>
-          </div>
-        </div>
-        ${s.facebook ? `
-          <div class="mt-2">
-            <div class="text-muted" style="font-size:0.78rem;">Facebook / LinkedIn</div>
-            <a href="${escapeHtml(normalizeUrl(s.facebook))}" target="_blank" rel="noopener">${escapeHtml(s.facebook)}</a>
-          </div>
-        ` : ''}
-        <div class="mt-3">
-          <div class="text-muted" style="font-size:0.78rem;">Sở thích kết nối</div>
-          <div class="flex gap-1 flex-wrap mt-1">
-            ${(s.soThich || []).length ? s.soThich.map((h) => `<span class="chip">${escapeHtml(h)}</span>`).join('') : '<span class="text-muted">Chưa cập nhật</span>'}
-          </div>
-        </div>
-        ${s.ghiChu ? `
-          <div class="mt-3">
-            <div class="text-muted" style="font-size:0.78rem;">Ghi chú Ban Cán Sự</div>
-            <div style="font-size:0.9rem;">${escapeHtml(s.ghiChu)}</div>
-          </div>
-        ` : ''}
-      </div>
-    `,
-    footerHtml: `
-      ${s.sdt ? `<a class="btn btn-outline btn-sm" href="tel:${encodeURIComponent(s.sdt)}">${ICONS.phone} Gọi điện</a>` : ''}
-      ${zaloHref ? `<a class="btn btn-zalo btn-sm" href="${zaloHref}" target="_blank" rel="noopener">Mở Zalo</a>` : ''}
-      <button type="button" class="btn btn-soft btn-sm" id="btnCopyContact">${ICONS.copy} Copy giới thiệu</button>
-      ${isAdmin ? `<button type="button" class="btn btn-primary btn-sm" id="btnEditFromDetail">${ICONS.shield} Sửa (Admin)</button>` : ''}
-    `,
-    onOpen: (_, footer) => {
-      footer.querySelector('#btnCopyContact')?.addEventListener('click', async () => {
-        await copyToClipboard(buildMemberIntroZalo(s));
-        showToast('Đã copy phiếu giới thiệu kết nối!', 'success');
-      });
-      footer.querySelector('#btnEditFromDetail')?.addEventListener('click', () => {
-        closeModal();
-        openStudentForm(s, onRefresh);
-      });
-    }
-  });
-}
-
-function openStudentForm(existing, onSaved) {
-  const isEdit = Boolean(existing);
-  const nextIdx = store.students.length + 1;
-  openModal({
-    title: isEdit ? `Chỉnh sửa hồ sơ (Admin): ${existing.hoTen}` : 'Thêm học viên mới vào Lớp N1',
-    large: true,
-    bodyHtml: `
-      <form id="studentForm" class="form-grid">
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Mã học viên (MHV) *</label>
-            <input class="input" name="mhv" required value="${escapeHtml(existing?.mhv || `26BM011${String(nextIdx).padStart(4, '0')}`)}" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Họ và tên *</label>
-            <input class="input" name="hoTen" required value="${escapeHtml(existing?.hoTen || '')}" />
-          </div>
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Ngày sinh (YYYY-MM-DD)</label>
-            <input class="input" type="date" name="ngaySinh" value="${escapeHtml(existing?.ngaySinh || '')}" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Giới tính</label>
-            <select class="select" name="gioiTinh">
-              <option value="Nam" ${existing?.gioiTinh === 'Nam' ? 'selected' : ''}>Nam</option>
-              <option value="Nữ" ${existing?.gioiTinh === 'Nữ' ? 'selected' : ''}>Nữ</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">SĐT</label>
-            <input class="input" name="sdt" value="${escapeHtml(existing?.sdt || '')}" placeholder="09xxxxxxxx" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Zalo (nếu khác SĐT)</label>
-            <input class="input" name="zalo" value="${escapeHtml(existing?.zalo || '')}" />
-          </div>
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Vai trò trong lớp</label>
-            <select class="select" name="vaiTro">
-              ${['Thành viên', 'Lớp trưởng', 'Lớp phó Học tập', 'Lớp phó Đời sống', 'Tổ trưởng'].map((r) =>
-                `<option value="${r}" ${(existing?.vaiTro || 'Thành viên') === r ? 'selected' : ''}>${r}</option>`
-              ).join('')}
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label">Facebook / LinkedIn</label>
-            <input class="input" name="facebook" value="${escapeHtml(existing?.facebook || '')}" />
-          </div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Cơ quan / Công ty & Chức vụ</label>
-          <input class="input" name="coQuan" value="${escapeHtml(existing?.coQuan || '')}" />
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Lĩnh vực chuyên môn</label>
-            <input class="input" name="linhVuc" value="${escapeHtml(existing?.linhVuc || '')}" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Quê quán</label>
-            <input class="input" name="queQuan" value="${escapeHtml(existing?.queQuan || '')}" />
-          </div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Sở thích (ngăn cách bằng dấu phẩy)</label>
-          <input class="input" name="soThich" value="${escapeHtml((existing?.soThich || []).join(', '))}" />
-        </div>
-        <div class="form-field">
-          <label class="form-label">Giới thiệu kết nối</label>
-          <textarea class="textarea" name="gioiThieu">${escapeHtml(existing?.gioiThieu || '')}</textarea>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Nhãn cảnh báo hồ sơ (ngăn cách dấu phẩy)</label>
-          <input class="input" name="canhBao" value="${escapeHtml((existing?.canhBao || []).join(', '))}" />
-        </div>
-        <div class="form-field">
-          <label class="form-label">Ghi chú Ban Cán Sự</label>
-          <textarea class="textarea" name="ghiChu">${escapeHtml(existing?.ghiChu || '')}</textarea>
-        </div>
-      </form>
-    `,
-    footerHtml: `
-      <button type="button" class="btn btn-outline" id="btnCancelStu">Hủy</button>
-      <button type="submit" form="studentForm" class="btn btn-primary">${isEdit ? 'Lưu hồ sơ' : 'Thêm học viên'}</button>
-    `,
-    onOpen: (body, footer) => {
-      footer.querySelector('#btnCancelStu')?.addEventListener('click', closeModal);
-      body.querySelector('#studentForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const rawHobbies = String(fd.get('soThich') || '');
-        const rawWarn = String(fd.get('canhBao') || '');
-        const record = {
-          stt: existing?.stt || store.students.length + 1,
-          mhv: String(fd.get('mhv')).trim(),
-          hoTen: String(fd.get('hoTen')).trim(),
-          ngaySinh: String(fd.get('ngaySinh') || ''),
-          gioiTinh: String(fd.get('gioiTinh') || 'Nam'),
-          lop: existing?.lop || 'N1',
-          sdt: String(fd.get('sdt') || '').trim(),
-          zalo: String(fd.get('zalo') || '').trim(),
-          facebook: normalizeUrl(fd.get('facebook')),
-          coQuan: String(fd.get('coQuan') || '').trim(),
-          linhVuc: String(fd.get('linhVuc') || '').trim(),
-          queQuan: String(fd.get('queQuan') || '').trim(),
-          soThich: rawHobbies.split(',').map((x) => x.trim()).filter(Boolean),
-          gioiThieu: String(fd.get('gioiThieu') || '').trim(),
-          vaiTro: String(fd.get('vaiTro') || 'Thành viên'),
-          ghiChu: String(fd.get('ghiChu') || '').trim(),
-          canhBao: rawWarn.split(',').map((x) => x.trim()).filter(Boolean)
-        };
-        if (isEdit) {
-          const idx = store.students.findIndex((x) => x.mhv === existing.mhv);
-          if (idx !== -1) store.students[idx] = record;
-        } else {
-          store.students.push(record);
-        }
-        store.saveStudents();
-        closeModal();
-        showToast(isEdit ? `Đã cập nhật hồ sơ ${record.hoTen}.` : `Đã thêm học viên ${record.hoTen}!`, 'success');
-        onSaved();
-      });
-    }
-  });
-}
-
-function openImportModal(onDone) {
-  let parsedList = null;
-  openModal({
-    title: 'Import danh sách học viên (JSON hoặc CSV)',
-    bodyHtml: `
-      <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:14px;">
-        Hỗ trợ đọc cả định dạng JSON tiếng Việt (<code>hoTen/ngaySinh</code>) lẫn định dạng JSON tiếng Anh (<code>fullName/dob/gender/...</code>) hoặc file CSV UTF-8.
-      </p>
-      <div class="form-field">
-        <label class="form-label">Chọn tệp dữ liệu (.json hoặc .csv)</label>
-        <input type="file" class="input" id="importFileInput" accept=".json,.csv,application/json,text/csv" />
-      </div>
-      <div id="importPreviewBox" class="mt-3"></div>
-    `,
-    footerHtml: `
-      <button type="button" class="btn btn-outline" id="btnCancelImp">Đóng</button>
-      <button type="button" class="btn btn-primary" id="btnConfirmImp" disabled>Xác nhận nạp danh sách</button>
-    `,
-    onOpen: (body, footer) => {
-      const fileInput = body.querySelector('#importFileInput');
-      const preview = body.querySelector('#importPreviewBox');
-      const confirmBtn = footer.querySelector('#btnConfirmImp');
-      footer.querySelector('#btnCancelImp')?.addEventListener('click', closeModal);
-
-      fileInput?.addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const text = await file.text();
-        try {
-          if (file.name.toLowerCase().endsWith('.json')) {
-            const arr = JSON.parse(text);
-            if (!Array.isArray(arr)) throw new Error('File JSON phải là một mảng danh sách học viên.');
-            parsedList = arr;
-          } else {
-            parsedList = parseCSV(text);
-          }
-          if (!parsedList.length) throw new Error('Không đọc được bản ghi học viên nào trong file.');
-          preview.innerHTML = `
-            <div class="card card-padded" style="background:var(--success-50);border-color:#a7f3d0;">
-              <strong class="text-success">✓ Đọc thành công ${parsedList.length} học viên!</strong>
-              <div style="font-size:0.84rem;margin-top:6px;">
-                Ví dụ 3 hồ sơ đầu tiên: ${parsedList.slice(0, 3).map((x) => escapeHtml(x.hoTen || x.fullName || x.mhv)).join(', ')}...
-              </div>
-            </div>
-          `;
-          confirmBtn.disabled = false;
-        } catch (err) {
-          parsedList = null;
-          confirmBtn.disabled = true;
-          preview.innerHTML = `<div class="card card-padded" style="background:var(--danger-50);border-color:#fecaca;color:var(--danger-600);">Lỗi đọc file: ${escapeHtml(err.message)}</div>`;
-        }
-      });
-
-      confirmBtn?.addEventListener('click', () => {
-        if (!parsedList) return;
-        store.replaceStudents(parsedList);
-        closeModal();
-        showToast(`Đã nạp thành công ${parsedList.length} học viên vào Danh bạ!`, 'success');
-        onDone();
-      });
-    }
-  });
-}
-
-
-// === js/views/birthdays.js ===
-
-
-
-const bdayState = {
-  monthFilter: 'all'
-};
-
-function renderBirthdays(container) {
-  const students = store.students;
-  const currentMonth = new Date().getMonth() + 1;
-  const currentMonthMembers = getStudentsByMonth(students, currentMonth);
-
-  container.innerHTML = `
-    <div class="toolbar">
-      <div class="toolbar-row justify-between">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="badge badge-navy">${ICONS.cake} Tổng hợp 12 tháng (${students.length} học viên)</span>
-          <span class="badge badge-gold">Tháng ${currentMonth} (Hiện tại): ${currentMonthMembers.length} sinh nhật</span>
-        </div>
-
-        <div class="flex items-center gap-2 flex-wrap">
-          ${currentMonthMembers.length ? `
-            <button type="button" class="btn btn-zalo btn-sm" id="btnCopyCurrentMonth">
-              ${ICONS.copy} Copy lời chúc Tháng ${currentMonth}
-            </button>
-          ` : ''}
-          <select class="select select-inline" id="bdayMonthSelect" aria-label="Lọc theo tháng">
-            <option value="all">Xem cả 12 tháng</option>
-            ${Array.from({ length: 12 }, (_, i) => i + 1).map((m) =>
-              `<option value="${m}" ${String(bdayState.monthFilter) === String(m) ? 'selected' : ''}>Tháng ${m}${m === currentMonth ? ' (Hiện tại)' : ''}</option>`
-            ).join('')}
-          </select>
-        </div>
-      </div>
-    </div>
-
-    ${renderBirthdayCalendar(students, currentMonth)}
-  `;
-
-  container.querySelector('#bdayMonthSelect')?.addEventListener('change', (e) => {
-    bdayState.monthFilter = e.target.value;
-    renderBirthdays(container);
-  });
-
-  container.querySelector('#btnCopyCurrentMonth')?.addEventListener('click', async () => {
-    await copyToClipboard(buildMonthlyBirthdayWishZalo(currentMonth, currentMonthMembers));
-    showToast(`Đã copy lời chúc sinh nhật gộp Tháng ${currentMonth} gửi Zalo!`, 'success');
-  });
-
-  container.querySelectorAll('[data-copy-month]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const m = Number(btn.dataset.copyMonth);
-      const members = getStudentsByMonth(store.students, m);
-      if (!members.length) return;
-      await copyToClipboard(buildMonthlyBirthdayWishZalo(m, members));
-      showToast(`Đã copy lời chúc sinh nhật gộp Tháng ${m} gửi Zalo!`, 'success');
-    });
-  });
-
-  container.querySelectorAll('[data-copy-one]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const s = store.students.find((x) => x.mhv === btn.dataset.copyOne);
-      if (!s) return;
-      await copyToClipboard(buildBirthdayWishZalo(s));
-      showToast(`Đã copy lời chúc riêng cho ${s.hoTen}!`, 'success');
-    });
-  });
-}
-
-function getStudentsByMonth(students, month) {
-  return students
-    .map((s) => ({ ...s, _md: parseBirthMonthDay(s.ngaySinh) }))
-    .filter((s) => s._md && s._md.month === month)
-    .sort((a, b) => a._md.day - b._md.day);
-}
-
-function renderBirthdayCalendar(students, currentMonth) {
-  const months = bdayState.monthFilter === 'all'
-    ? Array.from({ length: 12 }, (_, i) => i + 1)
-    : [Number(bdayState.monthFilter)];
-
-  return `
-    <div class="month-grid">
-      ${months.map((m) => {
-        const list = getStudentsByMonth(students, m);
-        const isCurrent = m === currentMonth;
-        return `
-          <section class="month-card ${isCurrent ? 'current-month' : ''}">
-            <div class="month-card-head">
-              <div class="flex items-center gap-1 flex-wrap">
-                <strong style="color:var(--navy-900);font-size:0.98rem;white-space:nowrap;">Tháng ${m}</strong>
-                ${isCurrent ? `<span class="badge badge-gold">Tháng này</span>` : ''}
-                <span class="badge badge-navy">${list.length} HV</span>
-              </div>
-              ${list.length ? `
-                <button type="button" class="btn btn-zalo btn-xs" data-copy-month="${m}" title="Copy lời chúc cả tháng">
-                  ${ICONS.copy} Chúc cả tháng
-                </button>
-              ` : ''}
-            </div>
-            <div class="month-card-body">
-              ${list.length === 0
-                ? `<div class="text-muted" style="font-size:0.84rem;padding:8px 0;">Không có thành viên sinh nhật trong tháng này.</div>`
-                : list.map((s) => {
-                  const gen = getGeneration(s.ngaySinh);
-                  return `
-                    <div class="flex items-center justify-between gap-2" style="padding:7px 8px;border-radius:10px;background:var(--bg-subtle);">
-                      <div style="min-width:0;">
-                        <div class="flex items-center gap-1 flex-wrap">
-                          <span class="badge badge-neutral">${formatDayMonth(s.ngaySinh)}</span>
-                          <strong style="font-size:0.89rem;color:var(--navy-900);">${escapeHtml(s.hoTen)}</strong>
-                          <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
-                        </div>
-                        <div class="text-muted" style="font-size:0.76rem;margin-top:2px;">${escapeHtml(s.linhVuc || s.mhv)}</div>
-                      </div>
-                      <button type="button" class="btn btn-ghost btn-xs" data-copy-one="${escapeHtml(s.mhv)}" title="Copy lời chúc riêng">
-                        ${ICONS.copy}
-                      </button>
-                    </div>
-                  `;
-                }).join('')
-              }
-            </div>
-          </section>
-        `;
-      }).join('')}
-    </div>
-  `;
-}
-
-
-// === js/views/events.js ===
-
-
-
-const evtState = {
-  filter: 'all', // 'all' | 'Sắp tới' | 'Đã diễn ra'
-  expandedIds: new Set(),
-  searchByEvent: {},
-  statusFilterByEvent: {}
-};
-
-// Normalize legacy values ("Tham gia" -> "Có mặt", "Vắng mặt" -> "Bận")
-function normalizeAttendanceStatus(val) {
-  if (!val) return '';
-  if (val === 'Tham gia' || val === 'Có mặt') return 'Có mặt';
-  if (val === 'Vắng mặt' || val === 'Bận') return 'Bận';
-  return '';
-}
-
-function renderEvents(container) {
-  const events = store.data.events || [];
-  const students = store.students;
-  const isAdmin = store.isAdmin;
-
-  const filtered = events
-    .filter((e) => evtState.filter === 'all' || e.status === evtState.filter)
-    .sort((a, b) => b.date.localeCompare(a.date));
-
-  // Auto-expand the first upcoming event on initial load so members can tick immediately
-  if (evtState.expandedIds.size === 0 && filtered.length > 0) {
-    const firstUpcoming = filtered.find((e) => e.status === 'Sắp tới') || filtered[0];
-    evtState.expandedIds.add(firstUpcoming.id);
-  }
-
-  container.innerHTML = `
-    <div class="flex justify-between items-center flex-wrap gap-2 mb-3">
-      <div class="tabs">
-        <button type="button" class="tab-btn ${evtState.filter === 'all' ? 'active' : ''}" data-evt-filter="all">Tất cả (${events.length})</button>
-        <button type="button" class="tab-btn ${evtState.filter === 'Sắp tới' ? 'active' : ''}" data-evt-filter="Sắp tới">Sắp tới</button>
-        <button type="button" class="tab-btn ${evtState.filter === 'Đã diễn ra' ? 'active' : ''}" data-evt-filter="Đã diễn ra">Đã diễn ra</button>
-      </div>
-      ${isAdmin ? `<button type="button" class="btn btn-primary btn-sm" id="btnAddEvent">${ICONS.plus} Tạo sự kiện mới</button>` : ''}
-    </div>
-
-    ${filtered.length === 0
-      ? `<div class="empty-state">Chưa có sự kiện giao lưu nào trong mục này.</div>`
-      : `<div class="form-grid" style="gap:18px;">${filtered.map((evt) => renderEventCard(evt, students, isAdmin)).join('')}</div>`
-    }
-  `;
-
-  container.querySelectorAll('[data-evt-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      evtState.filter = btn.dataset.evtFilter;
-      renderEvents(container);
-    });
-  });
-
-  container.querySelector('#btnAddEvent')?.addEventListener('click', () => {
-    openEventForm(null, () => renderEvents(container));
-  });
-
-  // Expand / collapse inline attendance checklist
-  container.querySelectorAll('[data-toggle-checklist]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.toggleChecklist;
-      if (evtState.expandedIds.has(id)) evtState.expandedIds.delete(id);
-      else evtState.expandedIds.add(id);
-      renderEvents(container);
-    });
-  });
-
-  // Inline checklist search
-  container.querySelectorAll('[data-att-search]').forEach((inp) => {
-    inp.addEventListener('input', (e) => {
-      const id = inp.dataset.attSearch;
-      evtState.searchByEvent[id] = e.target.value;
-      renderEvents(container);
-      const next = container.querySelector(`[data-att-search="${CSS.escape(id)}"]`);
-      if (next) {
-        next.focus();
-        next.setSelectionRange(next.value.length, next.value.length);
-      }
-    });
-  });
-
-  // Inline checklist status filter
-  container.querySelectorAll('[data-att-filter]').forEach((sel) => {
-    sel.addEventListener('change', (e) => {
-      evtState.statusFilterByEvent[sel.dataset.attFilter] = e.target.value;
-      renderEvents(container);
-    });
-  });
-
-  // Tick Có mặt / Bận (available to all members + organizers, preserving scroll position!)
-  container.querySelectorAll('[data-tick-att]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const [evtId, mhv, targetVal] = btn.dataset.tickAtt.split('|');
-      const evt = store.data.events.find((e) => e.id === evtId);
-      if (!evt) return;
-      const scrollBox = btn.closest('.table-wrap');
-      const savedScrollTop = scrollBox ? scrollBox.scrollTop : 0;
-
-      if (!evt.attendance) evt.attendance = {};
-      const current = normalizeAttendanceStatus(evt.attendance[mhv]);
-      evt.attendance[mhv] = current === targetVal ? '' : targetVal;
-      store.saveData();
-      const stu = store.students.find((s) => s.mhv === mhv);
-      if (stu) {
-        showToast(
-          evt.attendance[mhv]
-            ? `${stu.hoTen}: Đã tick "${evt.attendance[mhv]}"`
-            : `${stu.hoTen}: Đã bỏ tick phản hồi`,
-          evt.attendance[mhv] === 'Có mặt' ? 'success' : 'info'
-        );
-      }
-      renderEvents(container);
-      const restoredBox = container.querySelector(`[data-checklist-scroll="${CSS.escape(evtId)}"]`);
-      if (restoredBox) restoredBox.scrollTop = savedScrollTop;
-    });
-  });
-
-  // Copy Zalo attendance summary for organizer
-  container.querySelectorAll('[data-copy-evt-zalo]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const evt = store.data.events.find((e) => e.id === btn.dataset.copyEvtZalo);
-      if (!evt) return;
-      const stats = getAttendanceStats(evt, students);
-      const goingList = students.filter((s) => normalizeAttendanceStatus(evt.attendance?.[s.mhv]) === 'Có mặt');
-      const busyList = students.filter((s) => normalizeAttendanceStatus(evt.attendance?.[s.mhv]) === 'Bận');
-      const pendingCount = students.length - goingList.length - busyList.length;
-
-      const lines = [
-        `🎉 CHỐT DANH SÁCH THAM GIA SỰ KIỆN - LỚP N1 (QLKT 32B) 🎉`,
-        `📌 Sự kiện: ${evt.title}`,
-        `📅 Thời gian: ${evt.time || ''} ngày ${formatDateVN(evt.date)}`,
-        `📍 Địa điểm: ${evt.location}`,
-        `━━━━━━━━━━━━━━━━━━━━━━`,
-        `✅ CÓ MẶT: ${goingList.length}/${students.length} HV (~${stats.tables} mâm 10 người)`,
-        `❌ BẬN: ${busyList.length} HV | ⏳ Chưa phản hồi: ${pendingCount} HV`,
-        `\n✅ DANH SÁCH CÓ MẶT (${goingList.length}):`,
-        ...(goingList.length
-          ? goingList.map((s, i) => `  ${i + 1}. ${s.hoTen} (${getGeneration(s.ngaySinh)})`)
-          : ['  (Chưa có thành viên tick Có mặt)'])
-      ];
-
-      if (busyList.length) {
-        lines.push(`\n❌ DANH SÁCH BẬN (${busyList.length}):`);
-        busyList.forEach((s, i) => {
-          lines.push(`  ${i + 1}. ${s.hoTen} (${getGeneration(s.ngaySinh)})`);
-        });
-      }
-
-      await copyToClipboard(lines.join('\n'));
-      showToast('Đã copy danh sách Có mặt / Bận gửi nhóm Zalo!', 'success');
-    });
-  });
-
-  container.querySelectorAll('[data-edit-evt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const evt = store.data.events.find((e) => e.id === btn.dataset.editEvt);
-      if (evt) openEventForm(evt, () => renderEvents(container));
-    });
-  });
-
-  container.querySelectorAll('[data-del-evt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (!confirm('Xóa sự kiện này khỏi Event Hub?')) return;
-      store.data.events = store.data.events.filter((e) => e.id !== btn.dataset.delEvt);
-      store.saveData();
-      showToast('Đã xóa sự kiện.', 'success');
-      renderEvents(container);
-    });
-  });
-}
-
-function getAttendanceStats(evt, students) {
-  const att = evt.attendance || {};
-  let present = 0;
-  let busy = 0;
-  let pending = 0;
-  for (const s of students) {
-    const st = normalizeAttendanceStatus(att[s.mhv]);
-    if (st === 'Có mặt') present++;
-    else if (st === 'Bận') busy++;
-    else pending++;
-  }
-  const tables = present > 0 ? Math.ceil(present / 10) : 0;
-  const estPerPerson = present > 0 && evt.estimatedBudget ? Math.round(evt.estimatedBudget / present) : 0;
-  return { present, busy, pending, tables, estPerPerson };
-}
-
-function renderEventCard(evt, students, isAdmin) {
-  const stats = getAttendanceStats(evt, students);
-  const statusCls = evt.status === 'Sắp tới' ? 'badge-gold' : 'badge-success';
-  const isExpanded = evtState.expandedIds.has(evt.id);
-
-  return `
-    <article class="card">
-      <div class="card-header">
-        <div>
-          <div class="flex items-center gap-1 flex-wrap mb-2">
-            <span class="badge ${statusCls}">${escapeHtml(evt.status)}</span>
-            <span class="badge badge-navy">${escapeHtml(evt.category)}</span>
-            <span class="text-muted" style="font-size:0.82rem;">📅 ${formatDateVN(evt.date)} • ⏰ ${escapeHtml(evt.time || 'Đang cập nhật')}</span>
-          </div>
-          <h3 style="font-size:1.15rem;color:var(--navy-900);">${escapeHtml(evt.title)}</h3>
-        </div>
-        ${isAdmin ? `
-          <div class="flex gap-1">
-            <button type="button" class="btn btn-soft btn-xs" data-edit-evt="${escapeHtml(evt.id)}">${ICONS.edit} Sửa</button>
-            <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-evt="${escapeHtml(evt.id)}" title="Xóa sự kiện" aria-label="Xóa sự kiện">${ICONS.trash}</button>
-          </div>
-        ` : ''}
-      </div>
-
-      <div class="card-body">
-        <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:14px;">${escapeHtml(evt.description || '')}</p>
-
-        <div class="form-grid form-grid-2" style="gap:12px;margin-bottom:14px;">
-          <div style="background:var(--bg-subtle);padding:12px 14px;border-radius:12px;border:1px solid var(--border-color);">
-            <div class="text-muted" style="font-size:0.78rem;margin-bottom:4px;">Địa điểm tổ chức</div>
-            <div class="font-semibold" style="font-size:0.9rem;">${escapeHtml(evt.location)}</div>
-            ${evt.mapsUrl ? `
-              <a class="btn btn-outline btn-xs mt-2" href="${escapeHtml(evt.mapsUrl)}" target="_blank" rel="noopener">
-                ${ICONS.mapPin} Mở chỉ đường Google Maps ${ICONS.external}
-              </a>
-            ` : ''}
-          </div>
-
-          <div style="background:var(--bg-subtle);padding:12px 14px;border-radius:12px;border:1px solid var(--border-color);">
-            <div class="text-muted" style="font-size:0.78rem;margin-bottom:4px;">Dự trù kinh phí & Chốt bàn</div>
-            <div class="font-bold" style="color:var(--navy-900);font-size:1rem;">${formatVND(evt.estimatedBudget)}</div>
-            <div class="text-secondary" style="font-size:0.82rem;margin-top:2px;">${escapeHtml(evt.perPersonNote || '')}</div>
-            ${stats.present > 0 ? `
-              <div class="text-muted" style="font-size:0.78rem;margin-top:4px;">
-                Gợi ý: <strong>${stats.tables} mâm</strong> (10 người/mâm) • Bình quân ~${formatVND(stats.estPerPerson)}/người
-              </div>
-            ` : ''}
-          </div>
-        </div>
-
-        <!-- Live Organizer Summary & Controls -->
-        <div class="flex justify-between items-center flex-wrap gap-2" style="padding:12px 14px;background:var(--navy-50);border-radius:12px;border:1px solid var(--navy-100);">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="badge badge-success">✓ Có mặt: ${stats.present}</span>
-            <span class="badge badge-danger">✕ Bận: ${stats.busy}</span>
-            <span class="badge badge-neutral">• Chưa tick: ${stats.pending}</span>
-          </div>
-
-          <div class="flex items-center gap-2 flex-wrap">
-            ${evt.albumUrl ? `
-              <a class="btn btn-outline btn-xs" href="${escapeHtml(evt.albumUrl)}" target="_blank" rel="noopener">
-                ${ICONS.camera} Album ảnh ${ICONS.external}
-              </a>
-            ` : ''}
-            <button type="button" class="btn btn-zalo btn-xs" data-copy-evt-zalo="${escapeHtml(evt.id)}">
-              ${ICONS.copy} Copy danh sách Zalo
-            </button>
-            <button type="button" class="btn btn-primary btn-xs" data-toggle-checklist="${escapeHtml(evt.id)}">
-              ${ICONS.users} ${isExpanded ? 'Thu gọn danh sách tick ▲' : `Mở danh sách tick (${students.length} HV) ▼`}
-            </button>
-          </div>
-        </div>
-
-        ${isExpanded ? renderInlineChecklist(evt, students, stats) : ''}
-      </div>
-    </article>
-  `;
-}
-
-function renderInlineChecklist(evt, students, stats) {
-  const search = evtState.searchByEvent[evt.id] || '';
-  const filterStatus = evtState.statusFilterByEvent[evt.id] || 'all';
-  const att = evt.attendance || {};
-
-  const rows = students.filter((s) => {
-    const st = normalizeAttendanceStatus(att[s.mhv]);
-    if (filterStatus === 'Có mặt' && st !== 'Có mặt') return false;
-    if (filterStatus === 'Bận' && st !== 'Bận') return false;
-    if (filterStatus === 'pending' && st !== '') return false;
-    if (search && !normalizeText(`${s.stt} ${s.hoTen} ${s.mhv}`).includes(normalizeText(search))) return false;
-    return true;
-  });
-
-  return `
-    <div class="mt-3" style="border:1px solid var(--border-color);border-radius:14px;overflow:hidden;background:#fff;">
-      <div style="padding:12px 14px;background:var(--bg-subtle);border-bottom:1px solid var(--border-color);">
-        <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
-          <strong style="color:var(--navy-900);font-size:0.93rem;">📋 Danh sách xác nhận tham gia (Bấm tick "Có mặt" hoặc "Bận")</strong>
-          <span class="text-muted" style="font-size:0.78rem;">Bấm lại nút đang chọn để bỏ tick</span>
-        </div>
-        <div class="flex gap-2 flex-wrap">
-          <div class="search-box" style="min-width:200px;">
-            ${ICONS.search}
-            <input type="search" class="input" style="min-height:38px;" data-att-search="${escapeHtml(evt.id)}" placeholder="Tìm nhanh tên hoặc MHV để tick..." value="${escapeHtml(search)}" />
-          </div>
-          <select class="select select-inline" style="min-height:38px;" data-att-filter="${escapeHtml(evt.id)}">
-            <option value="all" ${filterStatus === 'all' ? 'selected' : ''}>Tất cả (${students.length})</option>
-            <option value="Có mặt" ${filterStatus === 'Có mặt' ? 'selected' : ''}>Có mặt (${stats.present})</option>
-            <option value="Bận" ${filterStatus === 'Bận' ? 'selected' : ''}>Bận (${stats.busy})</option>
-            <option value="pending" ${filterStatus === 'pending' ? 'selected' : ''}>Chưa tick (${stats.pending})</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="table-wrap" data-checklist-scroll="${escapeHtml(evt.id)}" style="max-height:460px;overflow-y:auto;">
-        <table class="data-table" style="min-width:540px;">
-          <thead>
-            <tr>
-              <th style="width:54px;">STT</th>
-              <th>Họ và tên</th>
-              <th style="width:84px;">Thế hệ</th>
-              <th style="width:230px;">Xác nhận tham gia</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows.length === 0
-              ? `<tr><td colspan="4" style="text-align:center;padding:22px;color:var(--text-muted);">Không tìm thấy học viên phù hợp.</td></tr>`
-              : rows.map((s) => {
-                const st = normalizeAttendanceStatus(att[s.mhv]);
-                const gen = getGeneration(s.ngaySinh);
-                const isPresent = st === 'Có mặt';
-                const isBusy = st === 'Bận';
-                return `
-                  <tr style="${isPresent ? 'background:#f0fdf4;' : isBusy ? 'background:#fef2f2;' : ''}">
-                    <td>${s.stt}</td>
-                    <td>
-                      <strong style="color:var(--navy-900);">${escapeHtml(s.hoTen)}</strong>
-                      <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(s.mhv)}</div>
-                    </td>
-                    <td><span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span></td>
-                    <td>
-                      <div class="flex gap-2">
-                        <button
-                          type="button"
-                          class="btn btn-xs ${isPresent ? 'btn-success' : 'btn-outline'}"
-                          style="min-width:94px;"
-                          data-tick-att="${escapeHtml(evt.id)}|${escapeHtml(s.mhv)}|Có mặt"
-                        >
-                          ${isPresent ? '✓ Có mặt' : 'Có mặt'}
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-xs ${isBusy ? 'btn-danger' : 'btn-outline'}"
-                          style="min-width:78px;"
-                          data-tick-att="${escapeHtml(evt.id)}|${escapeHtml(s.mhv)}|Bận"
-                        >
-                          ${isBusy ? '✕ Bận' : 'Bận'}
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                `;
-              }).join('')
-            }
-          </tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-function openEventForm(existing, onSaved) {
-  const isEdit = Boolean(existing);
-  openModal({
-    title: isEdit ? 'Chỉnh sửa sự kiện' : 'Tạo sự kiện giao lưu mới',
-    large: true,
-    bodyHtml: `
-      <form id="evtForm" class="form-grid">
-        <div class="form-field">
-          <label class="form-label">Tên sự kiện *</label>
-          <input class="input" name="title" required value="${escapeHtml(existing?.title || '')}" placeholder="VD: Liên hoan kết thúc học phần..." />
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Phân loại</label>
-            <select class="select" name="category">
-              ${['Gặp mặt đầu khóa', 'Liên hoan cuối môn', 'Tri ân giảng viên', 'Thể thao / Teambuilding', 'Sự kiện khác'].map((c) =>
-                `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`
-              ).join('')}
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label">Trạng thái</label>
-            <select class="select" name="status">
-              <option value="Sắp tới" ${existing?.status === 'Sắp tới' ? 'selected' : ''}>Sắp tới</option>
-              <option value="Đã diễn ra" ${existing?.status === 'Đã diễn ra' ? 'selected' : ''}>Đã diễn ra</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Ngày tổ chức *</label>
-            <input class="input" type="date" name="date" required value="${escapeHtml(existing?.date || getTodayISO())}" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Khung giờ</label>
-            <input class="input" name="time" value="${escapeHtml(existing?.time || '18:30 - 21:30')}" />
-          </div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Địa điểm tổ chức *</label>
-          <input class="input" name="location" required value="${escapeHtml(existing?.location || '')}" placeholder="Tên nhà hàng / địa chỉ cụ thể..." />
-        </div>
-        <div class="form-field">
-          <label class="form-label">Link Google Maps</label>
-          <input class="input" type="text" name="mapsUrl" value="${escapeHtml(existing?.mapsUrl || '')}" placeholder="https://maps.google.com/..." />
-        </div>
-        <div class="form-grid form-grid-2">
-          <div class="form-field">
-            <label class="form-label">Dự trù tổng kinh phí (VNĐ)</label>
-            <input class="input" type="number" step="100000" name="estimatedBudget" value="${escapeHtml(existing?.estimatedBudget ?? 10000000)}" />
-          </div>
-          <div class="form-field">
-            <label class="form-label">Ghi chú kinh phí</label>
-            <input class="input" name="perPersonNote" value="${escapeHtml(existing?.perPersonNote || '')}" placeholder="VD: Dự kiến ~300k/người" />
-          </div>
-        </div>
-        <div class="form-field">
-          <label class="form-label">Link Album ảnh kỷ niệm (Google Photos / Drive)</label>
-          <input class="input" type="text" name="albumUrl" value="${escapeHtml(existing?.albumUrl || '')}" placeholder="https://photos.app.goo.gl/..." />
-        </div>
-        <div class="form-field">
-          <label class="form-label">Mô tả & Chương trình</label>
-          <textarea class="textarea" name="description">${escapeHtml(existing?.description || '')}</textarea>
-        </div>
-      </form>
-    `,
-    footerHtml: `
-      <button type="button" class="btn btn-outline" id="btnCancelEvt">Hủy</button>
-      <button type="submit" form="evtForm" class="btn btn-primary">${isEdit ? 'Lưu sự kiện' : 'Tạo sự kiện'}</button>
-    `,
-    onOpen: (body, footer) => {
-      footer.querySelector('#btnCancelEvt')?.addEventListener('click', closeModal);
-      body.querySelector('#evtForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const item = {
-          id: existing?.id || uid('evt'),
-          title: String(fd.get('title')).trim(),
-          category: String(fd.get('category')),
-          status: String(fd.get('status')),
-          date: String(fd.get('date')) || getTodayISO(),
-          time: String(fd.get('time')).trim(),
-          location: String(fd.get('location')).trim(),
-          mapsUrl: normalizeUrl(fd.get('mapsUrl')),
-          estimatedBudget: Number(fd.get('estimatedBudget')) || 0,
-          perPersonNote: String(fd.get('perPersonNote')).trim(),
-          albumUrl: normalizeUrl(fd.get('albumUrl')),
-          description: String(fd.get('description')).trim(),
-          attendance: existing?.attendance || {}
-        };
-        if (isEdit) {
-          const idx = store.data.events.findIndex((x) => x.id === existing.id);
-          if (idx !== -1) store.data.events[idx] = item;
-        } else {
-          store.data.events.unshift(item);
-          evtState.expandedIds.add(item.id);
-        }
-        store.saveData();
-        closeModal();
-        showToast(isEdit ? 'Đã cập nhật sự kiện.' : `Đã tạo sự kiện mới kèm danh sách tick ${store.students.length} học viên!`, 'success');
-        onSaved();
-      });
-    }
-  });
-}
-
-
 // === js/views/academics.js ===
 
 
@@ -4909,6 +3277,12 @@ function collectAllScheduleEntries(courses) {
   return entries;
 }
 
+function setAcademicsTab(tab) {
+  if (tab === 'courses' || tab === 'documents' || tab === 'groups') {
+    acadState.tab = tab;
+  }
+}
+
 function renderAcademics(container) {
   const courses = store.data.courses || [];
   const documents = store.data.documents || [];
@@ -4930,10 +3304,10 @@ function renderAcademics(container) {
           ${ICONS.calendar} Thời khóa biểu (${courses.length})
         </button>
         <button type="button" class="tab-btn ${acadState.tab === 'documents' ? 'active' : ''}" data-acad-tab="documents">
-          ${ICONS.folder} Tài liệu học tập (${documents.length})
+          ${ICONS.folder} Tài liệu (${documents.length})
         </button>
         <button type="button" class="tab-btn ${acadState.tab === 'groups' ? 'active' : ''}" data-acad-tab="groups">
-          ${ICONS.shuffle} Chia nhóm thông minh
+          ${ICONS.shuffle} Chia nhóm
         </button>
       </div>
 
@@ -5046,9 +3420,9 @@ function renderNextClassSpotlight(entry) {
       <section class="next-class-hero">
         <div class="next-class-inner">
           <div>
-            <div class="next-class-kicker">★ LỊCH HỌC LỚP 32BQLKT.N1</div>
-            <h2 class="next-class-title">Chưa có buổi học sắp tới được cập nhật</h2>
-            <p style="color:#cbd5e1;font-size:0.9rem;margin-top:6px;">Ban Cán Sự có thể thêm môn học mới hoặc Import file CSV TKB của Trường Đại học Thương mại.</p>
+            <div class="next-class-kicker">LỊCH HỌC LỚP 32BQLKT.N1</div>
+            <h2 class="next-class-title">Chưa có buổi học sắp tới</h2>
+            <p style="color:#cbd5e1;font-size:0.9rem;margin-top:6px;">Ban Cán Sự có thể thêm học phần mới hoặc Import file CSV Thời khóa biểu TMU.</p>
           </div>
         </div>
       </section>
@@ -5056,7 +3430,7 @@ function renderNextClassSpotlight(entry) {
   }
 
   const days = getDaysFromToday(entry.date);
-  const whenText = days === 0 ? 'Hôm nay!' : days === 1 ? 'Ngày mai!' : `Còn ${days} ngày`;
+  const whenText = days === 0 ? 'Hôm nay' : days === 1 ? 'Ngày mai' : `Còn ${days} ngày`;
   const c = entry.course;
   const isExam = entry.kind === 'exam';
 
@@ -5065,22 +3439,22 @@ function renderNextClassSpotlight(entry) {
       <div class="next-class-inner">
         <div style="flex:1;min-width:260px;">
           <div class="next-class-kicker">
-            ${entry.isOnline ? '<span class="live-dot"></span>' : '📍'}
+            ${entry.isOnline ? '<span class="live-dot"></span>' : ''}
             <span>${isExam ? 'LỊCH THI SẮP TỚI' : 'BUỔI HỌC TIẾP THEO'} • ${whenText}</span>
           </div>
           <h2 class="next-class-title">${escapeHtml(c.name)}</h2>
           <div class="next-class-meta">
-            <span>📅 <strong>${getWeekdayLabel(entry.date)}, ${formatDateVN(entry.date)}</strong></span>
-            <span>⏰ <strong>${SHIFT_META[entry.shift]?.label || 'Ca ' + entry.shift}</strong> (${escapeHtml(entry.time)})</span>
-            <span>${entry.isOnline ? '💻' : '🏫'} <strong>${escapeHtml(entry.room)}</strong>${entry.periods ? ` · ${escapeHtml(entry.periods)}` : ''}</span>
-            <span>👨‍🏫 ${escapeHtml(c.lecturer)}</span>
+            <span><strong>${getWeekdayLabel(entry.date)}, ${formatDateVN(entry.date)}</strong></span>
+            <span><strong>${SHIFT_META[entry.shift]?.label || 'Ca ' + entry.shift}</strong> (${escapeHtml(entry.time)})</span>
+            <span><strong>${escapeHtml(entry.room)}</strong>${entry.periods ? ` · ${escapeHtml(entry.periods)}` : ''}</span>
+            <span>GV: ${escapeHtml(c.lecturer)}</span>
           </div>
         </div>
 
         <div class="next-class-actions">
           ${entry.isOnline && c.teamsUrl ? `
             <a class="btn btn-teams btn-sm" href="${escapeHtml(c.teamsUrl)}" target="_blank" rel="noopener">
-              ${ICONS.external} Vào lớp MS Teams ngay
+              ${ICONS.external} Vào lớp MS Teams
             </a>
           ` : ''}
           ${c.teamsUrl ? `
@@ -5105,7 +3479,7 @@ function renderPeriodNavigator(entries) {
         <span class="sched-period-label">${formatDayShort(start)} – ${formatDateVN(end)}</span>
         <button type="button" class="btn btn-outline btn-xs" id="btnNextWeek">Tuần sau &rarr;</button>
         <button type="button" class="btn btn-soft btn-xs" id="btnTodayWeek">Tuần này</button>
-        ${examEntry ? `<button type="button" class="btn btn-ghost btn-xs" data-jump-week="${escapeHtml(getMondayOfWeek(examEntry.date))}">📝 Tuần thi</button>` : ''}
+        ${examEntry ? `<button type="button" class="btn btn-ghost btn-xs" data-jump-week="${escapeHtml(getMondayOfWeek(examEntry.date))}">Tuần thi</button>` : ''}
       </div>
     `;
   }
@@ -5215,7 +3589,7 @@ function renderSessionBlock(item, compact = false) {
   return `
     <div class="session-block accent-${item.color}">
       <div class="session-block-top">
-        <span class="session-code">${isExam ? '📝 THI HẾT HP' : escapeHtml(c.code)}</span>
+        <span class="session-code">${isExam ? 'THI HẾT HP' : escapeHtml(c.code)}</span>
         ${!compact ? `<span class="badge badge-neutral" style="font-size:0.68rem;">${SHIFT_META[item.shift]?.label} (${escapeHtml(item.time)})</span>` : ''}
       </div>
       <div class="session-title">${escapeHtml(compact ? (c.shortName || c.name) : c.name)}</div>
@@ -5297,7 +3671,7 @@ function renderMonthlyView(entries) {
                 <div class="cal-events-list">
                   ${dayEvents.map((ev) => `
                     <span class="cal-pill accent-${ev.color}" title="${escapeHtml(ev.course.name)}">
-                      <span class="cal-pill-text">${ev.kind === 'exam' ? '📝 Thi' : `Ca ${ev.shift}`} · ${escapeHtml(ev.course.shortName || ev.course.code)}</span>
+                      <span class="cal-pill-text">${ev.kind === 'exam' ? 'Thi' : `Ca ${ev.shift}`} · ${escapeHtml(ev.course.shortName || ev.course.code)}</span>
                     </span>
                   `).join('')}
                 </div>
@@ -5354,7 +3728,7 @@ function renderCoursesListView(courses, isAdmin) {
                   <span class="badge badge-navy">${escapeHtml(c.code)}${c.classCode ? ` • ${escapeHtml(c.classCode)}` : ''}</span>
                   <span class="badge badge-neutral">${c.credits || 2} TC${c.structure ? ` • Cấu trúc (${escapeHtml(c.structure)})` : ''}</span>
                   ${c.examDate && daysToExam !== null && daysToExam >= 0
-                    ? `<span class="badge badge-danger">📝 Thi dự kiến: ${formatDateVN(c.examDate)} (còn ${daysToExam} ngày)</span>`
+                    ? `<span class="badge badge-danger">Thi dự kiến: ${formatDateVN(c.examDate)} (còn ${daysToExam} ngày)</span>`
                     : ''}
                 </div>
                 <h3 style="font-size:1.15rem;color:var(--navy-900);">${escapeHtml(c.name)}</h3>
@@ -5908,7 +4282,7 @@ function renderSmartGroupsTab(students, isAdmin) {
         </div>
       </div>
       <div class="text-muted" style="font-size:0.83rem;">
-        💡 Thuật toán phân tầng tự động trộn đều <strong>Nam/Nữ</strong> và các thế hệ <strong>8x · 9x · 2k</strong> vào tất cả các nhóm. Anh/chị có thể chuyển nhóm thủ công hoặc bấm ★ để chọn Nhóm trưởng.
+        Tự động cân bằng tỷ lệ <strong>Nam/Nữ</strong> và độ tuổi giữa các nhóm. Chọn ★ để gán Nhóm trưởng hoặc đổi nhóm thủ công.
       </div>
     </div>
 
@@ -6228,98 +4602,187 @@ function openCourseForm(existing, onSaved) {
 }
 
 // ============================================================
-// Documents Library Tab (Tài liệu & Học liệu Lớp N1)
+// Documents Library Tab (Structured by Course Folders)
 // ============================================================
 function renderDocumentsTab(documents, courses, isAdmin) {
   const courseMap = new Map(courses.map((c) => [c.code, c]));
 
-  const filtered = documents
-    .filter((d) => acadState.docCourse === 'all' || d.courseCode === acadState.docCourse)
-    .filter((d) => acadState.docCategory === 'all' || d.category === acadState.docCategory)
-    .filter((d) => {
-      if (!acadState.docSearch) return true;
-      const q = normalizeText(acadState.docSearch);
-      return normalizeText(`${d.title} ${d.description} ${d.courseCode} ${d.category} ${d.author}`).includes(q);
-    })
-    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const folders = [
+    {
+      id: 'all',
+      name: 'Tất cả thư mục',
+      sub: `${documents.length} tài liệu`,
+      color: 'navy',
+      count: documents.length
+    },
+    ...courses.map((c, idx) => {
+      const cnt = documents.filter((d) => d.courseCode === c.code).length;
+      return {
+        id: c.code,
+        name: c.shortName || c.name,
+        sub: `${c.code} • ${cnt} tài liệu`,
+        color: c.color || COLOR_PALETTE[idx % COLOR_PALETTE.length],
+        count: cnt
+      };
+    }),
+    {
+      id: 'CHUNG',
+      name: 'Hướng dẫn & Tài liệu chung',
+      sub: `TMU • ${documents.filter((d) => d.courseCode === 'CHUNG' || !courseMap.has(d.courseCode)).length} tài liệu`,
+      color: 'amber',
+      count: documents.filter((d) => d.courseCode === 'CHUNG' || !courseMap.has(d.courseCode)).length
+    }
+  ];
+
+  const sortDocs = (list) =>
+    list.slice().sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || (b.date || '').localeCompare(a.date || ''));
+
+  const filtered = sortDocs(
+    documents
+      .filter((d) => {
+        if (acadState.docCourse === 'all') return true;
+        if (acadState.docCourse === 'CHUNG') return d.courseCode === 'CHUNG' || !courseMap.has(d.courseCode);
+        return d.courseCode === acadState.docCourse;
+      })
+      .filter((d) => acadState.docCategory === 'all' || d.category === acadState.docCategory)
+      .filter((d) => {
+        if (!acadState.docSearch) return true;
+        const q = normalizeText(acadState.docSearch);
+        return normalizeText(`${d.title} ${d.description} ${d.courseCode} ${d.category} ${d.author}`).includes(q);
+      })
+  );
+
+  // Build grouped folder sections for clear scientific layout
+  const sections = [];
+  if (acadState.docCourse === 'all') {
+    courses.forEach((c, idx) => {
+      const items = filtered.filter((d) => d.courseCode === c.code);
+      if (items.length) {
+        sections.push({
+          title: `${c.name} (${c.code})`,
+          subtitle: c.lecturer,
+          color: c.color || COLOR_PALETTE[idx % COLOR_PALETTE.length],
+          items
+        });
+      }
+    });
+    const generalItems = filtered.filter((d) => d.courseCode === 'CHUNG' || !courseMap.has(d.courseCode));
+    if (generalItems.length) {
+      sections.push({
+        title: 'Hướng dẫn & Tài liệu chung (TMU)',
+        subtitle: 'Kho Drive lớp, Cổng Đào tạo & MS Teams',
+        color: 'amber',
+        items: generalItems
+      });
+    }
+  } else {
+    const activeFolder = folders.find((f) => f.id === acadState.docCourse);
+    if (filtered.length) {
+      sections.push({
+        title: activeFolder ? activeFolder.name : acadState.docCourse,
+        subtitle: activeFolder ? activeFolder.sub : '',
+        color: activeFolder?.color || 'indigo',
+        items: filtered
+      });
+    }
+  }
 
   return `
+    <!-- Structured Folder Selector -->
+    <div class="doc-folder-grid" role="tablist" aria-label="Thư mục tài liệu">
+      ${folders.map((f) => `
+        <button
+          type="button"
+          class="doc-folder-btn accent-${f.color} ${acadState.docCourse === f.id ? 'active' : ''}"
+          data-doc-folder="${escapeHtml(f.id)}"
+        >
+          <span class="doc-folder-icon">${ICONS.folder}</span>
+          <div style="min-width:0;">
+            <div class="doc-folder-name">${escapeHtml(f.name)}</div>
+            <div class="doc-folder-meta">${escapeHtml(f.sub)}</div>
+          </div>
+        </button>
+      `).join('')}
+    </div>
+
     <div class="toolbar">
       <div class="toolbar-row">
         <div class="search-box">
           ${ICONS.search}
-          <input type="search" class="input" id="docSearch" placeholder="Tìm slide, giáo trình, biểu mẫu, đề cương..." value="${escapeHtml(acadState.docSearch)}" />
+          <input type="search" class="input" id="docSearch" placeholder="Tìm theo tên chương, đề cương, biểu mẫu..." value="${escapeHtml(acadState.docSearch)}" />
         </div>
 
-        <select class="select select-inline" id="docCourseFilter" aria-label="Lọc theo môn học">
-          <option value="all" ${acadState.docCourse === 'all' ? 'selected' : ''}>Môn học: Tất cả</option>
-          ${courses.map((c) => `<option value="${escapeHtml(c.code)}" ${acadState.docCourse === c.code ? 'selected' : ''}>${escapeHtml(c.shortName || c.name)} (${escapeHtml(c.code)})</option>`).join('')}
-          <option value="CHUNG" ${acadState.docCourse === 'CHUNG' ? 'selected' : ''}>Tài liệu chung / Viện SĐH</option>
-        </select>
-
         <select class="select select-inline" id="docCatFilter" aria-label="Lọc theo loại tài liệu">
-          <option value="all" ${acadState.docCategory === 'all' ? 'selected' : ''}>Loại: Tất cả</option>
+          <option value="all" ${acadState.docCategory === 'all' ? 'selected' : ''}>Phân loại: Tất cả</option>
           ${DOC_CATEGORIES.map((cat) => `<option value="${escapeHtml(cat)}" ${acadState.docCategory === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
         </select>
-      </div>
-      <div class="toolbar-row justify-between">
-        <span class="badge badge-navy">Hiển thị ${filtered.length} / ${documents.length} tài liệu</span>
+
         ${(acadState.docSearch || acadState.docCourse !== 'all' || acadState.docCategory !== 'all')
           ? `<button type="button" class="btn btn-ghost btn-xs" id="btnResetDocFilter">Xóa bộ lọc</button>`
           : ''}
       </div>
     </div>
 
-    ${filtered.length === 0
-      ? `<div class="empty-state">Chưa có tài liệu nào phù hợp. ${isAdmin ? 'Bấm "+ Thêm tài liệu" để chia sẻ slide, link Google Drive hoặc biểu mẫu cho cả lớp!' : ''}</div>`
-      : `<div class="three-col-grid">
-          ${filtered.map((d) => {
-            const crs = courseMap.get(d.courseCode);
-            const courseLabel = crs ? `${crs.shortName || crs.name} (${crs.code})` : (d.courseCode === 'CHUNG' ? 'Tài liệu chung / Viện SĐH' : d.courseCode || 'Tài liệu lớp');
-            return `
-              <article class="card card-padded flex" style="flex-direction:column;gap:10px;">
-                <div class="flex justify-between items-center gap-2 flex-wrap">
-                  <span class="badge badge-navy">${escapeHtml(d.category || 'Tài liệu')}</span>
-                  <span class="text-muted" style="font-size:0.78rem;">${formatDateVN(d.date)}</span>
-                </div>
+    ${sections.length === 0
+      ? `<div class="empty-state">Chưa có tài liệu nào phù hợp trong thư mục này.</div>`
+      : sections.map((sec) => `
+          <section class="doc-folder-section">
+            <div class="doc-section-head accent-${sec.color}">
+              <div>
+                <div class="doc-section-title">${ICONS.folder} <span>${escapeHtml(sec.title)}</span></div>
+                ${sec.subtitle ? `<div class="text-muted" style="font-size:0.78rem;margin-top:2px;">${escapeHtml(sec.subtitle)}</div>` : ''}
+              </div>
+              <span class="badge badge-navy">${sec.items.length} tài liệu</span>
+            </div>
 
-                <div>
-                  <h3 style="font-size:1rem;color:var(--navy-900);line-height:1.35;margin-bottom:4px;">${escapeHtml(d.title)}</h3>
-                  <div class="badge badge-info" style="font-size:0.72rem;">📚 ${escapeHtml(courseLabel)}</div>
-                </div>
+            <div class="three-col-grid">
+              ${sec.items.map((d) => `
+                <article class="card card-padded flex" style="flex-direction:column;gap:10px;">
+                  <div class="flex justify-between items-center gap-2 flex-wrap">
+                    <span class="badge badge-neutral">${escapeHtml(d.category || 'Tài liệu')}</span>
+                    <span class="text-muted" style="font-size:0.76rem;">${formatDateVN(d.date)}</span>
+                  </div>
 
-                <p style="font-size:0.86rem;color:var(--text-secondary);flex:1;">${escapeHtml(d.description || '')}</p>
+                  <h3 style="font-size:0.98rem;color:var(--navy-900);line-height:1.38;">${escapeHtml(d.title)}</h3>
+                  <p style="font-size:0.85rem;color:var(--text-secondary);flex:1;">${escapeHtml(d.description || '')}</p>
+                  <div class="text-muted" style="font-size:0.75rem;">Nguồn: ${escapeHtml(d.author || 'Ban Cán Sự')}</div>
 
-                <div class="text-muted" style="font-size:0.76rem;">Đăng bởi: ${escapeHtml(d.author || 'Ban Cán Sự')}</div>
-
-                <div class="flex items-center gap-2 flex-wrap" style="padding-top:10px;border-top:1px solid var(--border-color);">
-                  ${d.content ? `
-                    <button type="button" class="btn btn-gold btn-xs" data-read-doc="${escapeHtml(d.id)}">
-                      ${ICONS.book} Xem nội dung
-                    </button>
-                  ` : ''}
-                  ${d.url ? `
-                    <a class="btn btn-primary btn-xs" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">
-                      ${ICONS.external} ${d.content ? 'Mở Drive' : 'Mở tài liệu'}
-                    </a>
-                    <button type="button" class="btn btn-zalo btn-xs" data-copy-doc="${escapeHtml(d.id)}">
-                      ${ICONS.copy} Copy Zalo
-                    </button>
-                  ` : ''}
-                  ${isAdmin ? `
-                    <button type="button" class="btn btn-ghost btn-xs" style="margin-left:auto;" data-edit-doc="${escapeHtml(d.id)}" title="Sửa">${ICONS.edit}</button>
-                    <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-doc="${escapeHtml(d.id)}" title="Xóa">${ICONS.trash}</button>
-                  ` : ''}
-                </div>
-              </article>
-            `;
-          }).join('')}
-        </div>`
+                  <div class="flex items-center gap-2 flex-wrap" style="padding-top:10px;border-top:1px solid var(--border-color);">
+                    ${d.content ? `
+                      <button type="button" class="btn btn-gold btn-xs" data-read-doc="${escapeHtml(d.id)}">
+                        ${ICONS.book} Xem nội dung
+                      </button>
+                    ` : ''}
+                    ${d.url ? `
+                      <a class="btn btn-primary btn-xs" href="${escapeHtml(normalizeUrl(d.url))}" target="_blank" rel="noopener">
+                        ${ICONS.external} ${d.content ? 'Mở Drive' : 'Mở liên kết'}
+                      </a>
+                      <button type="button" class="btn btn-outline btn-xs" data-copy-doc="${escapeHtml(d.id)}" title="Copy link gửi Zalo">
+                        ${ICONS.copy}
+                      </button>
+                    ` : ''}
+                    ${isAdmin ? `
+                      <button type="button" class="btn btn-ghost btn-xs" style="margin-left:auto;" data-edit-doc="${escapeHtml(d.id)}" title="Sửa">${ICONS.edit}</button>
+                      <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-doc="${escapeHtml(d.id)}" title="Xóa">${ICONS.trash}</button>
+                    ` : ''}
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `).join('')
     }
   `;
 }
 
 function bindDocumentHandlers(container, documents, courses) {
+  container.querySelectorAll('[data-doc-folder]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      acadState.docCourse = btn.dataset.docFolder;
+      renderAcademics(container);
+    });
+  });
+
   const sInp = container.querySelector('#docSearch');
   sInp?.addEventListener('input', (e) => {
     acadState.docSearch = e.target.value;
@@ -6329,11 +4792,6 @@ function bindDocumentHandlers(container, documents, courses) {
       next.focus();
       next.setSelectionRange(next.value.length, next.value.length);
     }
-  });
-
-  container.querySelector('#docCourseFilter')?.addEventListener('change', (e) => {
-    acadState.docCourse = e.target.value;
-    renderAcademics(container);
   });
 
   container.querySelector('#docCatFilter')?.addEventListener('change', (e) => {
@@ -6409,7 +4867,7 @@ function openDocumentReaderModal(d) {
     bodyHtml: `
       <div class="flex items-center gap-2 flex-wrap mb-3">
         <span class="badge badge-navy">${escapeHtml(d.category || 'Slide bài giảng')}</span>
-        <span class="badge badge-info">📚 ${escapeHtml(d.courseCode || '')}</span>
+        <span class="badge badge-info">${escapeHtml(d.courseCode || '')}</span>
         <span class="text-muted" style="font-size:0.8rem;">Cập nhật: ${formatDateVN(d.date)} • ${escapeHtml(d.author || '')}</span>
       </div>
       <div class="card card-padded" style="background:var(--bg-subtle);max-height:58vh;overflow-y:auto;">
@@ -6519,8 +4977,1659 @@ function openDocumentForm(existing, courses, onSaved) {
 }
 
 
-// === js/app.js ===
+// === js/views/dashboard.js ===
 
+
+
+
+function renderDashboard(container, navigate) {
+  const students = store.students;
+  const data = store.data;
+  const isAdmin = store.isAdmin;
+
+  const maleCount = students.filter((s) => s.gioiTinh === 'Nam').length;
+  const femaleCount = students.length - maleCount;
+
+  const activeCourses = (data.courses || []).filter((c) => c.status === 'Đang học' || c.status === 'Sắp học');
+  const nextExamCourse = activeCourses
+    .filter((c) => c.examDate)
+    .sort((a, b) => a.examDate.localeCompare(b.examDate))[0];
+  const upcomingCourseDeadlines = activeCourses
+    .filter((c) => c.deadline)
+    .sort((a, b) => a.deadline.localeCompare(b.deadline));
+  const nextDeadline = upcomingCourseDeadlines[0];
+
+  const upcomingEvents = (data.events || [])
+    .filter((e) => e.status === 'Sắp tới')
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const nextEvent = upcomingEvents[0];
+  const nextEventGoing = nextEvent
+    ? Object.values(nextEvent.attendance || {}).filter((v) => v === 'Có mặt' || v === 'Tham gia').length
+    : 0;
+
+  const radar = getBirthdayRadar(students);
+  const pinnedAnnouncements = (data.announcements || [])
+    .filter((a) => a.pinned)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+
+  const otherAnnouncementsCount = (data.announcements || []).length - pinnedAnnouncements.length;
+  const docCount = (data.documents || []).length;
+
+  container.innerHTML = `
+    <section class="hero-banner">
+      <div class="hero-kicker">TRƯỜNG ĐẠI HỌC THƯƠNG MẠI • VIỆN ĐÀO TẠO SAU ĐẠI HỌC</div>
+      <h2 class="hero-title">${escapeHtml(data.meta.className)}</h2>
+      <p class="hero-desc">
+        Niên khóa ${escapeHtml(data.meta.cohort || '2026–2028')} • Lớp hành chính: 32BQLKT.N1
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-gold btn-sm" data-nav="academics">
+          ${ICONS.calendar} Thời khóa biểu & Tài liệu
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" data-nav="directory">
+          ${ICONS.users} Danh bạ ${students.length} học viên
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 Quick KPIs -->
+    <section class="kpi-grid" aria-label="Thống kê nhanh">
+      <div class="kpi-card clickable" data-nav="directory">
+        <div class="kpi-top">
+          <span class="kpi-label">Sĩ số lớp</span>
+          <span class="kpi-icon navy">${ICONS.users}</span>
+        </div>
+        <div class="kpi-value">${students.length} học viên</div>
+        <div class="kpi-sub">${maleCount} Nam · ${femaleCount} Nữ</div>
+      </div>
+
+      <div class="kpi-card clickable" data-nav="academics">
+        <div class="kpi-top">
+          <span class="kpi-label">Học phần hiện tại</span>
+          <span class="kpi-icon sky">${ICONS.book}</span>
+        </div>
+        <div class="kpi-value">${activeCourses.length} học phần</div>
+        <div class="kpi-sub">
+          ${nextExamCourse
+            ? `Thi dự kiến: ${formatDateVN(nextExamCourse.examDate)} • ${escapeHtml(activeCourses.map((c) => c.code).join(', '))}`
+            : (nextDeadline ? `Hạn gần nhất: ${formatDateVN(nextDeadline.deadline)} (${escapeHtml(nextDeadline.code)})` : 'Chưa có lịch học mới')
+          }
+        </div>
+      </div>
+
+      <div class="kpi-card clickable" data-nav="academics" data-acad-open="documents">
+        <div class="kpi-top">
+          <span class="kpi-label">Tài liệu học tập</span>
+          <span class="kpi-icon green">${ICONS.folder}</span>
+        </div>
+        <div class="kpi-value">${docCount} tài liệu</div>
+        <div class="kpi-sub">Bài giảng, Google Drive & Hướng dẫn TMU</div>
+      </div>
+
+      <div class="kpi-card clickable" data-nav="events">
+        <div class="kpi-top">
+          <span class="kpi-label">Sự kiện sắp tới</span>
+          <span class="kpi-icon amber">${ICONS.calendar}</span>
+        </div>
+        <div class="kpi-value">${upcomingEvents.length} sự kiện</div>
+        <div class="kpi-sub">
+          ${nextEvent ? `${formatDateVN(nextEvent.date)} • ${nextEventGoing}/${students.length} có mặt` : 'Chưa có sự kiện mới'}
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick MS Teams Online Classrooms Strip -->
+    ${activeCourses.some((c) => c.teamsUrl) ? `
+      <section class="card card-padded mb-3" style="background:linear-gradient(135deg,#eef2ff 0%,#ffffff 75%);border-color:#c7d2fe;">
+        <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="live-dot"></span>
+            <strong style="color:var(--navy-900);font-size:0.96rem;">Phòng học trực tuyến (MS Teams)</strong>
+          </div>
+          <button type="button" class="btn btn-soft btn-xs" data-nav="academics">Thời khóa biểu &rarr;</button>
+        </div>
+        <div class="form-grid form-grid-2" style="gap:10px;">
+          ${activeCourses.filter((c) => c.teamsUrl).map((c) => `
+            <div class="flex justify-between items-center gap-2 flex-wrap" style="background:#fff;border:1px solid var(--border-color);border-radius:12px;padding:10px 14px;">
+              <div style="min-width:0;">
+                <div class="font-bold" style="color:var(--navy-900);font-size:0.92rem;">${escapeHtml(c.name)}</div>
+                <div class="text-muted" style="font-size:0.78rem;">${escapeHtml(c.lecturer)} • ${escapeHtml(c.schedule)}</div>
+              </div>
+              <div class="flex gap-1 flex-wrap">
+                <a class="btn btn-teams btn-xs" href="${escapeHtml(normalizeUrl(c.teamsUrl))}" target="_blank" rel="noopener">
+                  ${ICONS.external} Vào lớp
+                </a>
+                <button type="button" class="btn btn-outline btn-xs" data-dash-copy-teams="${escapeHtml(c.id)}" title="Copy link MS Teams">${ICONS.copy}</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    ` : ''}
+
+    <div class="two-col-grid">
+      <!-- Pinned Announcements -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">${ICONS.pin} Thông báo mới nhất</h3>
+          <div class="flex gap-1 items-center">
+            ${otherAnnouncementsCount > 0 ? `<button type="button" class="btn btn-ghost btn-xs" id="btnViewAllAnn">Xem tất cả (${data.announcements.length})</button>` : ''}
+            ${isAdmin ? `<button type="button" class="btn btn-primary btn-xs" id="btnAddAnnouncement">${ICONS.plus} Đăng tin</button>` : ''}
+          </div>
+        </div>
+        <div class="card-body">
+          ${pinnedAnnouncements.length === 0
+            ? `<div class="empty-state">Chưa có thông báo nào từ Ban Cán Sự.</div>`
+            : pinnedAnnouncements.map((ann) => renderAnnouncementItem(ann, isAdmin)).join('')
+          }
+        </div>
+      </section>
+
+      <!-- Birthdays This Month -->
+      <section class="card">
+        <div class="card-header">
+          <h3 class="card-title">${ICONS.cake} Sinh nhật Tháng ${radar.currentMonth}</h3>
+          <button type="button" class="btn btn-soft btn-xs" data-nav="birthdays">Lịch 12 tháng &rarr;</button>
+        </div>
+        <div class="card-body">
+          ${renderRadarSection('Hôm nay', radar.todayList, true)}
+          ${renderRadarSection('Trong 7 ngày tới', radar.weekList, false)}
+          ${renderRadarSection(`Trong tháng ${radar.currentMonth}`, radar.monthList, false, true)}
+        </div>
+      </section>
+    </div>
+  `;
+
+  // Navigation clicks
+  container.querySelectorAll('[data-nav]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (el.dataset.acadOpen) {
+        setAcademicsTab(el.dataset.acadOpen);
+      } else if (el.dataset.nav === 'academics') {
+        setAcademicsTab('courses');
+      }
+      navigate(el.dataset.nav);
+    });
+  });
+
+  // Quick copy MS Teams link from Dashboard
+  container.querySelectorAll('[data-dash-copy-teams]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const c = (store.data.courses || []).find((x) => x.id === btn.dataset.dashCopyTeams);
+      if (!c || !c.teamsUrl) return;
+      await copyToClipboard(`💻 Link học Online MS Teams — ${c.name} (${c.classCode || c.code})\n👨‍🏫 GV: ${c.lecturer}\n🔗 ${normalizeUrl(c.teamsUrl)}`);
+      showToast(`Đã copy link MS Teams môn ${c.name}!`, 'success');
+    });
+  });
+
+  // Copy birthday wish buttons
+  container.querySelectorAll('[data-copy-wish]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const mhv = btn.dataset.copyWish;
+      const student = store.students.find((s) => s.mhv === mhv);
+      if (!student) return;
+      const wish = buildBirthdayWishZalo(student);
+      await copyToClipboard(wish);
+      showToast(`Đã copy lời chúc Zalo cho ${student.hoTen}!`, 'success');
+    });
+  });
+
+  // View all announcements (with Admin edit/delete support!)
+  container.querySelector('#btnViewAllAnn')?.addEventListener('click', () => {
+    openModal({
+      title: `Tất cả thông báo lớp (${data.announcements.length})`,
+      large: true,
+      bodyHtml: (data.announcements || [])
+        .slice()
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.date.localeCompare(a.date))
+        .map((ann) => renderAnnouncementItem(ann, isAdmin))
+        .join(''),
+      onOpen: (body) => {
+        body.querySelectorAll('[data-edit-ann]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ann = data.announcements.find((a) => a.id === btn.dataset.editAnn);
+            if (ann) {
+              closeModal();
+              openAnnouncementForm(ann, () => renderDashboard(container, navigate));
+            }
+          });
+        });
+        body.querySelectorAll('[data-del-ann]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!confirm('Xóa thông báo này khỏi bảng tin lớp?')) return;
+            data.announcements = data.announcements.filter((a) => a.id !== btn.dataset.delAnn);
+            store.saveData();
+            closeModal();
+            showToast('Đã xóa thông báo.', 'success');
+            renderDashboard(container, navigate);
+          });
+        });
+      }
+    });
+  });
+
+  // Admin announcement CRUD
+  container.querySelector('#btnAddAnnouncement')?.addEventListener('click', () => {
+    openAnnouncementForm(null, () => renderDashboard(container, navigate));
+  });
+
+  container.querySelectorAll('[data-edit-ann]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ann = data.announcements.find((a) => a.id === btn.dataset.editAnn);
+      if (ann) openAnnouncementForm(ann, () => renderDashboard(container, navigate));
+    });
+  });
+
+  container.querySelectorAll('[data-del-ann]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!confirm('Xóa thông báo này khỏi bảng tin lớp?')) return;
+      data.announcements = data.announcements.filter((a) => a.id !== btn.dataset.delAnn);
+      store.saveData();
+      showToast('Đã xóa thông báo.', 'success');
+      renderDashboard(container, navigate);
+    });
+  });
+}
+
+function renderAnnouncementItem(ann, isAdmin) {
+  const catClass =
+    ann.category === 'Học tập' ? 'badge-info' :
+    ann.category === 'Sự kiện' ? 'badge-gold' :
+    ann.category === 'Tài chính' ? 'badge-success' : 'badge-navy';
+
+  return `
+    <article class="announcement-item ${ann.pinned ? 'pinned' : ''}">
+      <div class="flex justify-between items-center gap-2 flex-wrap mb-2">
+        <div class="flex items-center gap-1 flex-wrap">
+          ${ann.pinned ? `<span class="badge badge-gold">Ghim</span>` : ''}
+          <span class="badge ${catClass}">${escapeHtml(ann.category)}</span>
+          <span class="text-muted" style="font-size:0.78rem;">${formatDateVN(ann.date)}</span>
+        </div>
+        ${isAdmin ? `
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-ghost btn-xs" data-edit-ann="${escapeHtml(ann.id)}" title="Sửa">${ICONS.edit}</button>
+            <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-ann="${escapeHtml(ann.id)}" title="Xóa">${ICONS.trash}</button>
+          </div>
+        ` : ''}
+      </div>
+      <h4 style="font-size:0.97rem;color:var(--navy-900);margin-bottom:6px;">${escapeHtml(ann.title)}</h4>
+      <p style="font-size:0.87rem;color:var(--text-secondary);">${escapeHtml(ann.content)}</p>
+      <div class="text-muted mt-1" style="font-size:0.77rem;">Người đăng: ${escapeHtml(ann.author)}</div>
+    </article>
+  `;
+}
+
+function renderRadarSection(title, list, isToday, compact = false) {
+  if (!list.length) {
+    if (isToday) {
+      return `
+        <div class="radar-group">
+          <div class="radar-label">${title}</div>
+          <div class="text-muted" style="font-size:0.84rem;padding:6px 0;">Hôm nay chưa có thành viên nào sinh nhật.</div>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  return `
+    <div class="radar-group">
+      <div class="radar-label">${title} (${list.length})</div>
+      ${list.map((s) => {
+        const gen = getGeneration(s.ngaySinh);
+        const dayBadge = s._daysLeft === 0
+          ? `<span class="badge badge-gold">Hôm nay!</span>`
+          : (s._daysLeft > 0 && s._daysLeft <= 7)
+            ? `<span class="badge badge-info">Còn ${s._daysLeft} ngày</span>`
+            : `<span class="badge badge-neutral">Ngày ${formatDayMonth(s.ngaySinh)}</span>`;
+
+        return `
+          <div class="radar-item ${s._daysLeft === 0 ? 'today' : ''}">
+            <div style="min-width:0;">
+              <div class="flex items-center gap-1 flex-wrap">
+                <strong style="color:var(--navy-900);font-size:0.92rem;">${escapeHtml(s.hoTen)}</strong>
+                <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
+                ${dayBadge}
+              </div>
+              ${!compact ? `<div class="text-muted" style="font-size:0.78rem;margin-top:2px;">${formatDateVN(s.ngaySinh)} • ${escapeHtml(s.linhVuc || '')}</div>` : ''}
+            </div>
+            <button type="button" class="btn btn-zalo btn-xs" data-copy-wish="${escapeHtml(s.mhv)}" title="Copy lời chúc Zalo">
+              ${ICONS.copy} Copy Zalo
+            </button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function openAnnouncementForm(existing, onSaved) {
+  const isEdit = Boolean(existing);
+  openModal({
+    title: isEdit ? 'Chỉnh sửa thông báo' : 'Đăng thông báo mới từ Ban Cán Sự',
+    bodyHtml: `
+      <form id="annForm" class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Tiêu đề thông báo *</label>
+          <input class="input" name="title" required value="${escapeHtml(existing?.title || '')}" placeholder="VD: Lịch thi hết môn Kinh tế Vĩ mô..." />
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Phân loại</label>
+            <select class="select" name="category">
+              ${['Học tập', 'Sự kiện', 'Thông báo chung'].map((c) => `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Ngày đăng</label>
+            <input class="input" type="date" name="date" value="${escapeHtml(existing?.date || getTodayISO())}" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Người đăng</label>
+          <input class="input" name="author" value="${escapeHtml(existing?.author || 'Ban Cán Sự Lớp N1')}" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Nội dung chi tiết *</label>
+          <textarea class="textarea" name="content" required placeholder="Nhập nội dung thông báo rõ ràng...">${escapeHtml(existing?.content || '')}</textarea>
+        </div>
+        <label class="flex items-center gap-2" style="cursor:pointer;">
+          <input type="checkbox" name="pinned" ${existing ? (existing.pinned ? 'checked' : '') : 'checked'} />
+          <span class="form-label">Ghim lên Bảng tin Trang chủ (Top 3)</span>
+        </label>
+      </form>
+    `,
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="btnCancelAnn">Hủy</button>
+      <button type="submit" form="annForm" class="btn btn-primary">${isEdit ? 'Lưu thay đổi' : 'Đăng thông báo'}</button>
+    `,
+    onOpen: (body, footer) => {
+      footer.querySelector('#btnCancelAnn')?.addEventListener('click', closeModal);
+      body.querySelector('#annForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const item = {
+          id: existing?.id || uid('ann'),
+          title: String(fd.get('title')).trim(),
+          category: String(fd.get('category')),
+          date: String(fd.get('date')) || getTodayISO(),
+          author: String(fd.get('author')).trim() || 'Ban Cán Sự',
+          content: String(fd.get('content')).trim(),
+          pinned: fd.get('pinned') === 'on'
+        };
+        if (isEdit) {
+          const idx = store.data.announcements.findIndex((a) => a.id === existing.id);
+          if (idx !== -1) store.data.announcements[idx] = item;
+        } else {
+          store.data.announcements.unshift(item);
+        }
+        store.saveData();
+        closeModal();
+        showToast(isEdit ? 'Đã cập nhật thông báo.' : 'Đã đăng thông báo mới!', 'success');
+        onSaved();
+      });
+    }
+  });
+}
+
+
+// === js/views/directory.js ===
+
+
+
+const viewState = {
+  mode: 'card', // 'card' | 'table'
+  search: '',
+  generation: 'all',
+  field: 'all',
+  hobby: 'all',
+  connectFilter: 'all', // 'all' | 'connected' | 'missing'
+  onlyWarnings: false
+};
+
+function renderDirectory(container) {
+  const students = store.students;
+  const isAdmin = store.isAdmin;
+  const dupSet = getDuplicateNameSet(students);
+
+  const connectedCount = students.filter(isProfileConnected).length;
+
+  const fields = [...new Set(students.map((s) => s.linhVuc).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+  const hobbies = [...new Set(students.flatMap((s) => s.soThich || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
+  const warningTotal = students.filter((s) => getEffectiveWarnings(s, dupSet).length > 0).length;
+
+  const filtered = students.filter((s) => {
+    const gen = getGeneration(s.ngaySinh);
+    if (viewState.generation !== 'all' && gen !== viewState.generation) return false;
+    if (viewState.field !== 'all' && s.linhVuc !== viewState.field) return false;
+    if (viewState.hobby !== 'all' && !(s.soThich || []).includes(viewState.hobby)) return false;
+    if (viewState.connectFilter === 'connected' && !isProfileConnected(s)) return false;
+    if (viewState.connectFilter === 'missing' && isProfileConnected(s)) return false;
+    const warns = getEffectiveWarnings(s, dupSet);
+    if (viewState.onlyWarnings && warns.length === 0) return false;
+    if (viewState.search) {
+      const q = normalizeText(viewState.search);
+      const hay = normalizeText(
+        `${s.stt} ${s.mhv} ${s.hoTen} ${s.sdt} ${s.zalo} ${s.coQuan} ${s.linhVuc} ${s.queQuan} ${(s.soThich || []).join(' ')} ${s.gioiThieu} ${s.vaiTro} ${s.ghiChu}`
+      );
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  container.innerHTML = `
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          ${ICONS.search}
+          <input type="search" class="input" id="dirSearch" placeholder="Tìm họ tên, MHV, cơ quan, SĐT, lĩnh vực..." value="${escapeHtml(viewState.search)}" />
+        </div>
+
+        <select class="select select-inline" id="dirGen" aria-label="Lọc theo thế hệ">
+          <option value="all">Thế hệ: Tất cả</option>
+          <option value="8x" ${viewState.generation === '8x' ? 'selected' : ''}>8x</option>
+          <option value="9x" ${viewState.generation === '9x' ? 'selected' : ''}>9x</option>
+          <option value="2k" ${viewState.generation === '2k' ? 'selected' : ''}>2k</option>
+        </select>
+
+        <select class="select select-inline" id="dirConnect" aria-label="Trạng thái hồ sơ">
+          <option value="all" ${viewState.connectFilter === 'all' ? 'selected' : ''}>Hồ sơ: Tất cả</option>
+          <option value="connected" ${viewState.connectFilter === 'connected' ? 'selected' : ''}>Đã cập nhật (${connectedCount})</option>
+          <option value="missing" ${viewState.connectFilter === 'missing' ? 'selected' : ''}>Chưa cập nhật (${students.length - connectedCount})</option>
+        </select>
+
+        <select class="select select-inline" id="dirField" aria-label="Lọc theo lĩnh vực">
+          <option value="all">Lĩnh vực: Tất cả</option>
+          ${fields.map((f) => `<option value="${escapeHtml(f)}" ${viewState.field === f ? 'selected' : ''}>${escapeHtml(f)}</option>`).join('')}
+        </select>
+
+        <select class="select select-inline" id="dirHobby" aria-label="Lọc theo sở thích">
+          <option value="all">Sở thích: Tất cả</option>
+          ${hobbies.map((h) => `<option value="${escapeHtml(h)}" ${viewState.hobby === h ? 'selected' : ''}>${escapeHtml(h)}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="toolbar-row justify-between">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="badge badge-navy">${filtered.length} / ${students.length} học viên</span>
+          <span class="badge badge-success">${connectedCount}/${students.length} đã có thông tin</span>
+          <button type="button" class="btn btn-xs ${viewState.onlyWarnings ? 'btn-gold' : 'btn-outline'}" id="btnFilterWarn">
+            ${ICONS.alert} Cần lưu ý (${warningTotal})
+          </button>
+          ${(viewState.search || viewState.generation !== 'all' || viewState.field !== 'all' || viewState.hobby !== 'all' || viewState.connectFilter !== 'all' || viewState.onlyWarnings)
+            ? `<button type="button" class="btn btn-ghost btn-xs" id="btnResetFilters">Xóa bộ lọc</button>`
+            : ''}
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="tabs" role="tablist" aria-label="Chế độ hiển thị">
+            <button type="button" class="tab-btn ${viewState.mode === 'card' ? 'active' : ''}" data-view-mode="card">
+              ${ICONS.grid} Thẻ
+            </button>
+            <button type="button" class="tab-btn ${viewState.mode === 'table' ? 'active' : ''}" data-view-mode="table">
+              ${ICONS.list} Bảng
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportCSV">${ICONS.download} CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportJSON">${ICONS.download} JSON</button>
+          ${isAdmin ? `
+            <button type="button" class="btn btn-zalo btn-sm" id="btnCopyCalloutZalo">${ICONS.copy} Mời cập nhật (Zalo)</button>
+            <button type="button" class="btn btn-soft btn-sm" id="btnImportData">${ICONS.upload} Import</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAddStudent">${ICONS.plus} Thêm HV</button>
+          ` : ''}
+        </div>
+      </div>
+    </div>
+
+    ${filtered.length === 0
+      ? `<div class="empty-state">Không tìm thấy học viên phù hợp với bộ lọc hiện tại.</div>`
+      : viewState.mode === 'card'
+        ? `<div class="three-col-grid">${filtered.map((s) => renderStudentCard(s, dupSet, isAdmin)).join('')}</div>`
+        : renderStudentTable(filtered, dupSet, isAdmin)
+    }
+  `;
+
+  // Networking Hub Buttons
+  container.querySelector('#btnCopyCalloutZalo')?.addEventListener('click', async () => {
+    await copyToClipboard(buildProfileCalloutZalo(store.students));
+    showToast('Đã copy tin nhắn mời lớp gửi thông tin kết nối vào nhóm Zalo!', 'success');
+  });
+
+  container.querySelectorAll('[data-quick-field]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.quickField;
+      viewState.field = viewState.field === val ? 'all' : val;
+      renderDirectory(container);
+    });
+  });
+
+  container.querySelectorAll('[data-quick-hobby]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.quickHobby;
+      viewState.hobby = viewState.hobby === val ? 'all' : val;
+      renderDirectory(container);
+    });
+  });
+
+  // Filter events
+  const searchInput = container.querySelector('#dirSearch');
+  searchInput?.addEventListener('input', (e) => {
+    viewState.search = e.target.value;
+    renderDirectory(container);
+    const nextInput = container.querySelector('#dirSearch');
+    if (nextInput) {
+      nextInput.focus();
+      nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+    }
+  });
+
+  container.querySelector('#dirGen')?.addEventListener('change', (e) => {
+    viewState.generation = e.target.value;
+    renderDirectory(container);
+  });
+
+  container.querySelector('#dirConnect')?.addEventListener('change', (e) => {
+    viewState.connectFilter = e.target.value;
+    renderDirectory(container);
+  });
+
+  container.querySelector('#dirField')?.addEventListener('change', (e) => {
+    viewState.field = e.target.value;
+    renderDirectory(container);
+  });
+
+  container.querySelector('#dirHobby')?.addEventListener('change', (e) => {
+    viewState.hobby = e.target.value;
+    renderDirectory(container);
+  });
+
+  container.querySelector('#btnFilterWarn')?.addEventListener('click', () => {
+    viewState.onlyWarnings = !viewState.onlyWarnings;
+    renderDirectory(container);
+  });
+
+  container.querySelector('#btnResetFilters')?.addEventListener('click', () => {
+    viewState.search = '';
+    viewState.generation = 'all';
+    viewState.field = 'all';
+    viewState.hobby = 'all';
+    viewState.connectFilter = 'all';
+    viewState.onlyWarnings = false;
+    renderDirectory(container);
+  });
+
+  container.querySelectorAll('[data-view-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      viewState.mode = btn.dataset.viewMode;
+      renderDirectory(container);
+    });
+  });
+
+  // Export CSV / JSON
+  container.querySelector('#btnExportCSV')?.addEventListener('click', () => {
+    downloadFile('danh-ba-lop-n1-qlkt32b.csv', studentsToCSV(store.students), 'text/csv;charset=utf-8');
+    showToast('Đã xuất danh bạ ra file CSV (mở chuẩn trên Excel).', 'success');
+  });
+
+  container.querySelector('#btnExportJSON')?.addEventListener('click', () => {
+    downloadFile('students.json', JSON.stringify(store.students, null, 2), 'application/json;charset=utf-8');
+    showToast('Đã xuất file students.json chuẩn cấu trúc.', 'success');
+  });
+
+  // Admin: Import & Add
+  container.querySelector('#btnImportData')?.addEventListener('click', () => {
+    openImportModal(() => renderDirectory(container));
+  });
+
+  container.querySelector('#btnAddStudent')?.addEventListener('click', () => {
+    openStudentForm(null, () => renderDirectory(container));
+  });
+
+  // Detail / Admin Edit / Delete triggers
+  container.querySelectorAll('[data-view-student]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const s = store.students.find((x) => x.mhv === btn.dataset.viewStudent);
+      if (s) openStudentDetailModal(s, dupSet, isAdmin, () => renderDirectory(container));
+    });
+  });
+
+  container.querySelectorAll('[data-edit-student]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const s = store.students.find((x) => x.mhv === btn.dataset.editStudent);
+      if (s) openStudentForm(s, () => renderDirectory(container));
+    });
+  });
+
+  container.querySelectorAll('[data-del-student]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const s = store.students.find((x) => x.mhv === btn.dataset.delStudent);
+      if (!s) return;
+      if (!confirm(`Xóa học viên ${s.hoTen} (${s.mhv}) khỏi danh bạ?`)) return;
+      store.students = store.students.filter((x) => x.mhv !== s.mhv);
+      store.saveStudents();
+      showToast(`Đã xóa hồ sơ ${s.hoTen}.`, 'success');
+      renderDirectory(container);
+    });
+  });
+}
+
+function renderStudentCard(s, dupSet, isAdmin) {
+  const gen = getGeneration(s.ngaySinh);
+  const avatarCls = gen === '8x' ? 'avatar-8x' : gen === '9x' ? 'avatar-9x' : 'avatar-2k';
+  const warnings = getEffectiveWarnings(s, dupSet);
+  const isOfficer = s.vaiTro && s.vaiTro !== 'Thành viên';
+  const connected = isProfileConnected(s);
+  const zaloTarget = s.zalo || s.sdt;
+  const zaloHref = zaloTarget
+    ? (zaloTarget.startsWith('http') ? zaloTarget : `https://zalo.me/${encodeURIComponent(zaloTarget.replace(/\s+/g, ''))}`)
+    : '';
+
+  return `
+    <article class="student-card ${warnings.length ? 'has-warning' : ''}">
+      <div class="student-card-head">
+        <div class="avatar ${avatarCls}">${escapeHtml(getInitials(s.hoTen))}</div>
+        <div style="min-width:0;flex:1;">
+          <div class="flex items-center gap-1 flex-wrap">
+            <h3 class="student-name">${escapeHtml(s.hoTen)}</h3>
+          </div>
+          <div class="student-meta">#${s.stt} • ${escapeHtml(s.mhv)} • ${formatDateVN(s.ngaySinh)} (${escapeHtml(s.gioiTinh)})</div>
+          <div class="flex gap-1 flex-wrap mt-1">
+            <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
+            ${isOfficer ? `<span class="badge badge-gold">★ ${escapeHtml(s.vaiTro)}</span>` : ''}
+            ${warnings.map((w) => `<span class="badge badge-danger">${escapeHtml(w)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      ${connected ? `
+        <div class="student-info-list">
+          ${s.coQuan ? `<div class="student-info-row">${ICONS.building} <span>${escapeHtml(s.coQuan)}</span></div>` : ''}
+          ${s.linhVuc ? `<div class="student-info-row">${ICONS.briefcase} <span><strong>${escapeHtml(s.linhVuc)}</strong></span></div>` : ''}
+          ${s.queQuan ? `<div class="student-info-row">${ICONS.mapPin} <span>Quê quán: ${escapeHtml(s.queQuan)}</span></div>` : ''}
+          ${s.gioiThieu ? `<div style="font-size:0.83rem;color:var(--text-secondary);background:var(--bg-subtle);padding:8px 10px;border-radius:8px;margin-top:2px;">“${escapeHtml(s.gioiThieu)}”</div>` : ''}
+        </div>
+      ` : `
+        <div style="font-size:0.84rem;color:var(--text-muted);background:var(--bg-subtle);padding:10px 12px;border-radius:10px;border:1px dashed var(--border-strong);">
+          Chưa cập nhật thông tin liên hệ.
+          ${s.ghiChu ? `<div style="color:var(--warning-600);margin-top:4px;font-size:0.8rem;">Ghi chú: ${escapeHtml(s.ghiChu)}</div>` : ''}
+        </div>
+      `}
+
+      ${(s.soThich || []).length ? `
+        <div class="flex gap-1 flex-wrap">
+          ${s.soThich.slice(0, 5).map((h) => `<span class="chip">${escapeHtml(h)}</span>`).join('')}
+        </div>
+      ` : ''}
+
+      <div class="student-card-actions">
+        <button type="button" class="btn btn-soft btn-xs" data-view-student="${escapeHtml(s.mhv)}">Xem hồ sơ</button>
+        ${zaloHref ? `<a class="btn btn-zalo btn-xs" href="${zaloHref}" target="_blank" rel="noopener">Zalo</a>` : ''}
+        ${s.sdt ? `<a class="btn btn-outline btn-xs" href="tel:${encodeURIComponent(s.sdt)}">${ICONS.phone} Gọi</a>` : ''}
+        ${isAdmin ? `
+          <button type="button" class="btn btn-ghost btn-xs" style="margin-left:auto;" data-edit-student="${escapeHtml(s.mhv)}" title="Sửa (Admin)">${ICONS.edit}</button>
+          <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-student="${escapeHtml(s.mhv)}" title="Xóa">${ICONS.trash}</button>
+        ` : ''}
+      </div>
+    </article>
+  `;
+}
+
+function renderStudentTable(list, dupSet, isAdmin) {
+  return `
+    <div class="card">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>MHV</th>
+              <th>Họ và tên</th>
+              <th>Ngày sinh / Thế hệ</th>
+              <th>Giới tính</th>
+              <th>SĐT / Zalo</th>
+              <th>Cơ quan / Công ty</th>
+              <th>Lĩnh vực</th>
+              <th>Quê quán</th>
+              <th>Sở thích</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map((s) => {
+              const gen = getGeneration(s.ngaySinh);
+              const warnings = getEffectiveWarnings(s, dupSet);
+              return `
+                <tr>
+                  <td>${s.stt}</td>
+                  <td><code>${escapeHtml(s.mhv)}</code></td>
+                  <td>
+                    <div class="font-bold" style="color:var(--navy-900);">
+                      ${escapeHtml(s.hoTen)}
+                      ${s.vaiTro !== 'Thành viên' ? `<span class="badge badge-gold" style="margin-left:4px;">${escapeHtml(s.vaiTro)}</span>` : ''}
+                    </div>
+                    ${warnings.length ? `<div class="flex gap-1 flex-wrap mt-1">${warnings.map((w) => `<span class="badge badge-danger">⚠ ${escapeHtml(w)}</span>`).join('')}</div>` : ''}
+                  </td>
+                  <td>
+                    ${formatDateVN(s.ngaySinh)}
+                    <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
+                  </td>
+                  <td>${escapeHtml(s.gioiTinh)}</td>
+                  <td>
+                    ${s.sdt ? `<a href="tel:${encodeURIComponent(s.sdt)}">${escapeHtml(s.sdt)}</a>` : '<span class="text-muted">—</span>'}
+                  </td>
+                  <td style="min-width:190px;">${escapeHtml(s.coQuan || '—')}</td>
+                  <td>${s.linhVuc ? `<span class="badge badge-navy">${escapeHtml(s.linhVuc)}</span>` : '<span class="text-muted">—</span>'}</td>
+                  <td>${escapeHtml(s.queQuan || '—')}</td>
+                  <td>${(s.soThich || []).length ? s.soThich.map((h) => `<span class="chip">${escapeHtml(h)}</span>`).join(' ') : '<span class="text-muted">—</span>'}</td>
+                  <td>
+                    <div class="flex gap-1">
+                      <button type="button" class="btn btn-soft btn-xs" data-view-student="${escapeHtml(s.mhv)}">Chi tiết</button>
+                      ${isAdmin ? `
+                        <button type="button" class="btn btn-ghost btn-xs" data-edit-student="${escapeHtml(s.mhv)}" title="Sửa (Admin)">${ICONS.edit}</button>
+                        <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-student="${escapeHtml(s.mhv)}" title="Xóa">${ICONS.trash}</button>
+                      ` : ''}
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openStudentDetailModal(s, dupSet, isAdmin, onRefresh) {
+  const gen = getGeneration(s.ngaySinh);
+  const warnings = getEffectiveWarnings(s, dupSet);
+  const avatarCls = gen === '8x' ? 'avatar-8x' : gen === '9x' ? 'avatar-9x' : 'avatar-2k';
+  const zaloTarget = s.zalo || s.sdt;
+  const zaloHref = zaloTarget
+    ? (zaloTarget.startsWith('http') ? zaloTarget : `https://zalo.me/${encodeURIComponent(zaloTarget.replace(/\s+/g, ''))}`)
+    : '';
+
+  openModal({
+    title: `Hồ sơ thành viên #${s.stt}`,
+    bodyHtml: `
+      <div class="flex items-center gap-3 mb-3">
+        <div class="avatar ${avatarCls}" style="width:60px;height:60px;font-size:1.25rem;">${escapeHtml(getInitials(s.hoTen))}</div>
+        <div>
+          <h3 style="font-size:1.2rem;color:var(--navy-900);">${escapeHtml(s.hoTen)}</h3>
+          <div class="text-muted" style="font-size:0.86rem;">MHV: <strong>${escapeHtml(s.mhv)}</strong> • ${escapeHtml(s.gioiTinh)} • Sinh ngày ${formatDateVN(s.ngaySinh)}</div>
+          <div class="flex gap-1 flex-wrap mt-1">
+            <span class="badge ${getGenerationBadgeClass(gen)}">Thế hệ ${gen}</span>
+            <span class="badge ${s.vaiTro !== 'Thành viên' ? 'badge-gold' : 'badge-neutral'}">${escapeHtml(s.vaiTro)}</span>
+            ${warnings.map((w) => `<span class="badge badge-danger">⚠ ${escapeHtml(w)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      ${s.gioiThieu ? `
+        <div class="card card-padded mb-3" style="background:var(--navy-50);border-color:var(--navy-100);font-size:0.9rem;color:var(--navy-900);">
+          <strong>Giới thiệu:</strong> “${escapeHtml(s.gioiThieu)}”
+        </div>
+      ` : ''}
+
+      <div class="card card-padded" style="background:var(--bg-subtle);">
+        <div class="form-grid form-grid-2" style="gap:12px;">
+          <div>
+            <div class="text-muted" style="font-size:0.78rem;">Cơ quan / Công ty</div>
+            <div class="font-semibold">${escapeHtml(s.coQuan || 'Chưa cập nhật')}</div>
+          </div>
+          <div>
+            <div class="text-muted" style="font-size:0.78rem;">Lĩnh vực chuyên môn</div>
+            <div class="font-semibold">${escapeHtml(s.linhVuc || 'Chưa cập nhật')}</div>
+          </div>
+          <div>
+            <div class="text-muted" style="font-size:0.78rem;">Số điện thoại / Zalo</div>
+            <div class="font-semibold">${escapeHtml(s.sdt || s.zalo || 'Chưa cập nhật')}</div>
+          </div>
+          <div>
+            <div class="text-muted" style="font-size:0.78rem;">Quê quán</div>
+            <div class="font-semibold">${escapeHtml(s.queQuan || 'Chưa cập nhật')}</div>
+          </div>
+        </div>
+        ${s.facebook ? `
+          <div class="mt-2">
+            <div class="text-muted" style="font-size:0.78rem;">Facebook / LinkedIn</div>
+            <a href="${escapeHtml(normalizeUrl(s.facebook))}" target="_blank" rel="noopener">${escapeHtml(s.facebook)}</a>
+          </div>
+        ` : ''}
+        <div class="mt-3">
+          <div class="text-muted" style="font-size:0.78rem;">Sở thích</div>
+          <div class="flex gap-1 flex-wrap mt-1">
+            ${(s.soThich || []).length ? s.soThich.map((h) => `<span class="chip">${escapeHtml(h)}</span>`).join('') : '<span class="text-muted">Chưa cập nhật</span>'}
+          </div>
+        </div>
+        ${s.ghiChu ? `
+          <div class="mt-3">
+            <div class="text-muted" style="font-size:0.78rem;">Ghi chú Ban Cán Sự</div>
+            <div style="font-size:0.9rem;">${escapeHtml(s.ghiChu)}</div>
+          </div>
+        ` : ''}
+      </div>
+    `,
+    footerHtml: `
+      ${s.sdt ? `<a class="btn btn-outline btn-sm" href="tel:${encodeURIComponent(s.sdt)}">${ICONS.phone} Gọi điện</a>` : ''}
+      ${zaloHref ? `<a class="btn btn-zalo btn-sm" href="${zaloHref}" target="_blank" rel="noopener">Mở Zalo</a>` : ''}
+      <button type="button" class="btn btn-soft btn-sm" id="btnCopyContact">${ICONS.copy} Copy giới thiệu</button>
+      ${isAdmin ? `<button type="button" class="btn btn-primary btn-sm" id="btnEditFromDetail">${ICONS.shield} Sửa (Admin)</button>` : ''}
+    `,
+    onOpen: (_, footer) => {
+      footer.querySelector('#btnCopyContact')?.addEventListener('click', async () => {
+        await copyToClipboard(buildMemberIntroZalo(s));
+        showToast('Đã copy phiếu giới thiệu kết nối!', 'success');
+      });
+      footer.querySelector('#btnEditFromDetail')?.addEventListener('click', () => {
+        closeModal();
+        openStudentForm(s, onRefresh);
+      });
+    }
+  });
+}
+
+function openStudentForm(existing, onSaved) {
+  const isEdit = Boolean(existing);
+  const nextIdx = store.students.length + 1;
+  openModal({
+    title: isEdit ? `Chỉnh sửa hồ sơ (Admin): ${existing.hoTen}` : 'Thêm học viên mới vào Lớp N1',
+    large: true,
+    bodyHtml: `
+      <form id="studentForm" class="form-grid">
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Mã học viên (MHV) *</label>
+            <input class="input" name="mhv" required value="${escapeHtml(existing?.mhv || `26BM011${String(nextIdx).padStart(4, '0')}`)}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Họ và tên *</label>
+            <input class="input" name="hoTen" required value="${escapeHtml(existing?.hoTen || '')}" />
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Ngày sinh (YYYY-MM-DD)</label>
+            <input class="input" type="date" name="ngaySinh" value="${escapeHtml(existing?.ngaySinh || '')}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Giới tính</label>
+            <select class="select" name="gioiTinh">
+              <option value="Nam" ${existing?.gioiTinh === 'Nam' ? 'selected' : ''}>Nam</option>
+              <option value="Nữ" ${existing?.gioiTinh === 'Nữ' ? 'selected' : ''}>Nữ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">SĐT</label>
+            <input class="input" name="sdt" value="${escapeHtml(existing?.sdt || '')}" placeholder="09xxxxxxxx" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Zalo (nếu khác SĐT)</label>
+            <input class="input" name="zalo" value="${escapeHtml(existing?.zalo || '')}" />
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Vai trò trong lớp</label>
+            <select class="select" name="vaiTro">
+              ${['Thành viên', 'Lớp trưởng', 'Lớp phó Học tập', 'Lớp phó Đời sống', 'Tổ trưởng'].map((r) =>
+                `<option value="${r}" ${(existing?.vaiTro || 'Thành viên') === r ? 'selected' : ''}>${r}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Facebook / LinkedIn</label>
+            <input class="input" name="facebook" value="${escapeHtml(existing?.facebook || '')}" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Cơ quan / Công ty & Chức vụ</label>
+          <input class="input" name="coQuan" value="${escapeHtml(existing?.coQuan || '')}" />
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Lĩnh vực chuyên môn</label>
+            <input class="input" name="linhVuc" value="${escapeHtml(existing?.linhVuc || '')}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Quê quán</label>
+            <input class="input" name="queQuan" value="${escapeHtml(existing?.queQuan || '')}" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Sở thích (ngăn cách bằng dấu phẩy)</label>
+          <input class="input" name="soThich" value="${escapeHtml((existing?.soThich || []).join(', '))}" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Giới thiệu kết nối</label>
+          <textarea class="textarea" name="gioiThieu">${escapeHtml(existing?.gioiThieu || '')}</textarea>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Nhãn cảnh báo hồ sơ (ngăn cách dấu phẩy)</label>
+          <input class="input" name="canhBao" value="${escapeHtml((existing?.canhBao || []).join(', '))}" />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Ghi chú Ban Cán Sự</label>
+          <textarea class="textarea" name="ghiChu">${escapeHtml(existing?.ghiChu || '')}</textarea>
+        </div>
+      </form>
+    `,
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="btnCancelStu">Hủy</button>
+      <button type="submit" form="studentForm" class="btn btn-primary">${isEdit ? 'Lưu hồ sơ' : 'Thêm học viên'}</button>
+    `,
+    onOpen: (body, footer) => {
+      footer.querySelector('#btnCancelStu')?.addEventListener('click', closeModal);
+      body.querySelector('#studentForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const rawHobbies = String(fd.get('soThich') || '');
+        const rawWarn = String(fd.get('canhBao') || '');
+        const record = {
+          stt: existing?.stt || store.students.length + 1,
+          mhv: String(fd.get('mhv')).trim(),
+          hoTen: String(fd.get('hoTen')).trim(),
+          ngaySinh: String(fd.get('ngaySinh') || ''),
+          gioiTinh: String(fd.get('gioiTinh') || 'Nam'),
+          lop: existing?.lop || 'N1',
+          sdt: String(fd.get('sdt') || '').trim(),
+          zalo: String(fd.get('zalo') || '').trim(),
+          facebook: normalizeUrl(fd.get('facebook')),
+          coQuan: String(fd.get('coQuan') || '').trim(),
+          linhVuc: String(fd.get('linhVuc') || '').trim(),
+          queQuan: String(fd.get('queQuan') || '').trim(),
+          soThich: rawHobbies.split(',').map((x) => x.trim()).filter(Boolean),
+          gioiThieu: String(fd.get('gioiThieu') || '').trim(),
+          vaiTro: String(fd.get('vaiTro') || 'Thành viên'),
+          ghiChu: String(fd.get('ghiChu') || '').trim(),
+          canhBao: rawWarn.split(',').map((x) => x.trim()).filter(Boolean)
+        };
+        if (isEdit) {
+          const idx = store.students.findIndex((x) => x.mhv === existing.mhv);
+          if (idx !== -1) store.students[idx] = record;
+        } else {
+          store.students.push(record);
+        }
+        store.saveStudents();
+        closeModal();
+        showToast(isEdit ? `Đã cập nhật hồ sơ ${record.hoTen}.` : `Đã thêm học viên ${record.hoTen}!`, 'success');
+        onSaved();
+      });
+    }
+  });
+}
+
+function openImportModal(onDone) {
+  let parsedList = null;
+  openModal({
+    title: 'Import danh sách học viên (JSON hoặc CSV)',
+    bodyHtml: `
+      <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:14px;">
+        Hỗ trợ đọc cả định dạng JSON tiếng Việt (<code>hoTen/ngaySinh</code>) lẫn định dạng JSON tiếng Anh (<code>fullName/dob/gender/...</code>) hoặc file CSV UTF-8.
+      </p>
+      <div class="form-field">
+        <label class="form-label">Chọn tệp dữ liệu (.json hoặc .csv)</label>
+        <input type="file" class="input" id="importFileInput" accept=".json,.csv,application/json,text/csv" />
+      </div>
+      <div id="importPreviewBox" class="mt-3"></div>
+    `,
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="btnCancelImp">Đóng</button>
+      <button type="button" class="btn btn-primary" id="btnConfirmImp" disabled>Xác nhận nạp danh sách</button>
+    `,
+    onOpen: (body, footer) => {
+      const fileInput = body.querySelector('#importFileInput');
+      const preview = body.querySelector('#importPreviewBox');
+      const confirmBtn = footer.querySelector('#btnConfirmImp');
+      footer.querySelector('#btnCancelImp')?.addEventListener('click', closeModal);
+
+      fileInput?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const text = await file.text();
+        try {
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const arr = JSON.parse(text);
+            if (!Array.isArray(arr)) throw new Error('File JSON phải là một mảng danh sách học viên.');
+            parsedList = arr;
+          } else {
+            parsedList = parseCSV(text);
+          }
+          if (!parsedList.length) throw new Error('Không đọc được bản ghi học viên nào trong file.');
+          preview.innerHTML = `
+            <div class="card card-padded" style="background:var(--success-50);border-color:#a7f3d0;">
+              <strong class="text-success">✓ Đọc thành công ${parsedList.length} học viên!</strong>
+              <div style="font-size:0.84rem;margin-top:6px;">
+                Ví dụ 3 hồ sơ đầu tiên: ${parsedList.slice(0, 3).map((x) => escapeHtml(x.hoTen || x.fullName || x.mhv)).join(', ')}...
+              </div>
+            </div>
+          `;
+          confirmBtn.disabled = false;
+        } catch (err) {
+          parsedList = null;
+          confirmBtn.disabled = true;
+          preview.innerHTML = `<div class="card card-padded" style="background:var(--danger-50);border-color:#fecaca;color:var(--danger-600);">Lỗi đọc file: ${escapeHtml(err.message)}</div>`;
+        }
+      });
+
+      confirmBtn?.addEventListener('click', () => {
+        if (!parsedList) return;
+        store.replaceStudents(parsedList);
+        closeModal();
+        showToast(`Đã nạp thành công ${parsedList.length} học viên vào Danh bạ!`, 'success');
+        onDone();
+      });
+    }
+  });
+}
+
+
+// === js/views/birthdays.js ===
+
+
+
+const bdayState = {
+  monthFilter: 'all'
+};
+
+function renderBirthdays(container) {
+  const students = store.students;
+  const currentMonth = new Date().getMonth() + 1;
+  const currentMonthMembers = getStudentsByMonth(students, currentMonth);
+
+  container.innerHTML = `
+    <div class="toolbar">
+      <div class="toolbar-row justify-between">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="badge badge-navy">${ICONS.cake} Lịch sinh nhật 12 tháng (${students.length} học viên)</span>
+          <span class="badge badge-gold">Tháng ${currentMonth}: ${currentMonthMembers.length} học viên</span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          ${currentMonthMembers.length ? `
+            <button type="button" class="btn btn-zalo btn-sm" id="btnCopyCurrentMonth">
+              ${ICONS.copy} Copy lời chúc Tháng ${currentMonth}
+            </button>
+          ` : ''}
+          <select class="select select-inline" id="bdayMonthSelect" aria-label="Lọc theo tháng">
+            <option value="all">Xem cả 12 tháng</option>
+            ${Array.from({ length: 12 }, (_, i) => i + 1).map((m) =>
+              `<option value="${m}" ${String(bdayState.monthFilter) === String(m) ? 'selected' : ''}>Tháng ${m}${m === currentMonth ? ' (Hiện tại)' : ''}</option>`
+            ).join('')}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    ${renderBirthdayCalendar(students, currentMonth)}
+  `;
+
+  container.querySelector('#bdayMonthSelect')?.addEventListener('change', (e) => {
+    bdayState.monthFilter = e.target.value;
+    renderBirthdays(container);
+  });
+
+  container.querySelector('#btnCopyCurrentMonth')?.addEventListener('click', async () => {
+    await copyToClipboard(buildMonthlyBirthdayWishZalo(currentMonth, currentMonthMembers));
+    showToast(`Đã copy lời chúc sinh nhật gộp Tháng ${currentMonth} gửi Zalo!`, 'success');
+  });
+
+  container.querySelectorAll('[data-copy-month]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const m = Number(btn.dataset.copyMonth);
+      const members = getStudentsByMonth(store.students, m);
+      if (!members.length) return;
+      await copyToClipboard(buildMonthlyBirthdayWishZalo(m, members));
+      showToast(`Đã copy lời chúc sinh nhật gộp Tháng ${m} gửi Zalo!`, 'success');
+    });
+  });
+
+  container.querySelectorAll('[data-copy-one]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const s = store.students.find((x) => x.mhv === btn.dataset.copyOne);
+      if (!s) return;
+      await copyToClipboard(buildBirthdayWishZalo(s));
+      showToast(`Đã copy lời chúc riêng cho ${s.hoTen}!`, 'success');
+    });
+  });
+}
+
+function getStudentsByMonth(students, month) {
+  return students
+    .map((s) => ({ ...s, _md: parseBirthMonthDay(s.ngaySinh) }))
+    .filter((s) => s._md && s._md.month === month)
+    .sort((a, b) => a._md.day - b._md.day);
+}
+
+function renderBirthdayCalendar(students, currentMonth) {
+  const months = bdayState.monthFilter === 'all'
+    ? Array.from({ length: 12 }, (_, i) => i + 1)
+    : [Number(bdayState.monthFilter)];
+
+  return `
+    <div class="month-grid">
+      ${months.map((m) => {
+        const list = getStudentsByMonth(students, m);
+        const isCurrent = m === currentMonth;
+        return `
+          <section class="month-card ${isCurrent ? 'current-month' : ''}">
+            <div class="month-card-head">
+              <div class="flex items-center gap-1 flex-wrap">
+                <strong style="color:var(--navy-900);font-size:0.98rem;white-space:nowrap;">Tháng ${m}</strong>
+                ${isCurrent ? `<span class="badge badge-gold">Tháng này</span>` : ''}
+                <span class="badge badge-navy">${list.length} HV</span>
+              </div>
+              ${list.length ? `
+                <button type="button" class="btn btn-zalo btn-xs" data-copy-month="${m}" title="Copy lời chúc cả tháng">
+                  ${ICONS.copy} Chúc cả tháng
+                </button>
+              ` : ''}
+            </div>
+            <div class="month-card-body">
+              ${list.length === 0
+                ? `<div class="text-muted" style="font-size:0.84rem;padding:8px 0;">Không có thành viên sinh nhật trong tháng này.</div>`
+                : list.map((s) => {
+                  const gen = getGeneration(s.ngaySinh);
+                  return `
+                    <div class="flex items-center justify-between gap-2" style="padding:7px 8px;border-radius:10px;background:var(--bg-subtle);">
+                      <div style="min-width:0;">
+                        <div class="flex items-center gap-1 flex-wrap">
+                          <span class="badge badge-neutral">${formatDayMonth(s.ngaySinh)}</span>
+                          <strong style="font-size:0.89rem;color:var(--navy-900);">${escapeHtml(s.hoTen)}</strong>
+                          <span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span>
+                        </div>
+                        <div class="text-muted" style="font-size:0.76rem;margin-top:2px;">${escapeHtml(s.linhVuc || s.mhv)}</div>
+                      </div>
+                      <button type="button" class="btn btn-ghost btn-xs" data-copy-one="${escapeHtml(s.mhv)}" title="Copy lời chúc riêng">
+                        ${ICONS.copy}
+                      </button>
+                    </div>
+                  `;
+                }).join('')
+              }
+            </div>
+          </section>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+
+// === js/views/events.js ===
+
+
+
+const evtState = {
+  filter: 'all', // 'all' | 'Sắp tới' | 'Đã diễn ra'
+  expandedIds: new Set(),
+  searchByEvent: {},
+  statusFilterByEvent: {}
+};
+
+// Normalize legacy values ("Tham gia" -> "Có mặt", "Vắng mặt" -> "Bận")
+function normalizeAttendanceStatus(val) {
+  if (!val) return '';
+  if (val === 'Tham gia' || val === 'Có mặt') return 'Có mặt';
+  if (val === 'Vắng mặt' || val === 'Bận') return 'Bận';
+  return '';
+}
+
+function renderEvents(container) {
+  const events = store.data.events || [];
+  const students = store.students;
+  const isAdmin = store.isAdmin;
+
+  const filtered = events
+    .filter((e) => evtState.filter === 'all' || e.status === evtState.filter)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  // Auto-expand the first upcoming event on initial load so members can tick immediately
+  if (evtState.expandedIds.size === 0 && filtered.length > 0) {
+    const firstUpcoming = filtered.find((e) => e.status === 'Sắp tới') || filtered[0];
+    evtState.expandedIds.add(firstUpcoming.id);
+  }
+
+  container.innerHTML = `
+    <div class="flex justify-between items-center flex-wrap gap-2 mb-3">
+      <div class="tabs">
+        <button type="button" class="tab-btn ${evtState.filter === 'all' ? 'active' : ''}" data-evt-filter="all">Tất cả (${events.length})</button>
+        <button type="button" class="tab-btn ${evtState.filter === 'Sắp tới' ? 'active' : ''}" data-evt-filter="Sắp tới">Sắp tới</button>
+        <button type="button" class="tab-btn ${evtState.filter === 'Đã diễn ra' ? 'active' : ''}" data-evt-filter="Đã diễn ra">Đã diễn ra</button>
+      </div>
+      ${isAdmin ? `<button type="button" class="btn btn-primary btn-sm" id="btnAddEvent">${ICONS.plus} Tạo sự kiện mới</button>` : ''}
+    </div>
+
+    ${filtered.length === 0
+      ? `<div class="empty-state">Chưa có sự kiện giao lưu nào trong mục này.</div>`
+      : `<div class="form-grid" style="gap:18px;">${filtered.map((evt) => renderEventCard(evt, students, isAdmin)).join('')}</div>`
+    }
+  `;
+
+  container.querySelectorAll('[data-evt-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      evtState.filter = btn.dataset.evtFilter;
+      renderEvents(container);
+    });
+  });
+
+  container.querySelector('#btnAddEvent')?.addEventListener('click', () => {
+    openEventForm(null, () => renderEvents(container));
+  });
+
+  // Expand / collapse inline attendance checklist
+  container.querySelectorAll('[data-toggle-checklist]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.toggleChecklist;
+      if (evtState.expandedIds.has(id)) evtState.expandedIds.delete(id);
+      else evtState.expandedIds.add(id);
+      renderEvents(container);
+    });
+  });
+
+  // Inline checklist search
+  container.querySelectorAll('[data-att-search]').forEach((inp) => {
+    inp.addEventListener('input', (e) => {
+      const id = inp.dataset.attSearch;
+      evtState.searchByEvent[id] = e.target.value;
+      renderEvents(container);
+      const next = container.querySelector(`[data-att-search="${CSS.escape(id)}"]`);
+      if (next) {
+        next.focus();
+        next.setSelectionRange(next.value.length, next.value.length);
+      }
+    });
+  });
+
+  // Inline checklist status filter
+  container.querySelectorAll('[data-att-filter]').forEach((sel) => {
+    sel.addEventListener('change', (e) => {
+      evtState.statusFilterByEvent[sel.dataset.attFilter] = e.target.value;
+      renderEvents(container);
+    });
+  });
+
+  // Tick Có mặt / Bận (available to all members + organizers, preserving scroll position!)
+  container.querySelectorAll('[data-tick-att]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [evtId, mhv, targetVal] = btn.dataset.tickAtt.split('|');
+      const evt = store.data.events.find((e) => e.id === evtId);
+      if (!evt) return;
+      const scrollBox = btn.closest('.table-wrap');
+      const savedScrollTop = scrollBox ? scrollBox.scrollTop : 0;
+
+      if (!evt.attendance) evt.attendance = {};
+      const current = normalizeAttendanceStatus(evt.attendance[mhv]);
+      evt.attendance[mhv] = current === targetVal ? '' : targetVal;
+      store.saveData();
+      const stu = store.students.find((s) => s.mhv === mhv);
+      if (stu) {
+        showToast(
+          evt.attendance[mhv]
+            ? `${stu.hoTen}: Đã tick "${evt.attendance[mhv]}"`
+            : `${stu.hoTen}: Đã bỏ tick phản hồi`,
+          evt.attendance[mhv] === 'Có mặt' ? 'success' : 'info'
+        );
+      }
+      renderEvents(container);
+      const restoredBox = container.querySelector(`[data-checklist-scroll="${CSS.escape(evtId)}"]`);
+      if (restoredBox) restoredBox.scrollTop = savedScrollTop;
+    });
+  });
+
+  // Copy Zalo attendance summary for organizer
+  container.querySelectorAll('[data-copy-evt-zalo]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const evt = store.data.events.find((e) => e.id === btn.dataset.copyEvtZalo);
+      if (!evt) return;
+      const stats = getAttendanceStats(evt, students);
+      const goingList = students.filter((s) => normalizeAttendanceStatus(evt.attendance?.[s.mhv]) === 'Có mặt');
+      const busyList = students.filter((s) => normalizeAttendanceStatus(evt.attendance?.[s.mhv]) === 'Bận');
+      const pendingCount = students.length - goingList.length - busyList.length;
+
+      const lines = [
+        `🎉 CHỐT DANH SÁCH THAM GIA SỰ KIỆN - LỚP N1 (QLKT 32B) 🎉`,
+        `📌 Sự kiện: ${evt.title}`,
+        `📅 Thời gian: ${evt.time || ''} ngày ${formatDateVN(evt.date)}`,
+        `📍 Địa điểm: ${evt.location}`,
+        `━━━━━━━━━━━━━━━━━━━━━━`,
+        `✅ CÓ MẶT: ${goingList.length}/${students.length} HV (~${stats.tables} mâm 10 người)`,
+        `❌ BẬN: ${busyList.length} HV | ⏳ Chưa phản hồi: ${pendingCount} HV`,
+        `\n✅ DANH SÁCH CÓ MẶT (${goingList.length}):`,
+        ...(goingList.length
+          ? goingList.map((s, i) => `  ${i + 1}. ${s.hoTen} (${getGeneration(s.ngaySinh)})`)
+          : ['  (Chưa có thành viên tick Có mặt)'])
+      ];
+
+      if (busyList.length) {
+        lines.push(`\n❌ DANH SÁCH BẬN (${busyList.length}):`);
+        busyList.forEach((s, i) => {
+          lines.push(`  ${i + 1}. ${s.hoTen} (${getGeneration(s.ngaySinh)})`);
+        });
+      }
+
+      await copyToClipboard(lines.join('\n'));
+      showToast('Đã copy danh sách Có mặt / Bận gửi nhóm Zalo!', 'success');
+    });
+  });
+
+  container.querySelectorAll('[data-edit-evt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const evt = store.data.events.find((e) => e.id === btn.dataset.editEvt);
+      if (evt) openEventForm(evt, () => renderEvents(container));
+    });
+  });
+
+  container.querySelectorAll('[data-del-evt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!confirm('Xóa sự kiện này?')) return;
+      store.data.events = store.data.events.filter((e) => e.id !== btn.dataset.delEvt);
+      store.saveData();
+      showToast('Đã xóa sự kiện.', 'success');
+      renderEvents(container);
+    });
+  });
+}
+
+function getAttendanceStats(evt, students) {
+  const att = evt.attendance || {};
+  let present = 0;
+  let busy = 0;
+  let pending = 0;
+  for (const s of students) {
+    const st = normalizeAttendanceStatus(att[s.mhv]);
+    if (st === 'Có mặt') present++;
+    else if (st === 'Bận') busy++;
+    else pending++;
+  }
+  const tables = present > 0 ? Math.ceil(present / 10) : 0;
+  const estPerPerson = present > 0 && evt.estimatedBudget ? Math.round(evt.estimatedBudget / present) : 0;
+  return { present, busy, pending, tables, estPerPerson };
+}
+
+function renderEventCard(evt, students, isAdmin) {
+  const stats = getAttendanceStats(evt, students);
+  const statusCls = evt.status === 'Sắp tới' ? 'badge-gold' : 'badge-success';
+  const isExpanded = evtState.expandedIds.has(evt.id);
+
+  return `
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <div class="flex items-center gap-1 flex-wrap mb-2">
+            <span class="badge ${statusCls}">${escapeHtml(evt.status)}</span>
+            <span class="badge badge-navy">${escapeHtml(evt.category)}</span>
+            <span class="text-muted" style="font-size:0.82rem;">${formatDateVN(evt.date)} • ${escapeHtml(evt.time || 'Đang cập nhật')}</span>
+          </div>
+          <h3 style="font-size:1.15rem;color:var(--navy-900);">${escapeHtml(evt.title)}</h3>
+        </div>
+        ${isAdmin ? `
+          <div class="flex gap-1">
+            <button type="button" class="btn btn-soft btn-xs" data-edit-evt="${escapeHtml(evt.id)}">${ICONS.edit} Sửa</button>
+            <button type="button" class="btn btn-ghost btn-xs text-danger" data-del-evt="${escapeHtml(evt.id)}" title="Xóa sự kiện" aria-label="Xóa sự kiện">${ICONS.trash}</button>
+          </div>
+        ` : ''}
+      </div>
+
+      <div class="card-body">
+        <p style="color:var(--text-secondary);font-size:0.92rem;margin-bottom:14px;">${escapeHtml(evt.description || '')}</p>
+
+        <div class="form-grid form-grid-2" style="gap:12px;margin-bottom:14px;">
+          <div style="background:var(--bg-subtle);padding:12px 14px;border-radius:12px;border:1px solid var(--border-color);">
+            <div class="text-muted" style="font-size:0.78rem;margin-bottom:4px;">Địa điểm tổ chức</div>
+            <div class="font-semibold" style="font-size:0.9rem;">${escapeHtml(evt.location)}</div>
+            ${evt.mapsUrl ? `
+              <a class="btn btn-outline btn-xs mt-2" href="${escapeHtml(evt.mapsUrl)}" target="_blank" rel="noopener">
+                ${ICONS.mapPin} Mở chỉ đường Google Maps ${ICONS.external}
+              </a>
+            ` : ''}
+          </div>
+
+          <div style="background:var(--bg-subtle);padding:12px 14px;border-radius:12px;border:1px solid var(--border-color);">
+            <div class="text-muted" style="font-size:0.78rem;margin-bottom:4px;">Dự trù kinh phí & Chốt bàn</div>
+            <div class="font-bold" style="color:var(--navy-900);font-size:1rem;">${formatVND(evt.estimatedBudget)}</div>
+            <div class="text-secondary" style="font-size:0.82rem;margin-top:2px;">${escapeHtml(evt.perPersonNote || '')}</div>
+            ${stats.present > 0 ? `
+              <div class="text-muted" style="font-size:0.78rem;margin-top:4px;">
+                Gợi ý: <strong>${stats.tables} mâm</strong> (10 người/mâm) • Bình quân ~${formatVND(stats.estPerPerson)}/người
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <!-- Live Organizer Summary & Controls -->
+        <div class="flex justify-between items-center flex-wrap gap-2" style="padding:12px 14px;background:var(--navy-50);border-radius:12px;border:1px solid var(--navy-100);">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="badge badge-success">✓ Có mặt: ${stats.present}</span>
+            <span class="badge badge-danger">✕ Bận: ${stats.busy}</span>
+            <span class="badge badge-neutral">• Chưa tick: ${stats.pending}</span>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            ${evt.albumUrl ? `
+              <a class="btn btn-outline btn-xs" href="${escapeHtml(evt.albumUrl)}" target="_blank" rel="noopener">
+                ${ICONS.camera} Album ảnh ${ICONS.external}
+              </a>
+            ` : ''}
+            <button type="button" class="btn btn-zalo btn-xs" data-copy-evt-zalo="${escapeHtml(evt.id)}">
+              ${ICONS.copy} Copy danh sách Zalo
+            </button>
+            <button type="button" class="btn btn-primary btn-xs" data-toggle-checklist="${escapeHtml(evt.id)}">
+              ${ICONS.users} ${isExpanded ? 'Thu gọn danh sách' : `Danh sách xác nhận (${students.length} HV)`}
+            </button>
+          </div>
+        </div>
+
+        ${isExpanded ? renderInlineChecklist(evt, students, stats) : ''}
+      </div>
+    </article>
+  `;
+}
+
+function renderInlineChecklist(evt, students, stats) {
+  const search = evtState.searchByEvent[evt.id] || '';
+  const filterStatus = evtState.statusFilterByEvent[evt.id] || 'all';
+  const att = evt.attendance || {};
+
+  const rows = students.filter((s) => {
+    const st = normalizeAttendanceStatus(att[s.mhv]);
+    if (filterStatus === 'Có mặt' && st !== 'Có mặt') return false;
+    if (filterStatus === 'Bận' && st !== 'Bận') return false;
+    if (filterStatus === 'pending' && st !== '') return false;
+    if (search && !normalizeText(`${s.stt} ${s.hoTen} ${s.mhv}`).includes(normalizeText(search))) return false;
+    return true;
+  });
+
+  return `
+    <div class="mt-3" style="border:1px solid var(--border-color);border-radius:14px;overflow:hidden;background:#fff;">
+      <div style="padding:12px 14px;background:var(--bg-subtle);border-bottom:1px solid var(--border-color);">
+        <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
+          <strong style="color:var(--navy-900);font-size:0.93rem;">Danh sách xác nhận tham gia</strong>
+          <span class="text-muted" style="font-size:0.78rem;">Bấm lại nút đang chọn để bỏ chọn</span>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <div class="search-box" style="min-width:200px;">
+            ${ICONS.search}
+            <input type="search" class="input" style="min-height:38px;" data-att-search="${escapeHtml(evt.id)}" placeholder="Tìm nhanh tên hoặc MHV để tick..." value="${escapeHtml(search)}" />
+          </div>
+          <select class="select select-inline" style="min-height:38px;" data-att-filter="${escapeHtml(evt.id)}">
+            <option value="all" ${filterStatus === 'all' ? 'selected' : ''}>Tất cả (${students.length})</option>
+            <option value="Có mặt" ${filterStatus === 'Có mặt' ? 'selected' : ''}>Có mặt (${stats.present})</option>
+            <option value="Bận" ${filterStatus === 'Bận' ? 'selected' : ''}>Bận (${stats.busy})</option>
+            <option value="pending" ${filterStatus === 'pending' ? 'selected' : ''}>Chưa tick (${stats.pending})</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap" data-checklist-scroll="${escapeHtml(evt.id)}" style="max-height:460px;overflow-y:auto;">
+        <table class="data-table" style="min-width:540px;">
+          <thead>
+            <tr>
+              <th style="width:54px;">STT</th>
+              <th>Họ và tên</th>
+              <th style="width:84px;">Thế hệ</th>
+              <th style="width:230px;">Xác nhận tham gia</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.length === 0
+              ? `<tr><td colspan="4" style="text-align:center;padding:22px;color:var(--text-muted);">Không tìm thấy học viên phù hợp.</td></tr>`
+              : rows.map((s) => {
+                const st = normalizeAttendanceStatus(att[s.mhv]);
+                const gen = getGeneration(s.ngaySinh);
+                const isPresent = st === 'Có mặt';
+                const isBusy = st === 'Bận';
+                return `
+                  <tr style="${isPresent ? 'background:#f0fdf4;' : isBusy ? 'background:#fef2f2;' : ''}">
+                    <td>${s.stt}</td>
+                    <td>
+                      <strong style="color:var(--navy-900);">${escapeHtml(s.hoTen)}</strong>
+                      <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(s.mhv)}</div>
+                    </td>
+                    <td><span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span></td>
+                    <td>
+                      <div class="flex gap-2">
+                        <button
+                          type="button"
+                          class="btn btn-xs ${isPresent ? 'btn-success' : 'btn-outline'}"
+                          style="min-width:94px;"
+                          data-tick-att="${escapeHtml(evt.id)}|${escapeHtml(s.mhv)}|Có mặt"
+                        >
+                          ${isPresent ? '✓ Có mặt' : 'Có mặt'}
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-xs ${isBusy ? 'btn-danger' : 'btn-outline'}"
+                          style="min-width:78px;"
+                          data-tick-att="${escapeHtml(evt.id)}|${escapeHtml(s.mhv)}|Bận"
+                        >
+                          ${isBusy ? '✕ Bận' : 'Bận'}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function openEventForm(existing, onSaved) {
+  const isEdit = Boolean(existing);
+  openModal({
+    title: isEdit ? 'Chỉnh sửa sự kiện' : 'Tạo sự kiện giao lưu mới',
+    large: true,
+    bodyHtml: `
+      <form id="evtForm" class="form-grid">
+        <div class="form-field">
+          <label class="form-label">Tên sự kiện *</label>
+          <input class="input" name="title" required value="${escapeHtml(existing?.title || '')}" placeholder="VD: Liên hoan kết thúc học phần..." />
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Phân loại</label>
+            <select class="select" name="category">
+              ${['Gặp mặt đầu khóa', 'Liên hoan cuối môn', 'Tri ân giảng viên', 'Thể thao / Teambuilding', 'Sự kiện khác'].map((c) =>
+                `<option value="${c}" ${existing?.category === c ? 'selected' : ''}>${c}</option>`
+              ).join('')}
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Trạng thái</label>
+            <select class="select" name="status">
+              <option value="Sắp tới" ${existing?.status === 'Sắp tới' ? 'selected' : ''}>Sắp tới</option>
+              <option value="Đã diễn ra" ${existing?.status === 'Đã diễn ra' ? 'selected' : ''}>Đã diễn ra</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Ngày tổ chức *</label>
+            <input class="input" type="date" name="date" required value="${escapeHtml(existing?.date || getTodayISO())}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Khung giờ</label>
+            <input class="input" name="time" value="${escapeHtml(existing?.time || '18:30 - 21:30')}" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Địa điểm tổ chức *</label>
+          <input class="input" name="location" required value="${escapeHtml(existing?.location || '')}" placeholder="Tên nhà hàng / địa chỉ cụ thể..." />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Link Google Maps</label>
+          <input class="input" type="text" name="mapsUrl" value="${escapeHtml(existing?.mapsUrl || '')}" placeholder="https://maps.google.com/..." />
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label class="form-label">Dự trù tổng kinh phí (VNĐ)</label>
+            <input class="input" type="number" step="100000" name="estimatedBudget" value="${escapeHtml(existing?.estimatedBudget ?? 10000000)}" />
+          </div>
+          <div class="form-field">
+            <label class="form-label">Ghi chú kinh phí</label>
+            <input class="input" name="perPersonNote" value="${escapeHtml(existing?.perPersonNote || '')}" placeholder="VD: Dự kiến ~300k/người" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Link Album ảnh kỷ niệm (Google Photos / Drive)</label>
+          <input class="input" type="text" name="albumUrl" value="${escapeHtml(existing?.albumUrl || '')}" placeholder="https://photos.app.goo.gl/..." />
+        </div>
+        <div class="form-field">
+          <label class="form-label">Mô tả & Chương trình</label>
+          <textarea class="textarea" name="description">${escapeHtml(existing?.description || '')}</textarea>
+        </div>
+      </form>
+    `,
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="btnCancelEvt">Hủy</button>
+      <button type="submit" form="evtForm" class="btn btn-primary">${isEdit ? 'Lưu sự kiện' : 'Tạo sự kiện'}</button>
+    `,
+    onOpen: (body, footer) => {
+      footer.querySelector('#btnCancelEvt')?.addEventListener('click', closeModal);
+      body.querySelector('#evtForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const item = {
+          id: existing?.id || uid('evt'),
+          title: String(fd.get('title')).trim(),
+          category: String(fd.get('category')),
+          status: String(fd.get('status')),
+          date: String(fd.get('date')) || getTodayISO(),
+          time: String(fd.get('time')).trim(),
+          location: String(fd.get('location')).trim(),
+          mapsUrl: normalizeUrl(fd.get('mapsUrl')),
+          estimatedBudget: Number(fd.get('estimatedBudget')) || 0,
+          perPersonNote: String(fd.get('perPersonNote')).trim(),
+          albumUrl: normalizeUrl(fd.get('albumUrl')),
+          description: String(fd.get('description')).trim(),
+          attendance: existing?.attendance || {}
+        };
+        if (isEdit) {
+          const idx = store.data.events.findIndex((x) => x.id === existing.id);
+          if (idx !== -1) store.data.events[idx] = item;
+        } else {
+          store.data.events.unshift(item);
+          evtState.expandedIds.add(item.id);
+        }
+        store.saveData();
+        closeModal();
+        showToast(isEdit ? 'Đã cập nhật sự kiện.' : `Đã tạo sự kiện mới kèm danh sách tick ${store.students.length} học viên!`, 'success');
+        onSaved();
+      });
+    }
+  });
+}
+
+
+// === js/app.js ===
 
 
 
@@ -6531,48 +6640,48 @@ function openDocumentForm(existing, courses, onSaved) {
 const ROUTES = [
   {
     id: 'dashboard',
-    label: 'Trang chủ',
+    label: 'Tổng quan',
     shortLabel: 'Tổng quan',
-    title: 'Tổng quan Lớp N1 - Cao học QLKT 32B',
-    subtitle: 'Thống kê nhanh, Radar sinh nhật và Thông báo ghim từ Ban Cán Sự',
+    title: 'Lớp N1 — Cao học Quản lý Kinh tế K32B',
+    subtitle: 'Trường Đại học Thương mại (TMU) • Học kỳ I (2026–2027)',
     icon: ICONS.dashboard,
     render: renderDashboard
   },
   {
+    id: 'academics',
+    label: 'Học tập & Tài liệu',
+    shortLabel: 'Học tập',
+    title: 'Học tập, Thời khóa biểu & Tài liệu',
+    subtitle: 'Lịch học theo tuần/tháng, phòng học MS Teams, thư mục tài liệu và chia nhóm',
+    icon: ICONS.book,
+    render: renderAcademics
+  },
+  {
     id: 'directory',
-    label: 'Danh bạ Kết nối',
+    label: 'Danh bạ Lớp',
     shortLabel: 'Danh bạ',
-    title: 'Danh bạ Kết nối (Mini-LinkedIn Lớp N1)',
-    subtitle: 'Tra cứu, lọc theo thế hệ 8x/9x/2k, ngành nghề, sở thích và kết nối Zalo nhanh',
+    title: 'Danh bạ Học viên Lớp N1',
+    subtitle: 'Tra cứu thông tin liên hệ, đơn vị công tác và lĩnh vực chuyên môn',
     icon: ICONS.users,
     render: renderDirectory
+  },
+  {
+    id: 'events',
+    label: 'Sự kiện Lớp',
+    shortLabel: 'Sự kiện',
+    title: 'Sự kiện & Hoạt động Lớp',
+    subtitle: 'Lịch gặp mặt, địa điểm tổ chức và danh sách xác nhận tham gia',
+    icon: ICONS.calendar,
+    render: renderEvents
   },
   {
     id: 'birthdays',
     label: 'Lịch Sinh nhật',
     shortLabel: 'Sinh nhật',
-    title: 'Lịch Sinh nhật 12 tháng — Lớp N1 (QLKT 32B)',
-    subtitle: 'Tổng hợp sinh nhật các thành viên theo tháng kèm lời chúc Zalo nhanh',
+    title: 'Lịch Sinh nhật Học viên',
+    subtitle: 'Danh sách sinh nhật các thành viên theo 12 tháng trong năm',
     icon: ICONS.cake,
     render: renderBirthdays
-  },
-  {
-    id: 'events',
-    label: 'Giao lưu & Sự kiện',
-    shortLabel: 'Sự kiện',
-    title: 'Event Hub — Giao lưu & Sự kiện Lớp N1',
-    subtitle: 'Lịch gặp mặt, địa điểm Google Maps, Album kỷ niệm và Điểm danh chốt bàn',
-    icon: ICONS.calendar,
-    render: renderEvents
-  },
-  {
-    id: 'academics',
-    label: 'Học tập & Chia nhóm',
-    shortLabel: 'Học tập',
-    title: 'Thời khóa biểu, Học tập & Chia nhóm thông minh',
-    subtitle: 'Lịch học, giảng viên, link MS Teams, tài liệu và chia nhóm cân bằng 8x/9x/2k',
-    icon: ICONS.book,
-    render: renderAcademics
   }
 ];
 
@@ -6634,8 +6743,8 @@ function renderShell() {
   const roleBadge = document.getElementById('topbarRoleBadge');
   roleBadge.className = `role-status-badge ${isAdmin ? 'admin' : 'member'}`;
   roleBadge.innerHTML = isAdmin
-    ? `${ICONS.shield} <span>Ban Cán Sự (Admin)</span>`
-    : `${ICONS.users} <span>Thành viên (Chỉ xem)</span>`;
+    ? `${ICONS.shield} <span>Ban Cán Sự</span>`
+    : `${ICONS.users} <span>Học viên</span>`;
 
   const sidebarRoleBtn = document.getElementById('sidebarRoleBtn');
   sidebarRoleBtn.className = `role-toggle-btn ${isAdmin ? 'is-admin' : ''}`;
@@ -6659,20 +6768,20 @@ function renderCurrentView() {
 function handleRoleToggle() {
   if (store.isAdmin) {
     store.logoutAdmin();
-    showToast('Đã chuyển về chế độ Thành viên (Chỉ xem công khai).', 'info');
+    showToast('Đã chuyển về chế độ Học viên.', 'info');
     renderShell();
     renderCurrentView();
     return;
   }
 
   openModal({
-    title: 'Đăng nhập Chế độ Ban Cán Sự (Admin)',
+    title: 'Đăng nhập Ban Cán Sự',
     bodyHtml: `
       <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:14px;">
-        Dành cho <strong>Lớp trưởng và Ban Cán Sự</strong> để thêm/sửa/xóa thông báo, thời khóa biểu, danh bạ và điểm danh sự kiện.
+        Dành cho <strong>Ban Cán Sự lớp</strong> để cập nhật thông báo, thời khóa biểu, tài liệu, danh bạ và sự kiện.
       </p>
       <div class="card card-padded mb-3" style="background:var(--gold-50);border-color:#fcd34d;font-size:0.84rem;color:#78350f;">
-        🔑 <strong>Mã PIN mặc định dùng thử:</strong> <code>${escapeHtml(store.data.meta.adminPin || '322026')}</code> (có thể đổi trong Cài đặt sau khi đăng nhập).
+        <strong>Mã PIN mặc định:</strong> <code>${escapeHtml(store.data.meta.adminPin || '322026')}</code> (có thể đổi trong Cài đặt sau khi đăng nhập).
       </div>
       <form id="pinForm" class="form-grid">
         <div class="form-field">
@@ -6729,7 +6838,7 @@ function openAdminSettingsModal() {
         <div class="flex gap-2 flex-wrap mb-3">
           <button type="button" class="btn btn-outline btn-sm" id="btnDlStudents">${ICONS.download} Tải students.json</button>
           <button type="button" class="btn btn-outline btn-sm" id="btnDlPortal">${ICONS.download} Tải portal-data.json</button>
-          <button type="button" class="btn btn-ghost btn-sm text-danger" id="btnResetAll">Khôi phục dữ liệu mẫu gốc</button>
+          <button type="button" class="btn btn-ghost btn-sm text-danger" id="btnResetAll">Khôi phục dữ liệu gốc</button>
         </div>
         <div class="form-field" style="padding-top:10px;border-top:1px solid var(--border-color);">
           <label class="form-label" for="restoreBackupInput">Phục hồi từ file sao lưu toàn bộ (backup-lop-n1-qlkt32b.json)</label>
@@ -6757,10 +6866,10 @@ function openAdminSettingsModal() {
         showToast('Đã tải file portal-data.json.', 'success');
       });
       body.querySelector('#btnResetAll')?.addEventListener('click', async () => {
-        if (!confirm('Khôi phục toàn bộ dữ liệu về bản mẫu ban đầu? Các chỉnh sửa lưu trên trình duyệt sẽ bị xóa.')) return;
+        if (!confirm('Khôi phục toàn bộ dữ liệu về bản gốc trên hệ thống? Các chỉnh sửa lưu cục bộ trên trình duyệt sẽ bị xóa.')) return;
         await store.resetToSeed();
         closeModal();
-        showToast('Đã khôi phục dữ liệu mẫu gốc.', 'info');
+        showToast('Đã khôi phục dữ liệu gốc.', 'info');
         renderShell();
         renderCurrentView();
       });
@@ -6799,7 +6908,7 @@ async function bootstrap() {
   });
 
   document.getElementById('btnResetDemoData')?.addEventListener('click', async () => {
-    if (!confirm('Khôi phục dữ liệu mẫu gốc từ thư mục data/?')) return;
+    if (!confirm('Khôi phục dữ liệu gốc trên hệ thống?')) return;
     await store.resetToSeed();
     showToast('Đã khôi phục dữ liệu gốc.', 'info');
     renderShell();
@@ -6821,7 +6930,7 @@ async function bootstrap() {
     document.getElementById('mainContent').innerHTML = `
       <div class="card card-padded" style="max-width:600px;margin:40px auto;border-color:#fecaca;background:var(--danger-50);">
         <h2 class="text-danger mb-2">Không thể tải dữ liệu JSON</h2>
-        <p style="font-size:0.9rem;">Vui lòng chạy ứng dụng qua máy chủ web nội bộ (ví dụ: <code>python3 -m http.server 8080</code> hoặc mở bằng Live Server / triển khai lên Netlify) để trình duyệt đọc được thư mục <code>data/</code>.</p>
+        <p style="font-size:0.9rem;">Vui lòng mở trang qua GitHub Pages hoặc máy chủ web nội bộ (<code>python3 -m http.server 8080</code>) để trình duyệt tải được dữ liệu lớp.</p>
         <p class="text-muted mt-2" style="font-size:0.8rem;">Chi tiết lỗi: ${escapeHtml(err.message)}</p>
       </div>
     `;
