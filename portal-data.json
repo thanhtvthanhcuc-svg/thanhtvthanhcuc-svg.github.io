@@ -86,7 +86,7 @@
       "examDate": "2027-01-10",
       "deadline": "2026-12-19",
       "deadlineTitle": "Thảo luận (TL) từ 19/12 & 24–26/12/2026",
-      "driveUrl": "",
+      "driveUrl": "https://drive.google.com/drive/folders/1HVQa-WuGJJZugHbDfKByYuNskaGOrnma",
       "note": "Lớp HC: 32BQLKT.N1 • Lịch thi hết học phần 1 & 2 dự kiến: 10/01/2027."
     },
     {
@@ -121,11 +121,41 @@
       "examDate": "2027-01-10",
       "deadline": "2026-12-26",
       "deadlineTitle": "Hoàn thành thực hành trước ngày thi 10/01/2027",
-      "driveUrl": "",
+      "driveUrl": "https://drive.google.com/drive/folders/1HVQa-WuGJJZugHbDfKByYuNskaGOrnma",
       "note": "Lớp HC: 32BQLKT.N1 • Cấu trúc 0, 60 (thực hành) • Thi dự kiến: 10/01/2027."
     }
   ],
   "documents": [
+    {
+      "id": "doc-drive-main",
+      "title": "Kho Google Drive Tài liệu Học tập Lớp N1 - Cao học QLKT 32B",
+      "courseCode": "CHUNG",
+      "category": "Giáo trình / Đọc thêm",
+      "url": "https://drive.google.com/drive/folders/1HVQa-WuGJJZugHbDfKByYuNskaGOrnma",
+      "description": "Thư mục Google Drive chính thức lưu trữ toàn bộ slide bài giảng, giáo trình, đề cương và tài liệu học tập dùng chung của lớp N1 - QLKT 32B.",
+      "date": "2026-12-03",
+      "author": "Trần Văn Thành (Lớp trưởng)"
+    },
+    {
+      "id": "doc-tmu-portal",
+      "title": "Hướng dẫn đăng nhập Cổng Thông Tin Đào Tạo TMU",
+      "courseCode": "CHUNG",
+      "category": "Biểu mẫu Viện SĐH",
+      "url": "http://congdaotao.tmu.edu.vn/login",
+      "description": "Bước 1: Mở congdaotao.tmu.edu.vn/login • Bước 2: Tên đăng nhập = Mã học viên (VD: 26BM0110094), Mật khẩu mặc định = Mã học viên • Bước 3: Nhấp Đăng nhập (nên đổi mật khẩu sau khi vào).",
+      "date": "2026-12-03",
+      "author": "Trần Văn Thành (Lớp trưởng)"
+    },
+    {
+      "id": "doc-teams-guide",
+      "title": "Hướng dẫn đăng nhập Tài khoản MS Teams học Online (@mailsv.tmu.edu.vn)",
+      "courseCode": "CHUNG",
+      "category": "Biểu mẫu Viện SĐH",
+      "url": "https://teams.microsoft.com/",
+      "description": "Tài khoản MS Teams của học viên khóa 32B: [Mã học viên]@mailsv.tmu.edu.vn (VD: 26BM0110094@mailsv.tmu.edu.vn) • Mật khẩu mặc định lần đầu: Tmu@2026 (khuyến nghị đổi mật khẩu ngay sau lần đăng nhập đầu tiên).",
+      "date": "2026-12-03",
+      "author": "Trần Văn Thành (Lớp trưởng)"
+    },
     {
       "id": "doc-1",
       "title": "Kênh MS Teams & Học liệu môn Phương pháp NCKH (1NCKH32B1)",
