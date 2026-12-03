@@ -4,7 +4,7 @@
     "subtitle": "Trường Đại học Thương mại • Khóa 32B • Chuyên ngành Quản lý Kinh tế",
     "adminPin": "322026",
     "lastUpdated": "2026-12-03",
-    "dataVersion": "2026-12-03-v7",
+    "dataVersion": "2026-12-03-v8",
     "syncUrl": "https://script.google.com/macros/s/AKfycbz1BICSpP8PkNgkIwaBTxD7iuykwjVDVsZb76vZyGpzdwp2Aqr4pmrBUUPvoWzJ5iR5lw/exec"
   },
   "announcements": [
@@ -15,7 +15,7 @@
       "date": "2026-12-03",
       "author": "Trần Văn Thành (Lớp trưởng)",
       "pinned": true,
-      "content": "Lớp 32BQLKT.N1 bắt đầu học từ Thứ 5 (03/12/2026) Ca 3 (17:20) trực tuyến qua MS Teams môn Phương pháp NCKH (TS. Phạm Thị Minh Uyên) và Thứ 6 (04/12) Ca 3 trực tuyến môn Thực hành tìm kiếm thông tin trên mạng Internet (PGS.TS. Nguyễn Trần Hưng). Thứ 7 học trực tiếp tại Hội trường V702 (Ca 1 từ 07:30, Ca 2 từ 13:30). Lịch thi dự kiến: 10/01/2027."
+      "content": "Lớp 32BQLKT.N1 bắt đầu học từ Thứ 5 (03/12/2026) Ca 3 (18:00) trực tuyến qua MS Teams môn Phương pháp NCKH (TS. Phạm Thị Minh Uyên) và Thứ 6 (04/12) Ca 3 trực tuyến môn Thực hành tìm kiếm thông tin trên mạng Internet (PGS.TS. Nguyễn Trần Hưng). Thứ 7 học trực tiếp tại Hội trường V702 (Ca 1 từ 07:30, Ca 2 từ 13:30). Lịch thi dự kiến: 10/01/2027."
     },
     {
       "id": "ann-2",
@@ -41,7 +41,7 @@
       "id": "evt-1",
       "title": "Gặp mặt đầu khóa Lớp N1 — Cao học QLKT K32B",
       "category": "Gặp mặt đầu khóa",
-      "date": "2026-12-19",
+      "date": "2026-12-13",
       "time": "18:30 - 21:30",
       "location": "Khu vực Cầu Giấy / Mỹ Đình (Gần Trường Đại học Thương mại)",
       "mapsUrl": "https://maps.google.com/?q=Truong+Dai+hoc+Thuong+mai+79+Ho+Tung+Mau+Ha+Noi",
@@ -73,13 +73,13 @@
       "lecturerPhone": "0984675588",
       "lecturerEmail": "Uyenminh.pham@gmail.com",
       "teamsUrl": "https://teams.microsoft.com/l/team/19%3A7GQY_FWgeWw9IoXs_VVNHVFENg5ZzjO9IDfD4Jxg_6w1%40thread.tacv2/conversations?groupId=05e718d3-bff6-4013-b1ee-0b7604cac26f&tenantId=7327729a-d8b0-4a8d-ab19-7e175a6a6e30",
-      "schedule": "Thứ 5 Ca 3 (17:20 Online) & Thứ 7 Ca 1 (07:30 V702)",
+      "schedule": "Thứ 5 Ca 3 (18:00 Online) & Thứ 7 Ca 1 (07:30 V702)",
       "dateRange": "03/12/2026 - 26/12/2026",
       "sessions": [
         {
           "date": "2026-12-03",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,
@@ -97,7 +97,7 @@
         {
           "date": "2026-12-10",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,
@@ -115,7 +115,7 @@
         {
           "date": "2026-12-17",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,
@@ -133,7 +133,7 @@
         {
           "date": "2026-12-24",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "TL: 3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,
@@ -172,13 +172,13 @@
       "lecturerPhone": "",
       "lecturerEmail": "",
       "teamsUrl": "https://teams.cloud.microsoft/l/team/19%3A6Dqu9B4edbq2gBs0Bm5grKHo6forWMFEjk0CD_LhO5c1%40thread.tacv2/conversations?groupId=06280093-8598-47fb-a5d6-455ebaa733f7&tenantId=7327729a-d8b0-4a8d-ab19-7e175a6a6e30",
-      "schedule": "Thứ 6 Ca 3 (17:20 Online) & Thứ 7 Ca 2 (13:30 V702)",
+      "schedule": "Thứ 6 Ca 3 (18:00 Online) & Thứ 7 Ca 2 (13:30 V702)",
       "dateRange": "03/12/2026 - 26/12/2026",
       "sessions": [
         {
           "date": "2026-12-04",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,
@@ -196,7 +196,7 @@
         {
           "date": "2026-12-11",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,
@@ -214,7 +214,7 @@
         {
           "date": "2026-12-18",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,
@@ -232,7 +232,7 @@
         {
           "date": "2026-12-25",
           "shift": 3,
-          "time": "17:20 - 20:00",
+          "time": "18:00 - 20:30",
           "periods": "3 tiết",
           "room": "Online (MS Teams)",
           "isOnline": true,

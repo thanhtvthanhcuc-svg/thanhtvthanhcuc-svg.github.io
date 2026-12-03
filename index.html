@@ -3708,7 +3708,7 @@ const DAY_SHORT_VN = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 const SHIFT_META = {
   1: { label: 'Ca 1', time: '07:30 – 11:30' },
   2: { label: 'Ca 2', time: '13:30 – 17:30' },
-  3: { label: 'Ca 3', time: '17:20 – 20:00' }
+  3: { label: 'Ca 3', time: '18:00 – 20:30' }
 };
 
 function toLocalISO(d) {
@@ -3899,7 +3899,7 @@ function renderTimetableHub(courses, isAdmin) {
         </span>
       </div>
       <div class="text-muted" style="font-size:0.78rem;">
-        Ca 1: <strong>07:30</strong> · Ca 2: <strong>13:30</strong> · Ca 3: <strong>17:20</strong> · 1 tiết = 50 phút
+        Ca 1: <strong>07:30</strong> · Ca 2: <strong>13:30</strong> · Ca 3 (Online): <strong>18:00</strong> · 1 tiết = 50 phút
       </div>
     </div>
   `;
@@ -4456,7 +4456,7 @@ function buildWeeklyZalo(courses, weekStartISO) {
 
   const lines = [
     `📅 LỊCH HỌC TUẦN ${formatDayShort(weekStartISO)} – ${formatDateVN(endISO)} | LỚP 32BQLKT.N1 (TMU)`,
-    `⏰ Ca 1: 07h30 | Ca 2: 13h30 | Ca 3: 17h20`,
+    `⏰ Ca 1: 07h30 | Ca 2: 13h30 | Ca 3 (Online): 18h00`,
     `━━━━━━━━━━━━━━━━━━━━━━`
   ];
   entries.forEach((e) => {
@@ -4474,7 +4474,7 @@ function buildFullTimetableZalo(courses) {
   const list = active.length ? active : courses;
   const lines = [
     `📅 THỜI KHÓA BIỂU LỚP 32BQLKT.N1 (CAO HỌC QLKT 32B - TMU)`,
-    `⏰ Ca 1: 07h30 | Ca 2: 13h30 | Ca 3: 17h20 (1 tiết = 50 phút)`,
+    `⏰ Ca 1: 07h30 | Ca 2: 13h30 | Ca 3 (Online): 18h00 (1 tiết = 50 phút)`,
     `━━━━━━━━━━━━━━━━━━━━━━`
   ];
   list.forEach((c, idx) => {
@@ -5527,7 +5527,7 @@ const DASH_WEEKDAYS = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5
 const DASH_SHIFT_INFO = {
   1: { label: 'Ca 1', time: '07:30 – 11:30', startMin: 7 * 60 + 30, endMin: 11 * 60 + 30 },
   2: { label: 'Ca 2', time: '13:30 – 17:30', startMin: 13 * 60 + 30, endMin: 17 * 60 + 30 },
-  3: { label: 'Ca 3', time: '17:20 – 20:00', startMin: 17 * 60 + 20, endMin: 20 * 60 }
+  3: { label: 'Ca 3', time: '18:00 – 20:30', startMin: 18 * 60, endMin: 20 * 60 + 30 }
 };
 
 function dashParseISO(iso) {
