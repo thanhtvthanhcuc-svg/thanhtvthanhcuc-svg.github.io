@@ -4,7 +4,7 @@
     "subtitle": "Trường Đại học Thương mại • Khóa 32B • Chuyên ngành Quản lý Kinh tế",
     "adminPin": "322026",
     "lastUpdated": "2026-12-05",
-    "dataVersion": "2026-12-05-v9",
+    "dataVersion": "2026-12-05-v10",
     "syncUrl": "https://script.google.com/macros/s/AKfycbz1BICSpP8PkNgkIwaBTxD7iuykwjVDVsZb76vZyGpzdwp2Aqr4pmrBUUPvoWzJ5iR5lw/exec"
   },
   "announcements": [
@@ -24,7 +24,7 @@
       "date": "2026-12-02",
       "author": "Trần Văn Thành (Lớp trưởng)",
       "pinned": true,
-      "content": "Đề nghị các học viên có lưu ý kiểm tra lại thông tin cá nhân: 2 học viên trùng họ tên Trần Quang Minh (26BM0110074 & 26BM0110075), học viên khác đầu mã Lê Thảo My (25AHTTS11), và 2 hồ sơ cần xác minh giới tính (Ngô Tùng Lâm, Phạm Lê Hoài Long) để Lớp trưởng tổng hợp báo Viện ĐTSĐH điều chỉnh kịp thời."
+      "content": "Đề nghị các học viên có lưu ý kiểm tra lại thông tin cá nhân: 2 học viên trùng họ tên Trần Quang Minh (26BM0110074 & 26BM0110075) và 2 hồ sơ cần xác minh giới tính (Ngô Tùng Lâm, Phạm Lê Hoài Long) để Lớp trưởng tổng hợp báo Viện ĐTSĐH điều chỉnh kịp thời."
     },
     {
       "id": "ann-3",
@@ -33,7 +33,7 @@
       "date": "2026-12-02",
       "author": "Trần Văn Thành (Lớp trưởng)",
       "pinned": true,
-      "content": "Hiện đã có 38/46 học viên hoàn tất thông tin liên hệ trên Danh bạ lớp. Đề nghị 8 học viên còn lại bổ sung SĐT, đơn vị công tác và lĩnh vực chuyên môn qua bảng tổng hợp của Lớp trưởng để thuận tiện liên lạc trong quá trình học tập."
+      "content": "Danh sách chính thức lớp hiện gồm 45 học viên (CH32BQLKT.N1). Đề nghị các học viên chưa cập nhật bổ sung SĐT, đơn vị công tác và lĩnh vực chuyên môn qua bảng tổng hợp của Lớp trưởng để thuận tiện liên lạc trong quá trình học tập."
     }
   ],
   "events": [

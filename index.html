@@ -6391,14 +6391,14 @@ function attGetFirstName(fullName) {
 }
 
 function attGetSortedStudents() {
-  const collator = new Intl.Collator('vi', { sensitivity: 'variant' });
   const copy = [...(store.students || [])];
   copy.sort((a, b) => {
-    const cmp = collator.compare(attGetFirstName(a.hoTen), attGetFirstName(b.hoTen));
-    if (cmp !== 0) return cmp;
-    return collator.compare(String(a.hoTen || ''), String(b.hoTen || ''));
+    const sa = Number(a.stt);
+    const sb = Number(b.stt);
+    if (Number.isFinite(sa) && Number.isFinite(sb) && sa !== sb) return sa - sb;
+    return String(a.mhv || '').localeCompare(String(b.mhv || ''));
   });
-  return copy.map((s, idx) => ({ ...s, attStt: idx + 1 }));
+  return copy.map((s, idx) => ({ ...s, attStt: Number.isFinite(Number(s.stt)) && Number(s.stt) > 0 ? Number(s.stt) : idx + 1 }));
 }
 
 function attParsePeriodsNum(periodStr) {
@@ -10095,7 +10095,7 @@ function openAdminSettingsModal() {
           <span class="badge ${store.syncStatus === 'synced' ? 'badge-success' : 'badge-neutral'}">${store.syncUrl ? (store.syncStatus === 'synced' ? 'Đang kết nối' : 'Đang đồng bộ / Chờ mạng') : 'Chưa bật'}</span>
         </div>
         <p class="text-secondary mb-2" style="font-size:0.82rem;">
-          Mọi thay đổi của Ban Cán Sự và lượt chọn <strong>Có mặt / Bận</strong> của 46 học viên được tự động lưu đồng bộ lên Google Sheet lớp.
+          Mọi thay đổi của Ban Cán Sự và lượt chọn <strong>Có mặt / Bận</strong> của 45 học viên được tự động lưu đồng bộ lên Google Sheet lớp.
         </p>
         ${store.syncUrl ? `
           <div class="flex gap-2 flex-wrap">

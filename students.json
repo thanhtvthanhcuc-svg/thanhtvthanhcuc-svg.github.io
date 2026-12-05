@@ -1,27 +1,6 @@
 [
   {
     "stt": 1,
-    "mhv": "25AHTTS11",
-    "hoTen": "Lê Thảo My",
-    "ngaySinh": "2003-06-26",
-    "gioiTinh": "Nữ",
-    "lop": "N1",
-    "vaiTro": "Thành viên",
-    "sdt": "",
-    "zalo": "",
-    "facebook": "",
-    "coQuan": "",
-    "linhVuc": "",
-    "queQuan": "",
-    "soThich": [],
-    "gioiThieu": "",
-    "ghiChu": "Đầu mã 25AHTTS11 khác với 26BM011..., lưu ý không bỏ sót khi gửi thông báo.",
-    "canhBao": [
-      "Khác đầu mã học viên"
-    ]
-  },
-  {
-    "stt": 2,
     "mhv": "26BM0110001",
     "hoTen": "Bùi Ngọc Tuấn Anh",
     "ngaySinh": "2000-01-01",
@@ -42,7 +21,7 @@
     "canhBao": []
   },
   {
-    "stt": 3,
+    "stt": 2,
     "mhv": "26BM0110002",
     "hoTen": "Hoàng Nam Anh",
     "ngaySinh": "2002-05-17",
@@ -63,7 +42,7 @@
     "canhBao": []
   },
   {
-    "stt": 4,
+    "stt": 3,
     "mhv": "26BM0110005",
     "hoTen": "Phạm Hà Anh",
     "ngaySinh": "2005-06-16",
@@ -82,7 +61,7 @@
     "canhBao": []
   },
   {
-    "stt": 5,
+    "stt": 4,
     "mhv": "26BM0110009",
     "hoTen": "Đặng Phạm Linh Chi",
     "ngaySinh": "2000-01-06",
@@ -103,7 +82,7 @@
     "canhBao": []
   },
   {
-    "stt": 6,
+    "stt": 5,
     "mhv": "26BM0110010",
     "hoTen": "Lê Thị Khánh Chi",
     "ngaySinh": "2003-08-02",
@@ -124,7 +103,7 @@
     "canhBao": []
   },
   {
-    "stt": 7,
+    "stt": 6,
     "mhv": "26BM0110014",
     "hoTen": "Trần Văn Cường",
     "ngaySinh": "2004-03-28",
@@ -143,7 +122,7 @@
     "canhBao": []
   },
   {
-    "stt": 8,
+    "stt": 7,
     "mhv": "26BM0110017",
     "hoTen": "Phạm Tư Duy",
     "ngaySinh": "1996-06-19",
@@ -164,7 +143,7 @@
     "canhBao": []
   },
   {
-    "stt": 9,
+    "stt": 8,
     "mhv": "26BM0110018",
     "hoTen": "Lê Thị Thùy Dương",
     "ngaySinh": "2002-10-03",
@@ -185,7 +164,7 @@
     "canhBao": []
   },
   {
-    "stt": 10,
+    "stt": 9,
     "mhv": "26BM0110022",
     "hoTen": "Lương Phúc Đạt",
     "ngaySinh": "2003-08-11",
@@ -206,7 +185,7 @@
     "canhBao": []
   },
   {
-    "stt": 11,
+    "stt": 10,
     "mhv": "26BM0110025",
     "hoTen": "Mai Xuân Hải",
     "ngaySinh": "2001-01-02",
@@ -227,7 +206,7 @@
     "canhBao": []
   },
   {
-    "stt": 12,
+    "stt": 11,
     "mhv": "26BM0110027",
     "hoTen": "Hoàng Thị Hạnh",
     "ngaySinh": "1996-10-25",
@@ -248,7 +227,7 @@
     "canhBao": []
   },
   {
-    "stt": 13,
+    "stt": 12,
     "mhv": "26BM0110031",
     "hoTen": "Lưu Hưng Hiếu",
     "ngaySinh": "2002-08-10",
@@ -264,6 +243,25 @@
     "soThich": [],
     "gioiThieu": "",
     "ghiChu": "",
+    "canhBao": []
+  },
+  {
+    "stt": 13,
+    "mhv": "26BM0110116",
+    "hoTen": "Trần Minh Hiếu",
+    "ngaySinh": "2003-11-04",
+    "gioiTinh": "Nam",
+    "lop": "N1",
+    "vaiTro": "Thành viên",
+    "sdt": "",
+    "zalo": "",
+    "facebook": "",
+    "coQuan": "",
+    "linhVuc": "",
+    "queQuan": "",
+    "soThich": [],
+    "gioiThieu": "",
+    "ghiChu": "Thành viên bổ sung mới vào lớp N1.",
     "canhBao": []
   },
   {
@@ -579,6 +577,29 @@
   },
   {
     "stt": 29,
+    "mhv": "26BM0110120",
+    "hoTen": "Phạm Lê Hoài Long",
+    "ngaySinh": "2002-08-01",
+    "gioiTinh": "Nữ",
+    "lop": "N1",
+    "vaiTro": "Thành viên",
+    "sdt": "0941480102",
+    "zalo": "",
+    "facebook": "",
+    "coQuan": "Công ty tnhh đầu tư thương maii và xuất nhập khẩu ban mê",
+    "linhVuc": "Leader",
+    "queQuan": "Hà Tĩnh",
+    "soThich": [
+      "Lắng nghe"
+    ],
+    "gioiThieu": "",
+    "ghiChu": "Danh sách gốc ghi giới tính Nữ, cần xác nhận lại với học viên để báo Viện SĐH điều chỉnh nếu sai sót.",
+    "canhBao": [
+      "Cần xác minh giới tính"
+    ]
+  },
+  {
+    "stt": 30,
     "mhv": "26BM0110068",
     "hoTen": "Lê Thị Hương Ly",
     "ngaySinh": "2000-03-28",
@@ -599,7 +620,7 @@
     "canhBao": []
   },
   {
-    "stt": 30,
+    "stt": 31,
     "mhv": "26BM0110069",
     "hoTen": "Nguyễn Phương Mai",
     "ngaySinh": "2004-10-17",
@@ -620,7 +641,7 @@
     "canhBao": []
   },
   {
-    "stt": 31,
+    "stt": 32,
     "mhv": "26BM0110070",
     "hoTen": "Nguyễn Quỳnh Mai",
     "ngaySinh": "2003-11-23",
@@ -639,7 +660,7 @@
     "canhBao": []
   },
   {
-    "stt": 32,
+    "stt": 33,
     "mhv": "26BM0110071",
     "hoTen": "Lê Thị Tuyết Minh",
     "ngaySinh": "1983-09-29",
@@ -662,7 +683,7 @@
     "canhBao": []
   },
   {
-    "stt": 33,
+    "stt": 34,
     "mhv": "26BM0110074",
     "hoTen": "Trần Quang Minh",
     "ngaySinh": "2004-10-08",
@@ -685,7 +706,7 @@
     ]
   },
   {
-    "stt": 34,
+    "stt": 35,
     "mhv": "26BM0110075",
     "hoTen": "Trần Quang Minh",
     "ngaySinh": "2004-12-27",
@@ -709,7 +730,7 @@
     ]
   },
   {
-    "stt": 35,
+    "stt": 36,
     "mhv": "26BM0110077",
     "hoTen": "Trương Tuấn Minh",
     "ngaySinh": "2003-04-15",
@@ -730,7 +751,7 @@
     "canhBao": []
   },
   {
-    "stt": 36,
+    "stt": 37,
     "mhv": "26BM0110080",
     "hoTen": "Nguyễn Bá Nam",
     "ngaySinh": "2004-01-13",
@@ -752,7 +773,7 @@
     "canhBao": []
   },
   {
-    "stt": 37,
+    "stt": 38,
     "mhv": "26BM0110094",
     "hoTen": "Trần Văn Thành",
     "ngaySinh": "1993-05-01",
@@ -775,7 +796,29 @@
     "canhBao": []
   },
   {
-    "stt": 38,
+    "stt": 39,
+    "mhv": "26BM0110124",
+    "hoTen": "Nguyễn Thanh Thảo",
+    "ngaySinh": "2004-07-10",
+    "gioiTinh": "Nữ",
+    "lop": "N1",
+    "vaiTro": "Thành viên",
+    "sdt": "0356535272",
+    "zalo": "",
+    "facebook": "",
+    "coQuan": "HTX Vận tải Miền Tây Green",
+    "linhVuc": "Kế toán nhập liệu",
+    "queQuan": "Lào Cai (Nghĩa Lộ - Yên Bái cũ)",
+    "soThich": [
+      "Food tour",
+      "Xem phim"
+    ],
+    "gioiThieu": "",
+    "ghiChu": "",
+    "canhBao": []
+  },
+  {
+    "stt": 40,
     "mhv": "26BM0110097",
     "hoTen": "Triệu Thị Thanh Thái",
     "ngaySinh": "2004-11-11",
@@ -798,7 +841,7 @@
     "canhBao": []
   },
   {
-    "stt": 39,
+    "stt": 41,
     "mhv": "26BM0110098",
     "hoTen": "Trần Nguyễn Anh Thu",
     "ngaySinh": "2002-05-14",
@@ -821,7 +864,7 @@
     "canhBao": []
   },
   {
-    "stt": 40,
+    "stt": 42,
     "mhv": "26BM0110100",
     "hoTen": "Đoàn Thị Hà Trang",
     "ngaySinh": "2000-07-31",
@@ -842,7 +885,7 @@
     "canhBao": []
   },
   {
-    "stt": 41,
+    "stt": 43,
     "mhv": "26BM0110106",
     "hoTen": "Bạch Ngọc Tú",
     "ngaySinh": "2003-04-06",
@@ -864,7 +907,7 @@
     "canhBao": []
   },
   {
-    "stt": 42,
+    "stt": 44,
     "mhv": "26BM0110108",
     "hoTen": "Vũ Minh Tuấn",
     "ngaySinh": "2004-02-25",
@@ -883,7 +926,7 @@
     "canhBao": []
   },
   {
-    "stt": 43,
+    "stt": 45,
     "mhv": "26BM0110110",
     "hoTen": "Nguyễn Hoàng Vũ",
     "ngaySinh": "2004-05-27",
@@ -901,70 +944,6 @@
     ],
     "gioiThieu": "",
     "ghiChu": "",
-    "canhBao": []
-  },
-  {
-    "stt": 44,
-    "mhv": "26BM0110120",
-    "hoTen": "Phạm Lê Hoài Long",
-    "ngaySinh": "2002-08-01",
-    "gioiTinh": "Nữ",
-    "lop": "N1",
-    "vaiTro": "Thành viên",
-    "sdt": "0941480102",
-    "zalo": "",
-    "facebook": "",
-    "coQuan": "Công ty tnhh đầu tư thương maii và xuất nhập khẩu ban mê",
-    "linhVuc": "Leader",
-    "queQuan": "Hà Tĩnh",
-    "soThich": [
-      "Lắng nghe"
-    ],
-    "gioiThieu": "",
-    "ghiChu": "Danh sách gốc ghi giới tính Nữ, cần xác nhận lại với học viên để báo Viện SĐH điều chỉnh nếu sai sót.",
-    "canhBao": [
-      "Cần xác minh giới tính"
-    ]
-  },
-  {
-    "stt": 45,
-    "mhv": "26BM0110124",
-    "hoTen": "Nguyễn Thanh Thảo",
-    "ngaySinh": "2004-07-10",
-    "gioiTinh": "Nữ",
-    "lop": "N1",
-    "vaiTro": "Thành viên",
-    "sdt": "0356535272",
-    "zalo": "",
-    "facebook": "",
-    "coQuan": "HTX Vận tải Miền Tây Green",
-    "linhVuc": "Kế toán nhập liệu",
-    "queQuan": "Lào Cai (Nghĩa Lộ - Yên Bái cũ)",
-    "soThich": [
-      "Food tour",
-      "Xem phim"
-    ],
-    "gioiThieu": "",
-    "ghiChu": "",
-    "canhBao": []
-  },
-  {
-    "stt": 46,
-    "mhv": "26BM0110116",
-    "hoTen": "Trần Minh Hiếu",
-    "ngaySinh": "2003-11-04",
-    "gioiTinh": "Nam",
-    "lop": "N1",
-    "vaiTro": "Thành viên",
-    "sdt": "",
-    "zalo": "",
-    "facebook": "",
-    "coQuan": "",
-    "linhVuc": "",
-    "queQuan": "",
-    "soThich": [],
-    "gioiThieu": "",
-    "ghiChu": "Thành viên bổ sung mới vào lớp N1.",
     "canhBao": []
   }
 ]
