@@ -312,8 +312,8 @@ svg {
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-color);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  grid-template-columns: repeat(6, 1fr);
+  padding: 6px 2px calc(6px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
 }
 
@@ -326,12 +326,13 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  padding: 6px 2px;
+  padding: 6px 1px;
   border-radius: 10px;
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   font-weight: 600;
   transition: color var(--transition), background var(--transition);
   min-height: 52px;
+  white-space: nowrap;
 }
 
 .bottom-nav-item svg {
@@ -2557,7 +2558,410 @@ svg {
   gap: 8px;
 }
 
+
+/* === css/attendance.css === */
+/* === Attendance Module (Điểm danh Môn học — Lớp N1 TMU) === */
+
+.att-course-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.att-course-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.att-course-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: all var(--transition);
+  text-align: left;
+}
+
+.att-course-pill:hover {
+  border-color: var(--navy-700);
+  background: var(--navy-50);
+}
+
+.att-course-pill.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.att-course-pill .att-pill-sub {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.att-live-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.28);
+  flex-shrink: 0;
+  animation: attPulse 1.6s infinite;
+}
+
+@keyframes attPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.75; }
+}
+
+.att-session-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  margin-bottom: 12px;
+  scrollbar-width: thin;
+}
+
+.att-session-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.att-session-tab:hover {
+  border-color: var(--navy-700);
+  color: var(--navy-900);
+  background: var(--navy-50);
+}
+
+.att-session-tab.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+  box-shadow: var(--shadow-xs);
+}
+
+.att-session-tab-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  opacity: 0.82;
+}
+
+.att-tab-count {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.att-session-tab.active .att-tab-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.att-tab-count.done {
+  background: var(--success-100);
+  color: var(--success-600);
+}
+
+.att-tab-count.partial {
+  background: var(--warning-100);
+  color: var(--warning-600);
+}
+
+.att-header-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 1024px) {
+  .att-header-grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.att-session-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+}
+
+.att-clock-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.att-progress-track {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.att-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #059669, #0d9488);
+  border-radius: 999px;
+  transition: width 350ms ease;
+}
+
+.att-lock-banner {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.att-lock-banner.is-open {
+  background: var(--success-50);
+  border-color: #6ee7b7;
+  color: var(--success-600);
+}
+
+.att-lock-banner.is-teacher-idle {
+  background: var(--warning-50);
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.att-lock-banner.is-closed {
+  background: var(--danger-50);
+  border-color: #fecaca;
+  color: var(--danger-600);
+}
+
+.att-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .att-stats-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.att-stat-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition);
+  text-align: left;
+}
+
+.att-stat-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.att-stat-card.is-selected {
+  box-shadow: 0 0 0 2px var(--navy-900);
+  border-color: var(--navy-900);
+}
+
+.att-stat-card.tone-p { background: #ecfdf5; border-color: #a7f3d0; }
+.att-stat-card.tone-l { background: #fffbeb; border-color: #fde68a; }
+.att-stat-card.tone-e { background: #f0f9ff; border-color: #bae6fd; }
+.att-stat-card.tone-a { background: #fef2f2; border-color: #fecaca; }
+
+.att-stat-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.att-stat-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin-top: 4px;
+  color: var(--navy-900);
+}
+
+.att-stat-card.tone-p .att-stat-value { color: #047857; }
+.att-stat-card.tone-l .att-stat-value { color: #b45309; }
+.att-stat-card.tone-e .att-stat-value { color: #0369a1; }
+.att-stat-card.tone-a .att-stat-value { color: #b91c1c; }
+
+.att-toolbar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.att-tip-bar {
+  background: var(--navy-50);
+  border: 1px solid var(--navy-100);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--navy-900);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.att-status-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.att-status-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  color: var(--text-secondary);
+  transition: all 140ms ease;
+}
+
+.att-status-btn:hover {
+  border-color: var(--navy-700);
+  color: var(--navy-900);
+}
+
+.att-status-btn.active-P { background: #059669; border-color: #059669; color: #fff; }
+.att-status-btn.active-L { background: #d97706; border-color: #d97706; color: #fff; }
+.att-status-btn.active-E { background: #0284c7; border-color: #0284c7; color: #fff; }
+.att-status-btn.active-A { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+.att-stt-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--bg-muted);
+  color: var(--text-secondary);
+}
+
+.att-stt-badge.is-present {
+  background: var(--success-100);
+  color: var(--success-600);
+}
+
+.att-summary-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.att-summary-cell:hover {
+  border-color: var(--navy-700);
+}
+
+.att-summary-cell.mark-P { background: #d1fae5; color: #047857; }
+.att-summary-cell.mark-L { background: #fef3c7; color: #b45309; }
+.att-summary-cell.mark-E { background: #e0f2fe; color: #0369a1; }
+.att-summary-cell.mark-A { background: #fee2e2; color: #b91c1c; }
+.att-summary-cell.mark-none { background: var(--bg-muted); color: var(--text-muted); }
+
+.att-compare-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.8rem;
+}
+
+.att-dashboard-live-banner {
+  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 70%, #e0f2fe 100%);
+  border: 1.5px solid #10b981;
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 20px -10px rgba(5, 150, 105, 0.25);
+}
+
   </style>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/mqtt@5.3.4/dist/mqtt.min.js"></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -2654,6 +3058,7 @@ svg {
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script>
+(function() {
 // === js/utils.js ===
 // Core utility functions for Lớp N1 - Cao học QLKT 32B (TMU)
 
@@ -3075,6 +3480,9 @@ const ICONS = {
   grid: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
   list: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
   check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+  clipboardCheck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  play: `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
   camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
   folder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`
 };
@@ -3280,14 +3688,54 @@ class PortalStore {
   }
 
   _applyCloudVotes(portalData, votes) {
-    if (!portalData || !Array.isArray(portalData.events) || !votes || typeof votes !== 'object') return;
-    portalData.events.forEach((evt) => {
-      if (!evt || !evt.id) return;
-      if (votes[evt.id] && typeof votes[evt.id] === 'object') {
-        evt.attendance = { ...votes[evt.id] };
-      } else if (!evt.attendance) {
-        evt.attendance = {};
+    if (!portalData || !votes || typeof votes !== 'object') return;
+    if (Array.isArray(portalData.events)) {
+      portalData.events.forEach((evt) => {
+        if (!evt || !evt.id) return;
+        if (votes[evt.id] && typeof votes[evt.id] === 'object') {
+          evt.attendance = { ...votes[evt.id] };
+        } else if (!evt.attendance) {
+          evt.attendance = {};
+        }
+      });
+    }
+    // Apply atomic student class attendance check-ins stored under key "att::<courseId>::<sessionIdx>"
+    if (!portalData.classAttendance || typeof portalData.classAttendance !== 'object') {
+      portalData.classAttendance = {};
+    }
+    Object.keys(votes).forEach((key) => {
+      if (!key.startsWith('att::')) return;
+      const parts = key.split('::');
+      if (parts.length < 3) return;
+      const courseId = parts[1];
+      const sessionIdx = String(parts[2]);
+      const voteMap = votes[key];
+      if (!voteMap || typeof voteMap !== 'object') return;
+      if (!portalData.classAttendance[courseId]) {
+        portalData.classAttendance[courseId] = { sessions: {} };
       }
+      if (!portalData.classAttendance[courseId].sessions) {
+        portalData.classAttendance[courseId].sessions = {};
+      }
+      if (!portalData.classAttendance[courseId].sessions[sessionIdx]) {
+        portalData.classAttendance[courseId].sessions[sessionIdx] = { openUntil: 0, onlineCount: '', updatedAt: 0, records: {} };
+      }
+      const records = portalData.classAttendance[courseId].sessions[sessionIdx].records || {};
+      portalData.classAttendance[courseId].sessions[sessionIdx].records = records;
+      Object.keys(voteMap).forEach((mhv) => {
+        if (voteMap[mhv] === 'Có mặt') {
+          const cur = records[mhv];
+          if (!cur || (!cur.byTeacher && !cur.status)) {
+            records[mhv] = {
+              status: 'P',
+              note: cur?.note || '',
+              updatedAt: cur?.updatedAt || Date.now(),
+              auditInfo: cur?.auditInfo || 'Tự điểm danh (Cloud)',
+              byTeacher: false
+            };
+          }
+        }
+      });
     });
   }
 
@@ -3296,6 +3744,50 @@ class PortalStore {
     const merged = structuredClone(cloudData);
     if (!merged.meta) merged.meta = {};
     if (seedData.meta?.syncUrl) merged.meta.syncUrl = seedData.meta.syncUrl;
+    if (!merged.classAttendance || typeof merged.classAttendance !== 'object') {
+      merged.classAttendance = {};
+    }
+
+    // Update NCKH0218 morning class hours & merge attendanceSheetUrl / attendanceSyncUrl from seed courses
+    if (Array.isArray(merged.courses) && Array.isArray(seedData.courses)) {
+      const seedCourseById = new Map(seedData.courses.map((c) => [c.id, c]));
+      merged.courses.forEach((mc) => {
+        const sc = seedCourseById.get(mc.id);
+        if (sc) {
+          if (sc.attendanceSheetUrl) mc.attendanceSheetUrl = sc.attendanceSheetUrl;
+          if (sc.attendanceSyncUrl) mc.attendanceSyncUrl = sc.attendanceSyncUrl;
+        }
+      });
+    }
+    if (Array.isArray(merged.courses) && String(merged.meta.dataVersion || '') < '2026-12-05-v9') {
+      const nckh = merged.courses.find((c) => c.id === 'crs-nckh0218' || c.code === 'NCKH0218');
+      if (nckh) {
+        nckh.schedule = 'Thứ 5 Ca 3 (18:00–20:30 Online) & Thứ 7 Ca 1 (08:00–10:30 V702)';
+        if (Array.isArray(nckh.sessions)) {
+          nckh.sessions.forEach((ses) => {
+            if (Number(ses.shift) === 1 && ses.time === '07:30 - 11:30') {
+              ses.time = '08:00 - 10:30';
+            }
+          });
+        }
+      }
+    }
+    // Non-destructively merge seeded Buổi 1 attendance records if not already present on Cloud
+    if (seedData.classAttendance && typeof seedData.classAttendance === 'object') {
+      Object.keys(seedData.classAttendance).forEach((cid) => {
+        const sCourseAtt = seedData.classAttendance[cid];
+        if (!sCourseAtt || !sCourseAtt.sessions) return;
+        if (!merged.classAttendance[cid]) merged.classAttendance[cid] = { sessions: {} };
+        if (!merged.classAttendance[cid].sessions) merged.classAttendance[cid].sessions = {};
+        Object.keys(sCourseAtt.sessions).forEach((sIdx) => {
+          const sSess = sCourseAtt.sessions[sIdx];
+          const curSess = merged.classAttendance[cid].sessions[sIdx];
+          if (!curSess || !curSess.records || Object.keys(curSess.records).length === 0) {
+            merged.classAttendance[cid].sessions[sIdx] = structuredClone(sSess);
+          }
+        });
+      });
+    }
 
     // Non-destructively ensure any newly published static documents/downloadUrls appear
     if (Array.isArray(seedData.documents)) {
@@ -3463,6 +3955,238 @@ class PortalStore {
     } catch (_) {
       return null;
     }
+  }
+
+  ensureClassSession(courseId, sessionIdx) {
+    if (!this.data) return { openUntil: 0, onlineCount: '', updatedAt: 0, records: {} };
+    if (!this.data.classAttendance || typeof this.data.classAttendance !== 'object') {
+      this.data.classAttendance = {};
+    }
+    if (!this.data.classAttendance[courseId]) {
+      this.data.classAttendance[courseId] = { sessions: {} };
+    }
+    if (!this.data.classAttendance[courseId].sessions) {
+      this.data.classAttendance[courseId].sessions = {};
+    }
+    const key = String(sessionIdx);
+    if (!this.data.classAttendance[courseId].sessions[key]) {
+      this.data.classAttendance[courseId].sessions[key] = {
+        openUntil: 0,
+        onlineCount: '',
+        updatedAt: 0,
+        records: {}
+      };
+    }
+    if (!this.data.classAttendance[courseId].sessions[key].records) {
+      this.data.classAttendance[courseId].sessions[key].records = {};
+    }
+    return this.data.classAttendance[courseId].sessions[key];
+  }
+
+  _getCourseAttendanceSyncUrl(courseId) {
+    const c = (this.data?.courses || []).find((x) => x.id === courseId);
+    return String(c?.attendanceSyncUrl || '').trim();
+  }
+
+  async _postCourseSheet(courseId, payload) {
+    const url = this._getCourseAttendanceSyncUrl(courseId);
+    if (!url) return { ok: false, skipped: true };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 14000);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async syncCourseSheetAttendance(courseId) {
+    const url = this._getCourseAttendanceSyncUrl(courseId);
+    if (!url) return { ok: false, skipped: true };
+    const sep = url.includes('?') ? '&' : '?';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store', signal: controller.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (!json || !json.ok || !json.sessions) throw new Error(json?.error || 'Sheet sync error');
+
+      Object.keys(json.sessions).forEach((sIdx) => {
+        const inc = json.sessions[sIdx];
+        if (!inc) return;
+        const local = this.ensureClassSession(courseId, sIdx);
+        if (Number(inc.updatedAt || 0) >= Number(local.updatedAt || 0)) {
+          local.openUntil = Number(inc.openUntil || 0);
+          if (inc.onlineCount !== undefined) local.onlineCount = inc.onlineCount;
+          local.updatedAt = Number(inc.updatedAt || 0);
+        }
+        // Sheet checkboxes are the authoritative source for ticked/unticked sessions
+        const incRecs = inc.records || {};
+        local.records = { ...incRecs };
+      });
+
+      try {
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+      } catch (_) {}
+      return { ok: true, rev: json.rev };
+    } catch (err) {
+      console.warn('[PortalStore] syncCourseSheetAttendance failed:', err);
+      return { ok: false, error: err.message };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Atomic student class self-check-in (saved permanently into 1NCKH32B1 Google Sheet AND _PortalCloudDB!)
+  async studentClassCheckin(courseId, sessionIdx, mhv, auditInfo = '') {
+    const sess = this.ensureClassSession(courseId, sessionIdx);
+    const prevRec = sess.records[mhv] ? { ...sess.records[mhv] } : null;
+    const nowTs = Date.now();
+    sess.records[mhv] = {
+      status: 'P',
+      note: prevRec?.note || '',
+      updatedAt: nowTs,
+      auditInfo: auditInfo || `${new Date().toLocaleTimeString('vi-VN', { hour12: false })} • Tự điểm danh`,
+      byTeacher: false
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+    } catch (_) {}
+
+    const sheetUrl = this._getCourseAttendanceSyncUrl(courseId);
+    if (!this.syncUrl && !sheetUrl) {
+      return { ok: true, synced: false, record: sess.records[mhv] };
+    }
+
+    this._inFlightSaves++;
+    this._setSyncStatus('syncing');
+    try {
+      let sheetOk = false;
+      if (sheetUrl) {
+        try {
+          const sRes = await this._postCourseSheet(courseId, {
+            action: 'checkin',
+            sessionIdx,
+            mhv,
+            auditInfo: sess.records[mhv].auditInfo
+          });
+          sheetOk = Boolean(sRes && sRes.ok);
+        } catch (e) {
+          console.warn('[PortalStore] Course sheet checkin failed:', e);
+        }
+      }
+      let portalOk = false;
+      if (this.syncUrl) {
+        const res = await this._cloudPost({
+          action: 'vote',
+          eventId: `att::${courseId}::${sessionIdx}`,
+          mhv,
+          status: 'Có mặt'
+        });
+        this.cloudRev = String(res.rev || this.cloudRev);
+        portalOk = true;
+      }
+      this._setSyncStatus('synced');
+      return { ok: true, synced: sheetOk || portalOk, sheetSynced: sheetOk, record: sess.records[mhv] };
+    } catch (err) {
+      console.warn('[PortalStore] studentClassCheckin cloud error (kept locally + MQTT):', err);
+      this._setSyncStatus('offline');
+      return { ok: true, synced: false, record: sess.records[mhv], error: err.message };
+    } finally {
+      this._inFlightSaves--;
+    }
+  }
+
+  async saveClassAttendanceRecord(courseId, sessionIdx, mhv, recordPatch, pushCloud = true, teacherPin = '') {
+    const sess = this.ensureClassSession(courseId, sessionIdx);
+    const cur = sess.records[mhv] || { status: '', note: '', updatedAt: 0 };
+    sess.records[mhv] = {
+      ...cur,
+      ...recordPatch,
+      updatedAt: recordPatch.updatedAt || Date.now()
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+    } catch (_) {}
+
+    if (pushCloud) {
+      const activePin = teacherPin || (this.isAdmin ? this._getAdminPin() : '');
+      if (activePin && this._getCourseAttendanceSyncUrl(courseId)) {
+        this._postCourseSheet(courseId, {
+          action: 'teacher_mark',
+          pin: activePin,
+          sessionIdx,
+          mhv,
+          status: sess.records[mhv].status || '',
+          note: sess.records[mhv].note || '',
+          auditInfo: sess.records[mhv].auditInfo || ''
+        }).catch((e) => console.warn('[PortalStore] Sheet teacher_mark failed:', e));
+      }
+      if (this.syncUrl) {
+        if (this.isAdmin) {
+          this._pushPortalDataToCloud();
+        }
+        const st = sess.records[mhv].status;
+        if (st === 'P' || st === '') {
+          this._cloudPost({
+            action: 'vote',
+            eventId: `att::${courseId}::${sessionIdx}`,
+            mhv,
+            status: st === 'P' ? 'Có mặt' : ''
+          }).catch(() => {});
+        }
+      }
+    }
+    return sess.records[mhv];
+  }
+
+  async saveClassBulkToSheet(courseId, sessionIdx, items, teacherPin = '') {
+    const activePin = teacherPin || (this.isAdmin ? this._getAdminPin() : '');
+    if (!activePin || !this._getCourseAttendanceSyncUrl(courseId)) return { ok: false, skipped: true };
+    try {
+      return await this._postCourseSheet(courseId, {
+        action: 'teacher_bulk',
+        pin: activePin,
+        sessionIdx,
+        items
+      });
+    } catch (e) {
+      console.warn('[PortalStore] Sheet teacher_bulk failed:', e);
+      return { ok: false, error: e.message };
+    }
+  }
+
+  saveClassSessionMeta(courseId, sessionIdx, metaPatch, pushCloud = true, teacherPin = '') {
+    const sess = this.ensureClassSession(courseId, sessionIdx);
+    Object.assign(sess, metaPatch);
+    if (!sess.updatedAt) sess.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(this.data));
+    } catch (_) {}
+    if (pushCloud) {
+      const activePin = teacherPin || (this.isAdmin ? this._getAdminPin() : '');
+      if (activePin && this._getCourseAttendanceSyncUrl(courseId)) {
+        this._postCourseSheet(courseId, {
+          action: 'session_meta',
+          pin: activePin,
+          sessionIdx,
+          openUntil: sess.openUntil,
+          onlineCount: sess.onlineCount
+        }).catch((e) => console.warn('[PortalStore] Sheet session_meta failed:', e));
+      }
+      if (this.syncUrl && this.isAdmin) {
+        this._pushPortalDataToCloud();
+      }
+    }
+    return sess;
   }
 
   // Atomic student / officer attendance voting (works publicly without Admin PIN!)
@@ -5518,14 +6242,1626 @@ function openDocumentForm(existing, courses, onSaved) {
 }
 
 
+// === js/views/attendance.js ===
+
+
+
+// SHA-256 hash of Teacher attendance password "kinhtehoc2026" (salted with TMU_SALT_2026::)
+const ATT_TEACHER_PIN_HASH = '6b9a351bee9ba892c17af9834080e86a6a21244490a439f633f6e8e8603d2837';
+const ATT_SESSION_TEACHER_KEY = 'tmu_n1_32b_att_teacher_auth_v1';
+const ATT_SESSION_TEACHER_PIN_KEY = 'tmu_n1_32b_att_teacher_pin_v1';
+const ATT_DURATION_MS = 20 * 60 * 1000; // 20 phút kể từ lúc Giáo viên bấm nút mở
+const ATT_MQTT_PREFIX = 'tmu_sdh_n1_32b_class_att_v1';
+const ATT_MQTT_BROKERS = [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://test.mosquitto.org:8081/mqtt'
+];
+const ATT_NODE_ID = 'n1_' + Math.random().toString(16).slice(2, 10);
+const ATT_WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+
+const attState = {
+  courseId: '',
+  tab: 1, // 1..N or 'SUMMARY'
+  search: '',
+  statusFilter: 'ALL',
+  teacherAuth: sessionStorage.getItem(ATT_SESSION_TEACHER_KEY) === ATT_TEACHER_PIN_HASH,
+  teacherPin: sessionStorage.getItem(ATT_SESSION_TEACHER_PIN_KEY) || '',
+  syncedSheetCourses: new Set(),
+  mqttClients: [],
+  mqttConnectedCount: 0,
+  mqttInitialized: false,
+  clockTimer: null,
+  lastWindowStateKey: '',
+  activeContainer: null,
+  onExternalChange: null,
+  deviceLabel: ''
+};
+
+function attSha256(ascii) {
+  function rr(v, a) {
+    return (v >>> a) | (v << (32 - a));
+  }
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  let result = '';
+  const words = [];
+  const bitLen = ascii.length * 8;
+  let hash = attSha256._h || [];
+  const k = attSha256._k || [];
+  let primeCounter = k.length;
+  const isComp = {};
+  for (let c = 2; primeCounter < 64; c++) {
+    if (!isComp[c]) {
+      for (let i = 0; i < 313; i += c) isComp[i] = c;
+      hash[primeCounter] = (mathPow(c, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(c, 1 / 3) * maxWord) | 0;
+    }
+  }
+  attSha256._h = hash;
+  attSha256._k = k;
+  ascii += '\x80';
+  while ((ascii.length % 64) - 56) ascii += '\x00';
+  for (let i = 0; i < ascii.length; i++) {
+    const j = ascii.charCodeAt(i);
+    if (j >> 8) return '';
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (bitLen / maxWord) | 0;
+  words[words.length] = bitLen;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15];
+      const w2 = w[i - 2];
+      const a = hash[0];
+      const e = hash[4];
+      const temp1 =
+        hash[7] +
+        (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) +
+        ((e & hash[5]) ^ (~e & hash[6])) +
+        k[i] +
+        (w[i] =
+          i < 16
+            ? w[i]
+            : (w[i - 16] +
+                (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) +
+                w[i - 7] +
+                (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) |
+              0);
+      const temp2 =
+        (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) +
+        ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? '0' : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+function attHashPassword(raw) {
+  return attSha256(unescape(encodeURIComponent('TMU_SALT_2026::' + String(raw || '').trim())));
+}
+
+function attGetCloudSig() {
+  return attSha256('TMU_N1_ATT_SIG::' + ATT_TEACHER_PIN_HASH).slice(0, 24);
+}
+
+function attHasTeacherPrivilege() {
+  return Boolean(store.isAdmin || attState.teacherAuth);
+}
+
+function attGetActiveTeacherPin() {
+  if (attState.teacherPin) return attState.teacherPin;
+  if (store.isAdmin) return store._getAdminPin();
+  return '';
+}
+
+function attGetDeviceLabel() {
+  if (attState.deviceLabel) return attState.deviceLabel;
+  const ua = navigator.userAgent || '';
+  const platform = navigator.platform || '';
+  const os = /iPhone|iPad|iPod/.test(ua)
+    ? 'iOS'
+    : /Android/.test(ua)
+      ? 'Android'
+      : /Mac/.test(platform)
+        ? 'Mac'
+        : /Win/.test(platform)
+          ? 'Windows'
+          : 'Device';
+  const sw = Math.min(window.screen?.width || 0, window.screen?.height || 0);
+  const sh = Math.max(window.screen?.width || 0, window.screen?.height || 0);
+  attState.deviceLabel = `${os} (${sw}x${sh})`;
+  return attState.deviceLabel;
+}
+
+function attGetFirstName(fullName) {
+  const parts = String(fullName || '').trim().split(/\s+/);
+  return parts[parts.length - 1] || '';
+}
+
+function attGetSortedStudents() {
+  const collator = new Intl.Collator('vi', { sensitivity: 'variant' });
+  const copy = [...(store.students || [])];
+  copy.sort((a, b) => {
+    const cmp = collator.compare(attGetFirstName(a.hoTen), attGetFirstName(b.hoTen));
+    if (cmp !== 0) return cmp;
+    return collator.compare(String(a.hoTen || ''), String(b.hoTen || ''));
+  });
+  return copy.map((s, idx) => ({ ...s, attStt: idx + 1 }));
+}
+
+function attParsePeriodsNum(periodStr) {
+  const s = String(periodStr || '').replace(/,/g, '.');
+  const matches = s.match(/\d+(?:\.\d+)?/g);
+  if (!matches || !matches.length) return 3;
+  return matches.reduce((sum, n) => sum + parseFloat(n), 0);
+}
+
+function attBuildCourseSessions(course) {
+  const raw = Array.isArray(course?.sessions) && course.sessions.length ? course.sessions : [];
+  return raw.map((ses, idx) => {
+    const [y, m, d] = String(ses.date || '').split('-').map(Number);
+    const dt = y ? new Date(y, (m || 1) - 1, d || 1) : null;
+    const wd = dt ? ATT_WEEKDAYS[dt.getDay()] : '';
+    const shift = Number(ses.shift) || 3;
+    const timeSlot = ses.time || (shift === 1 ? '08:00 - 10:30' : shift === 2 ? '13:30 - 17:30' : '18:00 - 20:30');
+    const partOfDay = shift === 1 ? 'Sáng' : shift === 2 ? 'Chiều' : 'Tối';
+    const shortDate = y ? `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}` : `B${idx + 1}`;
+    const shortLabel = `${partOfDay} ${wd} (${shortDate})`;
+    const room = ses.room || (ses.isOnline ? 'Online (MS Teams)' : 'Hội trường');
+    const periodsNum = attParsePeriodsNum(ses.periods);
+    const topic = `Buổi ${idx + 1} • ${partOfDay} ${wd} (${formatDateVN(ses.date)} • ${timeSlot}) • ${ses.periods || `${periodsNum} tiết`} • ${room}`;
+    return {
+      index: idx + 1,
+      date: ses.date || '',
+      shift,
+      timeSlot,
+      shortLabel,
+      room,
+      isOnline: Boolean(ses.isOnline),
+      isDiscussion: Boolean(ses.isDiscussion),
+      periodsText: ses.periods || `${periodsNum} tiết`,
+      periodsNum,
+      topic
+    };
+  });
+}
+
+function attPickDefaultSessionIndex(sessions) {
+  if (!sessions.length) return 1;
+  const today = getTodayISO();
+  const exactToday = sessions.find((s) => s.date === today);
+  if (exactToday) return exactToday.index;
+  const upcoming = sessions.find((s) => s.date >= today);
+  return upcoming ? upcoming.index : sessions[sessions.length - 1].index;
+}
+
+function attGetSelectedCourse() {
+  const courses = store.data?.courses || [];
+  if (!courses.length) return null;
+  let c = courses.find((x) => x.id === attState.courseId);
+  if (!c) {
+    c = courses.find((x) => x.code === 'NCKH0218') || courses[0];
+    attState.courseId = c.id;
+    const sessions = attBuildCourseSessions(c);
+    attState.tab = attPickDefaultSessionIndex(sessions);
+  }
+  return c;
+}
+
+function setAttendanceTarget(courseId, sessionIndex = null) {
+  const courses = store.data?.courses || [];
+  const found = courses.find((c) => c.id === courseId);
+  if (found) {
+    attState.courseId = found.id;
+    const sessions = attBuildCourseSessions(found);
+    attState.tab = sessionIndex && sessionIndex >= 1 && sessionIndex <= sessions.length
+      ? sessionIndex
+      : attPickDefaultSessionIndex(sessions);
+    attState.statusFilter = 'ALL';
+  }
+}
+
+function getActiveOpenAttendanceWindows() {
+  const courses = store.data?.courses || [];
+  const now = Date.now();
+  const active = [];
+  courses.forEach((course) => {
+    const sessions = attBuildCourseSessions(course);
+    sessions.forEach((ses) => {
+      const saved = store.data?.classAttendance?.[course.id]?.sessions?.[String(ses.index)];
+      if (saved && Number(saved.openUntil || 0) > now) {
+        const remainSec = Math.max(0, Math.floor((saved.openUntil - now) / 1000));
+        active.push({
+          course,
+          session: ses,
+          openUntil: saved.openUntil,
+          remainSec
+        });
+      }
+    });
+  });
+  return active;
+}
+
+// === MQTT Real-Time Layer for Instant 20-Minute Notifications & Cross-Browser Sync ===
+function initAttendanceRealtime(onExternalChangeCallback = null) {
+  if (onExternalChangeCallback) {
+    attState.onExternalChange = onExternalChangeCallback;
+  }
+  if (attState.mqttInitialized || typeof window.mqtt === 'undefined') return;
+  attState.mqttInitialized = true;
+
+  ATT_MQTT_BROKERS.forEach((url, idx) => {
+    try {
+      const client = window.mqtt.connect(url, {
+        clientId: `tmu_n1_att_${idx}_${Math.random().toString(16).slice(2, 9)}`,
+        clean: true,
+        connectTimeout: 8000,
+        reconnectPeriod: 5000
+      });
+
+      client.on('connect', () => {
+        attState.mqttConnectedCount++;
+        client.subscribe(`${ATT_MQTT_PREFIX}/meta/+/+`, { qos: 1 });
+        client.subscribe(`${ATT_MQTT_PREFIX}/att/+/+/+`, { qos: 1 });
+        client.subscribe(`${ATT_MQTT_PREFIX}/snapshot`, { qos: 1 });
+        client.subscribe(`${ATT_MQTT_PREFIX}/sync_req`, { qos: 0 });
+        setTimeout(() => attRequestMqttSnapshot(), 500);
+      });
+
+      client.on('close', () => {
+        attState.mqttConnectedCount = Math.max(0, attState.mqttConnectedCount - 1);
+      });
+
+      client.on('message', (topic, payload) => {
+        try {
+          const data = JSON.parse(payload.toString());
+          const parts = topic.split('/');
+          if (!store.data) return;
+
+          if (parts[1] === 'sync_req') {
+            if (data.sender && data.sender !== ATT_NODE_ID) {
+              attBroadcastMqttSnapshot();
+            }
+            return;
+          }
+
+          const isSigned = data.authSig && data.authSig === attGetCloudSig();
+
+          // Topic: prefix/meta/{courseId}/{sessionIdx}
+          if (parts[1] === 'meta' && parts.length >= 4) {
+            if (!isSigned) return;
+            const courseId = parts[2];
+            const sIdx = parts[3];
+            const sess = store.ensureClassSession(courseId, sIdx);
+            const incTs = Number(data.updatedAt || 0);
+            if (incTs > Number(sess.updatedAt || 0)) {
+              const wasOpen = Number(sess.openUntil || 0) > Date.now();
+              const nowOpen = Number(data.openUntil || 0) > Date.now();
+              store.saveClassSessionMeta(
+                courseId,
+                sIdx,
+                {
+                  openUntil: Number(data.openUntil || 0),
+                  onlineCount: data.onlineCount !== undefined ? data.onlineCount : sess.onlineCount,
+                  updatedAt: incTs
+                },
+                false
+              );
+              const course = (store.data.courses || []).find((c) => c.id === courseId);
+              const cName = course ? (course.shortName || course.name) : 'Môn học';
+              if (!wasOpen && nowOpen && data.sender !== ATT_NODE_ID) {
+                showToast(`🔔 Giáo viên vừa mở điểm danh ${cName} — Buổi ${sIdx} trong 20 phút! Vào mục Điểm danh ngay.`, 'success');
+              } else if (wasOpen && !nowOpen && data.sender !== ATT_NODE_ID) {
+                showToast(`🔒 Giáo viên đã đóng phiên điểm danh ${cName} — Buổi ${sIdx}.`, 'info');
+              }
+              attTriggerRefresh();
+            }
+            return;
+          }
+
+          // Topic: prefix/att/{courseId}/{sessionIdx}/{mhv}
+          if (parts[1] === 'att' && parts.length >= 5) {
+            const courseId = parts[2];
+            const sIdx = parts[3];
+            const mhv = parts[4];
+            const sess = store.ensureClassSession(courseId, sIdx);
+            const cur = sess.records[mhv] || { status: '', note: '', updatedAt: 0 };
+            const incTs = Number(data.updatedAt || 0);
+
+            if (!isSigned) {
+              if (data.status !== 'P') return;
+              if (cur.byTeacher) return;
+            }
+            if (incTs >= Number(cur.updatedAt || 0)) {
+              store.saveClassAttendanceRecord(
+                courseId,
+                sIdx,
+                mhv,
+                {
+                  status: data.status || '',
+                  note: data.note || '',
+                  updatedAt: incTs,
+                  auditInfo: data.auditInfo || cur.auditInfo || '',
+                  byTeacher: Boolean(isSigned)
+                },
+                false
+              );
+              attTriggerRefresh();
+            }
+            return;
+          }
+
+          // Topic: prefix/snapshot
+          if (parts[1] === 'snapshot' && data.classAttendance) {
+            let changed = false;
+            Object.keys(data.classAttendance).forEach((courseId) => {
+              const cObj = data.classAttendance[courseId];
+              if (!cObj || !cObj.sessions) return;
+              Object.keys(cObj.sessions).forEach((sIdx) => {
+                const incSess = cObj.sessions[sIdx];
+                if (!incSess) return;
+                const localSess = store.ensureClassSession(courseId, sIdx);
+                if (isSigned && Number(incSess.updatedAt || 0) > Number(localSess.updatedAt || 0)) {
+                  localSess.openUntil = Number(incSess.openUntil || 0);
+                  localSess.updatedAt = Number(incSess.updatedAt || 0);
+                  if (incSess.onlineCount !== undefined) localSess.onlineCount = incSess.onlineCount;
+                  changed = true;
+                }
+                const incRecs = incSess.records || {};
+                Object.keys(incRecs).forEach((mhv) => {
+                  const ir = incRecs[mhv];
+                  if (!ir) return;
+                  const lr = localSess.records[mhv] || { status: '', note: '', updatedAt: 0 };
+                  const incTs = Number(ir.updatedAt || 1);
+                  const locTs = Number(lr.updatedAt || 0);
+                  if (!lr.status || incTs > locTs) {
+                    if (!isSigned && ir.status !== 'P' && lr.status) return;
+                    localSess.records[mhv] = {
+                      status: ir.status || lr.status || '',
+                      note: ir.note || lr.note || '',
+                      updatedAt: Math.max(incTs, locTs),
+                      auditInfo: ir.auditInfo || lr.auditInfo || '',
+                      byTeacher: Boolean(ir.byTeacher || isSigned)
+                    };
+                    changed = true;
+                  }
+                });
+              });
+            });
+            if (changed) {
+              try {
+                localStorage.setItem('tmu_n1_32b_portal_data_live', JSON.stringify(store.data));
+              } catch (_) {}
+              attTriggerRefresh();
+            }
+          }
+        } catch (err) {
+          console.warn('[Attendance MQTT] Parse error:', err);
+        }
+      });
+
+      attState.mqttClients.push(client);
+    } catch (e) {
+      console.warn('[Attendance MQTT] Connect error:', e);
+    }
+  });
+}
+
+let attRefreshDebounce = null;
+function attTriggerRefresh() {
+  if (attRefreshDebounce) clearTimeout(attRefreshDebounce);
+  attRefreshDebounce = setTimeout(() => {
+    if (attState.activeContainer && document.body.contains(attState.activeContainer)) {
+      renderAttendance(attState.activeContainer);
+    } else if (typeof attState.onExternalChange === 'function') {
+      attState.onExternalChange();
+    }
+  }, 140);
+}
+
+function attPublishMqtt(topic, payloadObj, retain = true) {
+  const payload = JSON.stringify(payloadObj);
+  attState.mqttClients.forEach((client) => {
+    if (client && client.connected) {
+      client.publish(topic, payload, { qos: 1, retain });
+    }
+  });
+}
+
+function attRequestMqttSnapshot() {
+  attPublishMqtt(`${ATT_MQTT_PREFIX}/sync_req`, { sender: ATT_NODE_ID, ts: Date.now() }, false);
+  attBroadcastMqttSnapshot();
+}
+
+function attBroadcastMqttSnapshot() {
+  if (!store.data?.classAttendance) return;
+  const payload = {
+    sender: ATT_NODE_ID,
+    ts: Date.now(),
+    classAttendance: store.data.classAttendance
+  };
+  if (attHasTeacherPrivilege()) {
+    payload.authSig = attGetCloudSig();
+  }
+  attPublishMqtt(`${ATT_MQTT_PREFIX}/snapshot`, payload, true);
+}
+
+function attPublishMetaMqtt(courseId, sessionIdx, sessObj) {
+  if (!attHasTeacherPrivilege()) return;
+  attPublishMqtt(
+    `${ATT_MQTT_PREFIX}/meta/${courseId}/${sessionIdx}`,
+    {
+      sender: ATT_NODE_ID,
+      openUntil: Number(sessObj.openUntil || 0),
+      onlineCount: sessObj.onlineCount !== undefined ? sessObj.onlineCount : '',
+      updatedAt: Number(sessObj.updatedAt || Date.now()),
+      authSig: attGetCloudSig()
+    },
+    true
+  );
+  attBroadcastMqttSnapshot();
+}
+
+function attPublishRecordMqtt(courseId, sessionIdx, mhv, rec, asTeacher = false) {
+  const payload = {
+    sender: ATT_NODE_ID,
+    status: rec.status || '',
+    note: rec.note || '',
+    updatedAt: Number(rec.updatedAt || Date.now()),
+    auditInfo: rec.auditInfo || ''
+  };
+  if (asTeacher && attHasTeacherPrivilege()) {
+    payload.authSig = attGetCloudSig();
+  }
+  attPublishMqtt(`${ATT_MQTT_PREFIX}/att/${courseId}/${sessionIdx}/${mhv}`, payload, true);
+  attBroadcastMqttSnapshot();
+}
+
+function attGetWindowStatus(courseId, sessionIdx) {
+  const sess = store.ensureClassSession(courseId, sessionIdx);
+  const nowMs = Date.now();
+  const openUntil = Number(sess.openUntil || 0);
+  const inWindow = openUntil > nowMs;
+  const remainSec = inWindow ? Math.max(0, Math.floor((openUntil - nowMs) / 1000)) : 0;
+  const mins = Math.floor(remainSec / 60);
+  const secs = remainSec % 60;
+  const countdown = `${mins}p ${String(secs).padStart(2, '0')}s`;
+  const isTeacher = attHasTeacherPrivilege();
+
+  if (isTeacher) {
+    if (inWindow) {
+      return {
+        canMark: true,
+        studentSelfOnly: false,
+        inWindow: true,
+        state: 'TEACHER_OPEN',
+        countdown,
+        message: `Đang mở điểm danh Buổi ${sessionIdx} cho Học viên (Còn ${countdown}) • Toàn quyền Giáo viên / Ban Cán Sự`
+      };
+    }
+    return {
+      canMark: true,
+      studentSelfOnly: false,
+      inWindow: false,
+      state: 'TEACHER_IDLE',
+      countdown: '',
+      message: `Cổng tự điểm danh Buổi ${sessionIdx} đang đóng • Bấm nút bên phải khi muốn bắt đầu đếm ngược 20 phút cho lớp`
+    };
+  }
+
+  if (inWindow) {
+    return {
+      canMark: true,
+      studentSelfOnly: true,
+      inWindow: true,
+      state: 'STUDENT_OPEN',
+      countdown,
+      message: `🔔 Giáo viên đang mở điểm danh Buổi ${sessionIdx} (trong 20 phút) — Còn lại: ${countdown}`
+    };
+  }
+
+  if (openUntil > 0 && openUntil <= nowMs) {
+    return {
+      canMark: false,
+      studentSelfOnly: false,
+      inWindow: false,
+      state: 'EXPIRED',
+      countdown: '',
+      message: `Đã hết 20 phút điểm danh Buổi ${sessionIdx} • Vui lòng báo Giáo viên hoặc Lớp trưởng nếu bạn vào muộn`
+    };
+  }
+
+  return {
+    canMark: false,
+    studentSelfOnly: false,
+    inWindow: false,
+    state: 'WAITING',
+    countdown: '',
+    message: `Chưa mở điểm danh Buổi ${sessionIdx} • Hệ thống sẽ tự thông báo & mở 20 phút ngay khi Giáo viên kích hoạt`
+  };
+}
+
+function attEnsureClockLoop() {
+  if (attState.clockTimer) return;
+  attState.clockTimer = setInterval(() => {
+    const clockEl = document.getElementById('attLiveClock');
+    if (clockEl) {
+      const now = new Date();
+      clockEl.textContent = `${now.toLocaleTimeString('vi-VN', { hour12: false })} • ${now.toLocaleDateString('vi-VN')}`;
+    }
+    if (!attState.activeContainer || !document.body.contains(attState.activeContainer)) return;
+    if (attState.tab === 'SUMMARY') return;
+
+    const course = attGetSelectedCourse();
+    if (!course) return;
+    const status = attGetWindowStatus(course.id, attState.tab);
+    const msgEl = document.getElementById('attLockBannerText');
+    if (msgEl) msgEl.textContent = status.message;
+
+    const key = `${course.id}_${attState.tab}_${status.state}_${status.inWindow}`;
+    if (attState.lastWindowStateKey && attState.lastWindowStateKey !== key) {
+      renderAttendance(attState.activeContainer);
+    }
+    attState.lastWindowStateKey = key;
+  }, 1000);
+}
+
+function attOpenTeacherLoginModal(container) {
+  openModal({
+    title: 'Đăng nhập Giáo viên (Điểm danh)',
+    bodyHtml: `
+      <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:12px;">
+        Dành cho <strong>Giảng viên</strong> hoặc <strong>Ban Cán Sự</strong> để chủ động mở cổng điểm danh 20 phút, đánh dấu Muộn / Phép / Vắng và xuất báo cáo Excel.
+      </p>
+      <form id="attTeacherPinForm" class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="attTeacherPinInput">Mật khẩu Giáo viên hoặc PIN Ban Cán Sự</label>
+          <input class="input" id="attTeacherPinInput" type="password" autocomplete="off" required placeholder="Nhập mật khẩu..." />
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);">
+          Sau khi đăng nhập, cổng điểm danh chưa tự đếm ngược — bạn chỉ cần bấm nút <strong>"Bắt đầu điểm danh 20p"</strong> đúng thời điểm mong muốn.
+        </p>
+        <div id="attTeacherPinErr" class="text-danger" style="font-size:0.82rem;" hidden>Mật khẩu không chính xác!</div>
+      </form>
+    `,
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="btnCancelAttPin">Đóng</button>
+      <button type="submit" form="attTeacherPinForm" class="btn btn-primary">${ICONS.lock} Đăng nhập</button>
+    `,
+    onOpen: (body, footer) => {
+      const inp = body.querySelector('#attTeacherPinInput');
+      const err = body.querySelector('#attTeacherPinErr');
+      setTimeout(() => inp?.focus(), 60);
+      footer.querySelector('#btnCancelAttPin')?.addEventListener('click', closeModal);
+      body.querySelector('#attTeacherPinForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = String(inp.value || '').trim();
+        const hash = attHashPassword(raw);
+        if (hash === ATT_TEACHER_PIN_HASH) {
+          attState.teacherAuth = true;
+          attState.teacherPin = raw;
+          sessionStorage.setItem(ATT_SESSION_TEACHER_KEY, ATT_TEACHER_PIN_HASH);
+          sessionStorage.setItem(ATT_SESSION_TEACHER_PIN_KEY, raw);
+          closeModal();
+          showToast('Đã đăng nhập Tài khoản Giáo viên! Bấm "Bắt đầu điểm danh 20p" khi bạn muốn mở cổng.', 'success');
+          renderAttendance(container);
+          return;
+        }
+        if (store.loginAdmin(raw)) {
+          closeModal();
+          showToast('Đã đăng nhập Ban Cán Sự (toàn quyền Điểm danh & Cổng thông tin)!', 'success');
+          renderAttendance(container);
+          return;
+        }
+        err.hidden = false;
+        inp.select();
+      });
+    }
+  });
+}
+
+function attStart20MinWindow(course, sessionIdx, container) {
+  const nowTs = Date.now();
+  const openUntil = nowTs + ATT_DURATION_MS;
+  const sess = store.saveClassSessionMeta(course.id, sessionIdx, { openUntil, updatedAt: nowTs }, true, attGetActiveTeacherPin());
+  attPublishMetaMqtt(course.id, sessionIdx, sess);
+  const endStr = new Date(openUntil).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  showToast(`🔔 Đã mở điểm danh ${course.shortName || course.name} — Buổi ${sessionIdx} trong 20 phút (đến ${endStr})!`, 'success');
+  renderAttendance(container);
+}
+
+function attStopWindow(course, sessionIdx, container) {
+  const sess = store.saveClassSessionMeta(course.id, sessionIdx, { openUntil: 0, updatedAt: Date.now() }, true, attGetActiveTeacherPin());
+  attPublishMetaMqtt(course.id, sessionIdx, sess);
+  showToast(`🔒 Đã đóng phiên điểm danh Buổi ${sessionIdx}.`, 'info');
+  renderAttendance(container);
+}
+
+function attOpenStudentConfirmModal(course, session, student, container) {
+  openModal({
+    title: 'Xác nhận tự điểm danh',
+    bodyHtml: `
+      <div style="text-align:center;margin-bottom:14px;">
+        <span class="badge badge-navy" style="margin-bottom:8px;">${escapeHtml(course.shortName || course.name)} • Buổi ${session.index}</span>
+        <p style="font-size:0.86rem;color:var(--text-secondary);">Vui lòng kiểm tra chính xác thông tin cá nhân trước khi xác nhận:</p>
+      </div>
+      <div class="card card-padded" style="background:var(--bg-subtle);display:grid;gap:8px;font-size:0.88rem;">
+        <div class="flex justify-between">
+          <span class="text-muted">Số thứ tự (STT):</span>
+          <strong style="color:var(--navy-900);">#${String(student.attStt).padStart(2, '0')}</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-muted">Mã học viên:</span>
+          <strong style="font-family:monospace;">${escapeHtml(student.mhv)}</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-muted">Họ và tên:</span>
+          <strong style="color:var(--navy-900);">${escapeHtml(student.hoTen)}</strong>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-muted">Ngày sinh:</span>
+          <strong>${escapeHtml(formatDateVN(student.ngaySinh))}</strong>
+        </div>
+      </div>
+    `,
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="btnAttCancelConfirm">Hủy bỏ</button>
+      <button type="button" class="btn btn-success" id="btnAttDoConfirm">${ICONS.check} Đúng là tôi — Điểm danh</button>
+    `,
+    onOpen: (_, footer) => {
+      footer.querySelector('#btnAttCancelConfirm')?.addEventListener('click', closeModal);
+      footer.querySelector('#btnAttDoConfirm')?.addEventListener('click', async () => {
+        closeModal();
+        const lockKey = `TMU_N1_ATT_LOCK_${course.id}_B${session.index}`;
+        const auditInfo = `${new Date().toLocaleTimeString('vi-VN', { hour12: false })} • ${attGetDeviceLabel()}`;
+        localStorage.setItem(lockKey, student.mhv);
+        sessionStorage.setItem(lockKey, student.mhv);
+        document.cookie = `${lockKey}=${encodeURIComponent(student.mhv)}; max-age=7200; path=/; SameSite=Lax`;
+
+        const res = await store.studentClassCheckin(course.id, session.index, student.mhv, auditInfo);
+        attPublishRecordMqtt(course.id, session.index, student.mhv, res.record, false);
+        showToast(
+          `Điểm danh thành công: ${student.hoTen} (${student.mhv})${res.synced ? ' • Đã lưu Cloud' : ''}!`,
+          'success'
+        );
+        renderAttendance(container);
+      });
+    }
+  });
+}
+
+function attOpenZaloReportModal(course, session, sortedStudents) {
+  const sessData = store.ensureClassSession(course.id, session.index);
+  const present = [];
+  const late = [];
+  const excused = [];
+  const absent = [];
+  const unmarked = [];
+
+  sortedStudents.forEach((st) => {
+    const rec = sessData.records?.[st.mhv] || { status: '', note: '' };
+    const noteStr = rec.note ? ` (${rec.note})` : '';
+    const item = `${st.attStt}. ${st.hoTen} (${st.mhv})${noteStr}`;
+    if (rec.status === 'P') present.push(item);
+    else if (rec.status === 'L') late.push(item);
+    else if (rec.status === 'E') excused.push(item);
+    else if (rec.status === 'A') absent.push(item);
+    else unmarked.push(item);
+  });
+
+  const lines = [
+    `📋 BÁO CÁO ĐIỂM DANH LỚP N1 — ${course.classCode || course.code}`,
+    `• Học phần: ${course.name} (${course.code})`,
+    `• Giảng viên: ${course.lecturer}`,
+    `• Buổi học: Buổi ${session.index} — ${session.shortLabel} (${session.timeSlot} • ${session.room})`,
+    `---------------------------`,
+    `✅ Tổng sĩ số: ${sortedStudents.length} học viên`,
+    `• Có mặt đúng giờ: ${present.length}`,
+    `• Đi muộn: ${late.length}`,
+    `• Vắng có phép: ${excused.length}`,
+    `• Vắng không phép: ${absent.length}`,
+    unmarked.length > 0 ? `• Chưa điểm danh: ${unmarked.length}` : null
+  ].filter(Boolean);
+
+  if (late.length) {
+    lines.push(`\n🕒 ĐI MUỘN (${late.length}):`);
+    lines.push(...late.map((x) => `  - ${x}`));
+  }
+  if (excused.length) {
+    lines.push(`\n📩 VẮNG CÓ PHÉP (${excused.length}):`);
+    lines.push(...excused.map((x) => `  - ${x}`));
+  }
+  if (absent.length) {
+    lines.push(`\n❌ VẮNG KHÔNG PHÉP (${absent.length}):`);
+    lines.push(...absent.map((x) => `  - ${x}`));
+  }
+  if (!late.length && !excused.length && !absent.length && !unmarked.length) {
+    lines.push(`\n🎉 Cả lớp đi học đầy đủ 100% (${sortedStudents.length}/${sortedStudents.length} học viên)!`);
+  }
+
+  const reportText = lines.join('\n');
+  openModal({
+    title: `Báo cáo Zalo — Buổi ${session.index} (${course.shortName || course.name})`,
+    bodyHtml: `
+      <textarea class="input" id="attZaloReportText" rows="12" readonly style="font-family:monospace;font-size:0.8rem;line-height:1.5;">${escapeHtml(reportText)}</textarea>
+    `,
+    footerHtml: `
+      <button type="button" class="btn btn-outline" id="btnCloseZaloAtt">Đóng</button>
+      <button type="button" class="btn btn-zalo" id="btnCopyZaloAtt">${ICONS.copy} Sao chép gửi Zalo</button>
+    `,
+    onOpen: (body, footer) => {
+      footer.querySelector('#btnCloseZaloAtt')?.addEventListener('click', closeModal);
+      footer.querySelector('#btnCopyZaloAtt')?.addEventListener('click', async () => {
+        const ok = await copyToClipboard(body.querySelector('#attZaloReportText').value);
+        showToast(ok ? 'Đã sao chép báo cáo điểm danh gửi Zalo!' : 'Không thể sao chép tự động.', ok ? 'success' : 'error');
+      });
+    }
+  });
+}
+
+function attExportExcelTMU(course, sessions, sortedStudents) {
+  if (typeof window.XLSX === 'undefined') {
+    showToast('Thư viện xuất Excel đang tải, vui lòng thử lại sau 2 giây.', 'info');
+    return;
+  }
+  const symbolMap = { P: 'x', L: 'M', E: 'P', A: 'V', '': '' };
+  const totalPeriods = sessions.reduce((acc, s) => acc + s.periodsNum, 0);
+
+  const headerCols = [
+    'STT',
+    'Họ và tên học viên',
+    'Mã học viên',
+    'Ngày sinh',
+    'Lớp hành chính',
+    ...sessions.map((s) => `Buổi ${s.index} (${s.shortLabel})`),
+    'Tổng Có mặt (Buổi)',
+    `Tổng số tiết (/${totalPeriods} tiết)`,
+    'Đi muộn',
+    'Vắng có phép',
+    'Vắng K.Phép',
+    'Ghi chú điểm danh'
+  ];
+
+  const aoa = [
+    ['BỘ GIÁO DỤC VÀ ĐÀO TẠO', '', '', '', '', '', '', '', '', '', 'CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM'],
+    ['TRƯỜNG ĐẠI HỌC THƯƠNG MẠI', '', '', '', '', '', '', '', '', '', 'Độc lập - Tự do - Hạnh phúc'],
+    [],
+    [`DANH SÁCH ĐIỂM DANH LỚP HỌC PHẦN (${sessions.length} BUỔI)`],
+    ['Đối tượng học: Cao học • Lớp hành chính: CH32BQLKT.N1'],
+    [`Tên học phần: ${course.name}`, '', '', '', '', '', `Số tín chỉ: ${course.credits || 2}`, '', `Mã học phần: ${course.code}`],
+    [`Mã lớp học phần: ${course.classCode || course.code}`, '', '', '', '', '', `Giảng viên: ${course.lecturer || ''}`],
+    [`Thời gian học: ${course.dateRange || ''}`, '', '', '', '', '', `Lịch học: ${course.schedule || ''}`],
+    [],
+    headerCols
+  ];
+
+  sortedStudents.forEach((st) => {
+    let p = 0;
+    let l = 0;
+    let e = 0;
+    let a = 0;
+    let attendedPeriods = 0;
+    const marks = [];
+    const notes = [];
+
+    sessions.forEach((ses) => {
+      const sessData = store.ensureClassSession(course.id, ses.index);
+      const rec = sessData.records?.[st.mhv] || { status: '', note: '' };
+      const status = rec.status || '';
+      if (status === 'P') {
+        p++;
+        attendedPeriods += ses.periodsNum;
+      } else if (status === 'L') {
+        l++;
+        attendedPeriods += ses.periodsNum;
+      } else if (status === 'E') {
+        e++;
+      } else if (status === 'A') {
+        a++;
+      }
+      marks.push(symbolMap[status] || '');
+      if (rec.note) notes.push(`B${ses.index}: ${rec.note}`);
+    });
+
+    aoa.push([
+      st.attStt,
+      st.hoTen,
+      st.mhv,
+      formatDateVN(st.ngaySinh),
+      'CH32BQLKT.N1',
+      ...marks,
+      p + l,
+      `${attendedPeriods}/${totalPeriods}`,
+      l,
+      e,
+      a,
+      notes.join(' | ')
+    ]);
+  });
+
+  aoa.push([]);
+  aoa.push(['Chú thích ký hiệu:', 'x = Có mặt', 'M = Đi muộn', 'P = Vắng có phép', 'V = Vắng không phép']);
+
+  const ws = window.XLSX.utils.aoa_to_sheet(aoa);
+  const wb = window.XLSX.utils.book_new();
+  const safeSheet = `DD_${(course.classCode || course.code || 'LopN1').replace(/[^A-Za-z0-9_]/g, '')}`.slice(0, 31);
+  window.XLSX.utils.book_append_sheet(wb, ws, safeSheet);
+  const fileName = `DiemDanh_${course.classCode || course.code}_${sessions.length}Buoi_${getTodayISO()}.xlsx`;
+  window.XLSX.writeFile(wb, fileName);
+  showToast(`Đã xuất file Excel: ${fileName}`, 'success');
+}
+
+function renderAttendance(container) {
+  attState.activeContainer = container;
+  initAttendanceRealtime();
+  attEnsureClockLoop();
+
+  const courses = store.data?.courses || [];
+  const course = attGetSelectedCourse();
+  if (!course) {
+    container.innerHTML = `<div class="empty-state">Chưa có môn học nào trong Thời khóa biểu để điểm danh.</div>`;
+    return;
+  }
+
+  // Auto-sync live checkboxes from the course's linked Google Sheet once per course load
+  if (course.attendanceSyncUrl && !attState.syncedSheetCourses.has(course.id)) {
+    attState.syncedSheetCourses.add(course.id);
+    store.syncCourseSheetAttendance(course.id).then((res) => {
+      if (res && res.ok && attState.activeContainer && document.body.contains(attState.activeContainer)) {
+        renderAttendance(attState.activeContainer);
+      }
+    });
+  }
+
+  const sessions = attBuildCourseSessions(course);
+  if (attState.tab !== 'SUMMARY' && (!sessions.some((s) => s.index === attState.tab))) {
+    attState.tab = attPickDefaultSessionIndex(sessions);
+  }
+
+  const isTeacher = attHasTeacherPrivilege();
+  const sortedStudents = attGetSortedStudents();
+  const dupSet = getDuplicateNameSet(sortedStudents);
+  const isSummary = attState.tab === 'SUMMARY';
+  const currentSession = isSummary ? sessions[0] : sessions.find((s) => s.index === attState.tab) || sessions[0];
+  const currentSessData = currentSession ? store.ensureClassSession(course.id, currentSession.index) : null;
+  const winStatus = currentSession ? attGetWindowStatus(course.id, currentSession.index) : null;
+
+  if (winStatus && !isSummary) {
+    attState.lastWindowStateKey = `${course.id}_${currentSession.index}_${winStatus.state}_${winStatus.inWindow}`;
+  }
+
+  // Compute counts for current session
+  let countP = 0;
+  let countL = 0;
+  let countE = 0;
+  let countA = 0;
+  if (!isSummary && currentSessData) {
+    sortedStudents.forEach((st) => {
+      const s = currentSessData.records?.[st.mhv]?.status || '';
+      if (s === 'P') countP++;
+      else if (s === 'L') countL++;
+      else if (s === 'E') countE++;
+      else if (s === 'A') countA++;
+    });
+  }
+  const total = sortedStudents.length;
+  const attended = countP + countL;
+  const pct = total > 0 ? Math.round((attended / total) * 100) : 0;
+
+  // Filtered students
+  const qNorm = normalizeText(attState.search);
+  const filteredStudents = sortedStudents.filter((st) => {
+    const matchQ =
+      !qNorm ||
+      String(st.attStt).includes(qNorm) ||
+      normalizeText(st.hoTen).includes(qNorm) ||
+      normalizeText(st.mhv).includes(qNorm) ||
+      formatDateVN(st.ngaySinh).includes(attState.search.trim());
+    if (!matchQ) return false;
+    if (isSummary || attState.statusFilter === 'ALL') return true;
+    const stVal = currentSessData?.records?.[st.mhv]?.status || '';
+    if (attState.statusFilter === 'UNMARKED') return stVal === '';
+    return stVal === attState.statusFilter;
+  });
+
+  // Course switcher pills
+  const coursePillsHtml = courses
+    .map((c) => {
+      const cSessions = attBuildCourseSessions(c);
+      const anyOpen = cSessions.some((s) => Number(store.data?.classAttendance?.[c.id]?.sessions?.[String(s.index)]?.openUntil || 0) > Date.now());
+      return `
+        <button type="button" class="att-course-pill ${c.id === course.id ? 'active' : ''}" data-att-course="${escapeHtml(c.id)}">
+          ${anyOpen ? '<span class="att-live-pulse"></span>' : ''}
+          <div>
+            <div>${escapeHtml(c.shortName || c.name)}</div>
+            <span class="att-pill-sub">${escapeHtml(c.classCode || c.code)} • ${cSessions.length} buổi • ${escapeHtml(c.lecturer || '')}</span>
+          </div>
+        </button>
+      `;
+    })
+    .join('');
+
+  // Teacher Action Buttons + Google Sheet Link
+  const sheetButtonsHtml = `
+    ${course.attendanceSheetUrl ? `<a href="${escapeHtml(course.attendanceSheetUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="color:var(--success-600);border-color:#6ee7b7;">${ICONS.external} Google Sheet</a>` : ''}
+    ${course.attendanceSyncUrl ? `<button type="button" class="btn btn-soft btn-sm" id="btnAttSyncSheet" title="Tải dữ liệu checkbox mới nhất từ Google Sheet">${ICONS.check} Đồng bộ Sheet</button>` : ''}
+  `;
+
+  const teacherControlsHtml = isTeacher
+    ? `
+      <div class="flex items-center gap-2 flex-wrap">
+        ${!isSummary && currentSession ? (
+          winStatus.inWindow
+            ? `<button type="button" class="btn btn-danger btn-sm" id="btnAttToggleWindow">${ICONS.clock} Đóng / Đặt lại 20p (Buổi ${currentSession.index})</button>`
+            : `<button type="button" class="btn btn-gold btn-sm" id="btnAttToggleWindow">${ICONS.play} Bắt đầu điểm danh 20p (Buổi ${currentSession.index})</button>`
+        ) : ''}
+        ${!isSummary && currentSession ? `<button type="button" class="btn btn-zalo btn-sm" id="btnAttZaloReport">${ICONS.copy} Báo cáo Zalo</button>` : ''}
+        <button type="button" class="btn btn-primary btn-sm" id="btnAttExportExcel">${ICONS.download} Xuất Excel ĐHTM</button>
+        ${sheetButtonsHtml}
+        ${!store.isAdmin ? `<button type="button" class="btn btn-outline btn-sm" id="btnAttTeacherLogout">Thoát GV</button>` : ''}
+      </div>
+    `
+    : `
+      <div class="flex items-center gap-2 flex-wrap">
+        ${sheetButtonsHtml}
+        <button type="button" class="btn btn-soft btn-sm" id="btnAttTeacherLogin">${ICONS.lock} Đăng nhập Giáo viên</button>
+      </div>
+    `;
+
+  // Session Tabs
+  const sessionTabsHtml =
+    sessions
+      .map((ses) => {
+        const sData = store.ensureClassSession(course.id, ses.index);
+        const marked = sortedStudents.filter((st) => Boolean(sData.records?.[st.mhv]?.status)).length;
+        const isOpen = Number(sData.openUntil || 0) > Date.now();
+        const badgeCls = marked === total && total > 0 ? 'done' : marked > 0 ? 'partial' : '';
+        return `
+          <button type="button" class="att-session-tab ${attState.tab === ses.index ? 'active' : ''}" data-att-tab="${ses.index}">
+            ${isOpen ? '<span class="att-live-pulse"></span>' : ''}
+            <div style="text-align:left;line-height:1.25;">
+              <div>Buổi ${ses.index}</div>
+              <div class="att-session-tab-sub">${escapeHtml(ses.shortLabel)}</div>
+            </div>
+            <span class="att-tab-count ${badgeCls}">${marked}/${total}</span>
+          </button>
+        `;
+      })
+      .join('') +
+    `
+      <button type="button" class="att-session-tab ${isSummary ? 'active' : ''}" data-att-tab="SUMMARY">
+        ${ICONS.list}
+        <span>Tổng hợp ${sessions.length} buổi</span>
+      </button>
+    `;
+
+  // Online compare badge (for Teacher)
+  let compareBadgeHtml = `Đã tích đi học (Có mặt + Muộn): <strong>${attended}</strong> người`;
+  const onlineVal = currentSessData?.onlineCount;
+  if (onlineVal !== undefined && onlineVal !== '' && !isNaN(Number(onlineVal))) {
+    const diff = attended - Number(onlineVal);
+    if (diff === 0) {
+      compareBadgeHtml = `<span class="badge badge-success">✓ Khớp 100% (${attended}/${onlineVal})</span>`;
+    } else if (diff > 0) {
+      compareBadgeHtml = `<span class="badge badge-danger">⚠️ Dư ${diff} người (Tích: ${attended} | Lớp: ${onlineVal})</span>`;
+    } else {
+      compareBadgeHtml = `<span class="badge badge-gold">Thiếu ${Math.abs(diff)} người (Tích: ${attended} | Lớp: ${onlineVal})</span>`;
+    }
+  }
+
+  // Banner class & inline action button
+  let bannerClass = 'is-closed';
+  let bannerActionHtml = '';
+  if (winStatus) {
+    if (winStatus.state === 'TEACHER_OPEN') {
+      bannerClass = 'is-open';
+      bannerActionHtml = `<button type="button" class="btn btn-danger btn-xs" id="btnAttStopInline">Đóng ngay</button>`;
+    } else if (winStatus.state === 'TEACHER_IDLE') {
+      bannerClass = 'is-teacher-idle';
+      bannerActionHtml = `<button type="button" class="btn btn-primary btn-xs" id="btnAttStartInline">${ICONS.play} Bắt đầu 20 phút</button>`;
+    } else if (winStatus.state === 'STUDENT_OPEN') {
+      bannerClass = 'is-open';
+    }
+  }
+
+  const now = new Date();
+  const nowClockStr = `${now.toLocaleTimeString('vi-VN', { hour12: false })} • ${now.toLocaleDateString('vi-VN')}`;
+
+  container.innerHTML = `
+    <div class="att-course-bar">
+      <div class="att-course-pills">${coursePillsHtml}</div>
+      ${teacherControlsHtml}
+    </div>
+
+    <div class="att-session-tabs">${sessionTabsHtml}</div>
+
+    ${!isSummary && currentSession ? `
+      <div class="att-header-grid">
+        <div class="att-session-card">
+          <div class="flex justify-between items-center flex-wrap gap-2">
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="badge badge-navy">Buổi ${currentSession.index}</span>
+              <span class="badge badge-info">${escapeHtml(currentSession.timeSlot)}</span>
+              <span class="badge badge-neutral">${escapeHtml(currentSession.room)}</span>
+            </div>
+            <span class="att-clock-pill" id="attLiveClock">${nowClockStr}</span>
+          </div>
+
+          <div style="font-size:0.9rem;font-weight:700;color:var(--navy-900);line-height:1.4;">
+            ${escapeHtml(currentSession.topic)}
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center" style="font-size:0.78rem;font-weight:700;margin-bottom:4px;">
+              <span class="text-muted">Tiến độ điểm danh buổi học</span>
+              <span style="color:var(--success-600);">${attended}/${total} học viên (${pct}%)</span>
+            </div>
+            <div class="att-progress-track">
+              <div class="att-progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+
+          ${isTeacher ? `
+            <div class="att-compare-row">
+              <label class="flex items-center gap-2" style="font-weight:600;color:var(--text-secondary);">
+                <span>Sĩ số thực tế trên lớp/Online:</span>
+                <input type="number" min="0" max="150" id="attOnlineCountInput" class="input" value="${escapeHtml(onlineVal ?? '')}" placeholder="Số..." style="width:76px;min-height:32px;padding:4px 8px;text-align:center;font-weight:700;" />
+              </label>
+              <div>${compareBadgeHtml}</div>
+            </div>
+          ` : ''}
+
+          <div class="att-lock-banner ${bannerClass}">
+            <span class="flex items-center gap-2">
+              ${winStatus.inWindow ? '<span class="att-live-pulse"></span>' : ''}
+              <span id="attLockBannerText">${escapeHtml(winStatus.message)}</span>
+            </span>
+            ${bannerActionHtml}
+          </div>
+        </div>
+
+        <div class="att-stats-grid">
+          <button type="button" class="att-stat-card ${attState.statusFilter === 'ALL' ? 'is-selected' : ''}" data-att-stat="ALL">
+            <span class="att-stat-label"><span>Tổng sĩ số</span></span>
+            <span class="att-stat-value">${total}</span>
+          </button>
+          <button type="button" class="att-stat-card tone-p ${attState.statusFilter === 'P' ? 'is-selected' : ''}" data-att-stat="P">
+            <span class="att-stat-label"><span>Có mặt</span></span>
+            <span class="att-stat-value">${countP}</span>
+          </button>
+          <button type="button" class="att-stat-card tone-l ${attState.statusFilter === 'L' ? 'is-selected' : ''}" data-att-stat="L">
+            <span class="att-stat-label"><span>Đi muộn</span></span>
+            <span class="att-stat-value">${countL}</span>
+          </button>
+          <button type="button" class="att-stat-card tone-e ${attState.statusFilter === 'E' ? 'is-selected' : ''}" data-att-stat="E">
+            <span class="att-stat-label"><span>Có phép</span></span>
+            <span class="att-stat-value">${countE}</span>
+          </button>
+          <button type="button" class="att-stat-card tone-a ${attState.statusFilter === 'A' ? 'is-selected' : ''}" data-att-stat="A">
+            <span class="att-stat-label"><span>K.Phép</span></span>
+            <span class="att-stat-value">${countA}</span>
+          </button>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="att-toolbar">
+      <div class="flex items-center gap-2 flex-wrap" style="flex:1;min-width:240px;">
+        <div style="position:relative;flex:1;min-width:210px;">
+          <input type="text" class="input" id="attSearchInput" value="${escapeHtml(attState.search)}" placeholder="Tìm nhanh theo Tên, STT hoặc Mã HV (VD: Minh, 26BM0110074)..." />
+        </div>
+        ${!isSummary ? `
+          <select class="select" id="attStatusFilterSel" style="width:auto;min-width:170px;">
+            <option value="ALL" ${attState.statusFilter === 'ALL' ? 'selected' : ''}>Tất cả trạng thái</option>
+            <option value="UNMARKED" ${attState.statusFilter === 'UNMARKED' ? 'selected' : ''}>⏳ Chưa điểm danh</option>
+            <option value="P" ${attState.statusFilter === 'P' ? 'selected' : ''}>✓ Đã có mặt</option>
+            <option value="L" ${attState.statusFilter === 'L' ? 'selected' : ''}>🕒 Đi muộn</option>
+            <option value="E" ${attState.statusFilter === 'E' ? 'selected' : ''}>📩 Vắng có phép</option>
+            <option value="A" ${attState.statusFilter === 'A' ? 'selected' : ''}>✕ Vắng không phép</option>
+          </select>
+        ` : ''}
+      </div>
+
+      ${!isSummary && isTeacher ? `
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" class="btn btn-outline btn-xs" id="btnAttMarkAllP" style="color:var(--success-600);border-color:#6ee7b7;">${ICONS.check} Có mặt tất cả</button>
+          <button type="button" class="btn btn-ghost btn-xs" id="btnAttResetSession">Đặt lại buổi này</button>
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="att-tip-bar">
+      <strong>Quy định điểm danh môn ${escapeHtml(course.name)} (${escapeHtml(course.classCode || course.code)}):</strong>
+      Giờ học Tối <strong>18:00–20:30</strong> &amp; Sáng <strong>08:00–10:30</strong>. Cổng tự điểm danh mở <strong>20 phút</strong> khi Giáo viên bấm kích hoạt (mỗi thiết bị chỉ điểm danh 01 người).
+      ${dupSet.size ? `Lưu ý các học viên trùng họ tên (<em>Trần Quang Minh</em>) kiểm tra đúng <strong>STT, Mã HV &amp; Ngày sinh</strong> trước khi xác nhận.` : ''}
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        ${isSummary
+          ? renderAttSummaryTable(course, sessions, filteredStudents)
+          : renderAttSessionTable(course, currentSession, currentSessData, filteredStudents, isTeacher, winStatus)
+        }
+      </div>
+    </div>
+  `;
+
+  bindAttendanceHandlers(container, course, sessions, currentSession, sortedStudents, filteredStudents, isTeacher);
+}
+
+function renderAttSessionTable(course, session, sessData, students, isTeacher, winStatus) {
+  const isLocked = !winStatus?.canMark;
+  const lockKey = `TMU_N1_ATT_LOCK_${course.id}_B${session.index}`;
+  const myCheckedMhv = localStorage.getItem(lockKey) || sessionStorage.getItem(lockKey) || '';
+
+  if (!isTeacher) {
+    return `
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width:56px;text-align:center;">STT</th>
+            <th>Họ và tên • Mã HV • Ngày sinh</th>
+            <th style="width:160px;text-align:right;">Điểm danh Buổi ${session.index}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${students.length === 0
+            ? `<tr><td colspan="3" style="text-align:center;padding:28px;color:var(--text-muted);">Không tìm thấy học viên phù hợp.</td></tr>`
+            : students
+                .map((st) => {
+                  const rec = sessData.records?.[st.mhv] || { status: '', note: '' };
+                  const status = rec.status || '';
+                  const isMe = myCheckedMhv && myCheckedMhv === st.mhv;
+                  let cellHtml = '';
+                  if (status === 'P') {
+                    cellHtml = `<span class="badge badge-success">✓ Đã có mặt</span>`;
+                  } else if (status === 'L') {
+                    cellHtml = `<span class="badge badge-gold">⏱ Đi muộn</span>`;
+                  } else if (status === 'E') {
+                    cellHtml = `<span class="badge badge-info">✉ Có phép</span>`;
+                  } else if (status === 'A') {
+                    cellHtml = `<span class="badge badge-danger">✕ Vắng K.Phép</span>`;
+                  } else if (!isLocked) {
+                    cellHtml = `<button type="button" class="btn btn-primary btn-xs" data-att-self="${escapeHtml(st.mhv)}">👋 Điểm danh</button>`;
+                  } else {
+                    cellHtml = `<span class="badge badge-neutral">Chưa điểm danh</span>`;
+                  }
+
+                  return `
+                    <tr style="${isMe ? 'background:#ecfdf5;' : ''}">
+                      <td style="text-align:center;"><span class="att-stt-badge ${status === 'P' ? 'is-present' : ''}">${st.attStt}</span></td>
+                      <td>
+                        <div style="font-weight:700;color:var(--navy-900);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                          <span>${escapeHtml(st.hoTen)}</span>
+                          ${isMe ? `<span class="badge badge-success" style="font-size:0.65rem;">Bạn</span>` : ''}
+                        </div>
+                        <div style="font-size:0.76rem;color:var(--text-muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:2px;">
+                          <span style="font-family:monospace;color:var(--navy-700);font-weight:600;">${escapeHtml(st.mhv)}</span>
+                          <span>🎂 ${escapeHtml(formatDateVN(st.ngaySinh))}</span>
+                          ${rec.note ? `<span style="color:var(--warning-600);">• ${escapeHtml(rec.note)}</span>` : ''}
+                        </div>
+                      </td>
+                      <td style="text-align:right;white-space:nowrap;">${cellHtml}</td>
+                    </tr>
+                  `;
+                })
+                .join('')
+          }
+        </tbody>
+      </table>
+    `;
+  }
+
+  return `
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:52px;text-align:center;">STT</th>
+          <th style="min-width:190px;">Họ và tên • Mã HV</th>
+          <th style="width:105px;">Ngày sinh</th>
+          <th style="text-align:center;min-width:300px;">Điểm danh Buổi ${session.index}</th>
+          <th style="min-width:170px;">Ghi chú Buổi ${session.index}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${students.length === 0
+          ? `<tr><td colspan="5" style="text-align:center;padding:28px;color:var(--text-muted);">Không tìm thấy học viên phù hợp.</td></tr>`
+          : students
+              .map((st) => {
+                const rec = sessData.records?.[st.mhv] || { status: '', note: '' };
+                const status = rec.status || '';
+                return `
+                  <tr style="${status === 'A' ? 'background:#fef2f2;' : ''}">
+                    <td style="text-align:center;font-family:monospace;font-weight:700;color:var(--text-muted);">${st.attStt}</td>
+                    <td>
+                      <div style="font-weight:700;color:var(--navy-900);">${escapeHtml(st.hoTen)}</div>
+                      <div style="font-size:0.74rem;font-family:monospace;color:var(--text-muted);">${escapeHtml(st.mhv)}</div>
+                    </td>
+                    <td style="font-family:monospace;font-size:0.8rem;">${escapeHtml(formatDateVN(st.ngaySinh))}</td>
+                    <td style="text-align:center;">
+                      <div class="att-status-group">
+                        <button type="button" class="att-status-btn ${status === 'P' ? 'active-P' : ''}" data-att-mark="${escapeHtml(st.mhv)}|P">${status === 'P' ? '✓ Có mặt' : 'Có mặt'}</button>
+                        <button type="button" class="att-status-btn ${status === 'L' ? 'active-L' : ''}" data-att-mark="${escapeHtml(st.mhv)}|L">Đi muộn</button>
+                        <button type="button" class="att-status-btn ${status === 'E' ? 'active-E' : ''}" data-att-mark="${escapeHtml(st.mhv)}|E">Có phép</button>
+                        <button type="button" class="att-status-btn ${status === 'A' ? 'active-A' : ''}" data-att-mark="${escapeHtml(st.mhv)}|A">K.Phép</button>
+                      </div>
+                      ${rec.auditInfo && status ? `<div style="font-size:0.68rem;color:var(--text-muted);margin-top:3px;font-family:monospace;">🕒 ${escapeHtml(rec.auditInfo)}</div>` : ''}
+                    </td>
+                    <td>
+                      <input type="text" class="input" data-att-note="${escapeHtml(st.mhv)}" value="${escapeHtml(rec.note || '')}" placeholder="Ghi chú buổi ${session.index}..." style="min-height:32px;padding:4px 8px;font-size:0.8rem;" />
+                    </td>
+                  </tr>
+                `;
+              })
+              .join('')
+        }
+      </tbody>
+    </table>
+  `;
+}
+
+function renderAttSummaryTable(course, sessions, students) {
+  const badgeText = { P: '✓', L: 'M', E: 'P', A: '✕' };
+  const totalSessions = sessions.length;
+
+  return `
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:48px;text-align:center;">STT</th>
+          <th style="min-width:180px;">Họ và tên • Mã HV</th>
+          ${sessions.map((s) => `<th style="text-align:center;min-width:74px;"><div>B${s.index}</div><div style="font-size:0.66rem;font-weight:500;color:var(--text-muted);">${escapeHtml(s.shortLabel.replace(/^(Sáng|Chiều|Tối)\s*/, ''))}</div></th>`).join('')}
+          <th style="text-align:center;color:var(--success-600);">Có mặt</th>
+          <th style="text-align:center;color:var(--warning-600);">Muộn</th>
+          <th style="text-align:center;color:var(--info-600);">Có phép</th>
+          <th style="text-align:center;color:var(--danger-600);">K.Phép</th>
+          <th style="text-align:center;">Tổng buổi</th>
+          <th style="text-align:center;">Điểm CC</th>
+          <th style="text-align:center;">ĐK Dự thi</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${students
+          .map((st) => {
+            let p = 0;
+            let l = 0;
+            let e = 0;
+            let a = 0;
+            const cells = sessions
+              .map((ses) => {
+                const sessData = store.ensureClassSession(course.id, ses.index);
+                const rec = sessData.records?.[st.mhv] || { status: '', note: '' };
+                const s = rec.status || '';
+                if (s === 'P') p++;
+                else if (s === 'L') l++;
+                else if (s === 'E') e++;
+                else if (s === 'A') a++;
+                const cls = s ? `mark-${s}` : 'mark-none';
+                const sym = badgeText[s] || '-';
+                return `<td style="text-align:center;"><span class="att-summary-cell ${cls}" data-att-jump="${ses.index}" title="Buổi ${ses.index}${rec.note ? ': ' + escapeHtml(rec.note) : ''}">${sym}</span></td>`;
+              })
+              .join('');
+
+            const attended = p + l;
+            const rate = totalSessions > 0 ? Math.round((attended / totalSessions) * 100) : 0;
+            const ccScore = Math.max(0, +(10 - (a * 2 + e * 1 + l * 0.5)).toFixed(1));
+            const isWarn = a + e >= 2;
+            const rateBadge = rate >= 80 ? 'badge-success' : rate >= 65 ? 'badge-gold' : 'badge-danger';
+
+            return `
+              <tr style="${isWarn ? 'background:#fef2f2;' : ''}">
+                <td style="text-align:center;font-family:monospace;font-weight:700;color:var(--text-muted);">${st.attStt}</td>
+                <td>
+                  <div style="font-weight:700;color:var(--navy-900);">${escapeHtml(st.hoTen)}</div>
+                  <div style="font-size:0.72rem;font-family:monospace;color:var(--text-muted);">${escapeHtml(st.mhv)}</div>
+                </td>
+                ${cells}
+                <td style="text-align:center;font-weight:800;color:var(--success-600);">${p}</td>
+                <td style="text-align:center;font-weight:800;color:var(--warning-600);">${l}</td>
+                <td style="text-align:center;font-weight:800;color:var(--info-600);">${e}</td>
+                <td style="text-align:center;font-weight:800;color:var(--danger-600);">${a}</td>
+                <td style="text-align:center;"><span class="badge ${rateBadge}">${attended}/${totalSessions} (${rate}%)</span></td>
+                <td style="text-align:center;font-weight:800;color:var(--navy-900);">${ccScore}</td>
+                <td style="text-align:center;">${isWarn ? '<span class="badge badge-danger">⚠️ Nguy cơ cấm thi</span>' : '<span class="badge badge-success">Đủ ĐK</span>'}</td>
+              </tr>
+            `;
+          })
+          .join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+function bindAttendanceHandlers(container, course, sessions, currentSession, sortedStudents, filteredStudents, isTeacher) {
+  // Course switch
+  container.querySelectorAll('[data-att-course]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextId = btn.dataset.attCourse;
+      if (nextId !== attState.courseId) {
+        attState.courseId = nextId;
+        const nextCourse = (store.data.courses || []).find((c) => c.id === nextId);
+        attState.tab = attPickDefaultSessionIndex(attBuildCourseSessions(nextCourse));
+        attState.statusFilter = 'ALL';
+        renderAttendance(container);
+      }
+    });
+  });
+
+  // Session tabs
+  container.querySelectorAll('[data-att-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.attTab;
+      attState.tab = val === 'SUMMARY' ? 'SUMMARY' : parseInt(val, 10);
+      attState.statusFilter = 'ALL';
+      renderAttendance(container);
+    });
+  });
+
+  // Jump from summary cell
+  container.querySelectorAll('[data-att-jump]').forEach((el) => {
+    el.addEventListener('click', () => {
+      attState.tab = parseInt(el.dataset.attJump, 10);
+      renderAttendance(container);
+    });
+  });
+
+  // Stat cards filter
+  container.querySelectorAll('[data-att-stat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      attState.statusFilter = btn.dataset.attStat;
+      renderAttendance(container);
+    });
+  });
+
+  // Status dropdown filter
+  container.querySelector('#attStatusFilterSel')?.addEventListener('change', (e) => {
+    attState.statusFilter = e.target.value;
+    renderAttendance(container);
+  });
+
+  // Search input
+  container.querySelector('#attSearchInput')?.addEventListener('input', (e) => {
+    attState.search = e.target.value;
+    renderAttendance(container);
+    const next = container.querySelector('#attSearchInput');
+    if (next) {
+      next.focus();
+      next.setSelectionRange(next.value.length, next.value.length);
+    }
+  });
+
+  // Teacher login / logout
+  container.querySelector('#btnAttTeacherLogin')?.addEventListener('click', () => {
+    attOpenTeacherLoginModal(container);
+  });
+
+  container.querySelector('#btnAttTeacherLogout')?.addEventListener('click', () => {
+    attState.teacherAuth = false;
+    attState.teacherPin = '';
+    sessionStorage.removeItem(ATT_SESSION_TEACHER_KEY);
+    sessionStorage.removeItem(ATT_SESSION_TEACHER_PIN_KEY);
+    showToast('Đã chuyển về chế độ Học viên.', 'info');
+    renderAttendance(container);
+  });
+
+  // Sync live checkboxes from Google Sheet
+  container.querySelector('#btnAttSyncSheet')?.addEventListener('click', async () => {
+    showToast('Đang đồng bộ checkbox từ Google Sheet...', 'info');
+    const res = await store.syncCourseSheetAttendance(course.id);
+    if (res && res.ok) {
+      showToast('Đã đồng bộ đầy đủ 8 buổi từ Google Sheet 1NCKH32B1!', 'success');
+      renderAttendance(container);
+    } else {
+      showToast('Không thể kết nối Google Sheet. Vui lòng thử lại sau!', 'error');
+    }
+  });
+
+  // Toggle 20-minute window
+  const handleToggleWindow = () => {
+    if (!currentSession) return;
+    const win = attGetWindowStatus(course.id, currentSession.index);
+    if (win.inWindow) {
+      if (confirm(`Đang mở điểm danh Buổi ${currentSession.index}.\n- Nhấn OK để ĐÓNG điểm danh ngay.\n- Nhấn Hủy để đặt lại đủ 20 phút mới.`)) {
+        attStopWindow(course, currentSession.index, container);
+      } else {
+        attStart20MinWindow(course, currentSession.index, container);
+      }
+    } else {
+      attStart20MinWindow(course, currentSession.index, container);
+    }
+  };
+  container.querySelector('#btnAttToggleWindow')?.addEventListener('click', handleToggleWindow);
+  container.querySelector('#btnAttStartInline')?.addEventListener('click', () => {
+    if (currentSession) attStart20MinWindow(course, currentSession.index, container);
+  });
+  container.querySelector('#btnAttStopInline')?.addEventListener('click', () => {
+    if (currentSession) attStopWindow(course, currentSession.index, container);
+  });
+
+  // Online headcount compare
+  container.querySelector('#attOnlineCountInput')?.addEventListener('change', (e) => {
+    if (!isTeacher || !currentSession) return;
+    const val = e.target.value.trim();
+    const sess = store.saveClassSessionMeta(
+      course.id,
+      currentSession.index,
+      { onlineCount: val === '' ? '' : parseInt(val, 10), updatedAt: Date.now() },
+      true,
+      attGetActiveTeacherPin()
+    );
+    attPublishMetaMqtt(course.id, currentSession.index, sess);
+    renderAttendance(container);
+  });
+
+  // Zalo report & Excel export
+  container.querySelector('#btnAttZaloReport')?.addEventListener('click', () => {
+    if (currentSession) attOpenZaloReportModal(course, currentSession, sortedStudents);
+  });
+  container.querySelector('#btnAttExportExcel')?.addEventListener('click', () => {
+    attExportExcelTMU(course, sessions, sortedStudents);
+  });
+
+  // Student self check-in
+  container.querySelectorAll('[data-att-self]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!currentSession) return;
+      const win = attGetWindowStatus(course.id, currentSession.index);
+      if (!win.canMark) {
+        showToast(`Chưa mở hoặc đã hết 20 phút điểm danh Buổi ${currentSession.index}!`, 'error');
+        return;
+      }
+      const mhv = btn.dataset.attSelf;
+      const stu = sortedStudents.find((s) => s.mhv === mhv);
+      if (!stu) return;
+
+      const lockKey = `TMU_N1_ATT_LOCK_${course.id}_B${currentSession.index}`;
+      const cookieMatch = document.cookie.match(new RegExp('(?:^|; )' + lockKey + '=([^;]*)'));
+      const lockedMhv =
+        localStorage.getItem(lockKey) ||
+        sessionStorage.getItem(lockKey) ||
+        (cookieMatch ? decodeURIComponent(cookieMatch[1]) : '');
+      if (lockedMhv && lockedMhv !== mhv) {
+        const prevStu = sortedStudents.find((s) => s.mhv === lockedMhv);
+        showToast(
+          `Thiết bị này đã điểm danh cho ${prevStu ? prevStu.hoTen : lockedMhv} ở Buổi ${currentSession.index} (mỗi máy chỉ điểm danh 01 người).`,
+          'error'
+        );
+        return;
+      }
+
+      attOpenStudentConfirmModal(course, currentSession, stu, container);
+    });
+  });
+
+  // Teacher manual status marking
+  container.querySelectorAll('[data-att-mark]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!isTeacher || !currentSession) return;
+      const [mhv, targetStatus] = btn.dataset.attMark.split('|');
+      const sessData = store.ensureClassSession(course.id, currentSession.index);
+      const curStatus = sessData.records?.[mhv]?.status || '';
+      const nextStatus = curStatus === targetStatus ? '' : targetStatus;
+      const rec = await store.saveClassAttendanceRecord(
+        course.id,
+        currentSession.index,
+        mhv,
+        {
+          status: nextStatus,
+          updatedAt: Date.now(),
+          byTeacher: true,
+          auditInfo: `${new Date().toLocaleTimeString('vi-VN', { hour12: false })} • ${store.isAdmin ? 'Ban Cán Sự' : 'Giáo viên'}`
+        },
+        true,
+        attGetActiveTeacherPin()
+      );
+      attPublishRecordMqtt(course.id, currentSession.index, mhv, rec, true);
+      renderAttendance(container);
+    });
+  });
+
+  // Teacher note editing
+  container.querySelectorAll('[data-att-note]').forEach((inp) => {
+    inp.addEventListener('change', async (e) => {
+      if (!isTeacher || !currentSession) return;
+      const mhv = inp.dataset.attNote;
+      const rec = await store.saveClassAttendanceRecord(
+        course.id,
+        currentSession.index,
+        mhv,
+        {
+          note: e.target.value.trim(),
+          updatedAt: Date.now(),
+          byTeacher: true
+        },
+        true,
+        attGetActiveTeacherPin()
+      );
+      attPublishRecordMqtt(course.id, currentSession.index, mhv, rec, true);
+    });
+  });
+
+  // Bulk mark all Present / Reset session
+  container.querySelector('#btnAttMarkAllP')?.addEventListener('click', async () => {
+    if (!isTeacher || !currentSession) return;
+    if (!confirm(`Đánh dấu CÓ MẶT cho ${filteredStudents.length} học viên đang hiển thị ở Buổi ${currentSession.index}?`)) return;
+    const nowTs = Date.now();
+    const who = store.isAdmin ? 'Ban Cán Sự' : 'Giáo viên';
+    const bulkItems = [];
+    filteredStudents.forEach((st) => {
+      const sessData = store.ensureClassSession(course.id, currentSession.index);
+      const rec = {
+        status: 'P',
+        note: sessData.records?.[st.mhv]?.note || '',
+        updatedAt: nowTs,
+        byTeacher: true,
+        auditInfo: `${new Date().toLocaleTimeString('vi-VN', { hour12: false })} • ${who}`
+      };
+      sessData.records[st.mhv] = rec;
+      bulkItems.push({ mhv: st.mhv, status: 'P', auditInfo: rec.auditInfo });
+      attPublishRecordMqtt(course.id, currentSession.index, st.mhv, rec, true);
+    });
+    store.saveClassBulkToSheet(course.id, currentSession.index, bulkItems, attGetActiveTeacherPin());
+    if (store.isAdmin) store.saveData();
+    else {
+      try { localStorage.setItem('tmu_n1_32b_portal_data_live', JSON.stringify(store.data)); } catch (_) {}
+    }
+    showToast(`Đã đánh dấu Có mặt cho ${filteredStudents.length} học viên & đồng bộ Google Sheet!`, 'success');
+    renderAttendance(container);
+  });
+
+  container.querySelector('#btnAttResetSession')?.addEventListener('click', () => {
+    if (!isTeacher || !currentSession) return;
+    if (!confirm(`Đặt lại (xóa trạng thái điểm danh) của ${filteredStudents.length} học viên đang hiển thị ở Buổi ${currentSession.index}?`)) return;
+    const nowTs = Date.now();
+    const bulkItems = [];
+    filteredStudents.forEach((st) => {
+      const sessData = store.ensureClassSession(course.id, currentSession.index);
+      const rec = { status: '', note: '', updatedAt: nowTs, byTeacher: true, auditInfo: '' };
+      sessData.records[st.mhv] = rec;
+      bulkItems.push({ mhv: st.mhv, status: '', auditInfo: '' });
+      attPublishRecordMqtt(course.id, currentSession.index, st.mhv, rec, true);
+      if (store.syncUrl) {
+        store._cloudPost({
+          action: 'vote',
+          eventId: `att::${course.id}::${currentSession.index}`,
+          mhv: st.mhv,
+          status: ''
+        }).catch(() => {});
+      }
+    });
+    store.saveClassBulkToSheet(course.id, currentSession.index, bulkItems, attGetActiveTeacherPin());
+    if (store.isAdmin) store.saveData();
+    else {
+      try { localStorage.setItem('tmu_n1_32b_portal_data_live', JSON.stringify(store.data)); } catch (_) {}
+    }
+    showToast(`Đã đặt lại trạng thái Buổi ${currentSession.index} & đồng bộ Google Sheet.`, 'info');
+    renderAttendance(container);
+  });
+}
+
+
 // === js/views/dashboard.js ===
+
 
 
 
 
 const DASH_WEEKDAYS = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
 const DASH_SHIFT_INFO = {
-  1: { label: 'Ca 1', time: '07:30 – 11:30', startMin: 7 * 60 + 30, endMin: 11 * 60 + 30 },
+  1: { label: 'Ca 1', time: '08:00 – 10:30', startMin: 8 * 60, endMin: 10 * 60 + 30 },
   2: { label: 'Ca 2', time: '13:30 – 17:30', startMin: 13 * 60 + 30, endMin: 17 * 60 + 30 },
   3: { label: 'Ca 3', time: '18:00 – 20:30', startMin: 18 * 60, endMin: 20 * 60 + 30 }
 };
@@ -5584,11 +7920,12 @@ function getSessionLiveBadge(item, isToday) {
 function collectDashboardSchedule(courses) {
   const list = [];
   (courses || []).forEach((c) => {
-    (c.sessions || []).forEach((s) => {
+    (c.sessions || []).forEach((s, sIdx) => {
       if (!s.date) return;
       const sh = Number(s.shift) || 3;
       list.push({
         kind: 'class',
+        sessionIndex: sIdx + 1,
         date: s.date,
         shift: sh,
         shiftLabel: DASH_SHIFT_INFO[sh]?.label || `Ca ${sh}`,
@@ -5759,6 +8096,11 @@ function renderReminderSessionItem(item, isToday) {
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
+        ${!isExam ? `
+          <button type="button" class="btn btn-primary btn-xs" data-nav="attendance" data-att-course="${escapeHtml(c.id)}" data-att-session="${item.sessionIndex || 1}">
+            ${ICONS.clipboardCheck} Điểm danh Buổi ${item.sessionIndex || 1}
+          </button>
+        ` : ''}
         ${item.isOnline && c.teamsUrl ? `
           <a class="btn btn-teams btn-xs" href="${escapeHtml(normalizeUrl(c.teamsUrl))}" target="_blank" rel="noopener">
             ${ICONS.external} Vào lớp MS Teams
@@ -5844,6 +8186,7 @@ function renderDashboard(container, navigate) {
 
   const otherAnnouncementsCount = (data.announcements || []).length - pinnedAnnouncements.length;
   const docCount = (data.documents || []).length;
+  const openAttWindows = getActiveOpenAttendanceWindows();
 
   container.innerHTML = `
     <section class="hero-banner">
@@ -5853,7 +8196,10 @@ function renderDashboard(container, navigate) {
         Niên khóa ${escapeHtml(data.meta.cohort || '2026–2028')} • Lớp hành chính: 32BQLKT.N1
       </p>
       <div class="hero-actions">
-        <button type="button" class="btn btn-gold btn-sm" data-nav="academics">
+        <button type="button" class="btn btn-gold btn-sm" data-nav="attendance">
+          ${ICONS.clipboardCheck} Điểm danh buổi học
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" data-nav="academics">
           ${ICONS.calendar} Thời khóa biểu & Tài liệu
         </button>
         <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" data-nav="directory">
@@ -5861,6 +8207,21 @@ function renderDashboard(container, navigate) {
         </button>
       </div>
     </section>
+
+    ${openAttWindows.length > 0 ? `
+      <section class="att-dashboard-live-banner" aria-label="Cổng điểm danh đang mở">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="att-live-pulse"></span>
+          <strong style="color:var(--success-600);font-size:0.94rem;">
+            🔔 CỔNG ĐIỂM DANH ĐANG MỞ: ${escapeHtml(openAttWindows[0].course.name)} — Buổi ${openAttWindows[0].session.index}
+          </strong>
+          <span class="badge badge-success">Còn ${Math.floor(openAttWindows[0].remainSec / 60)}p ${String(openAttWindows[0].remainSec % 60).padStart(2, '0')}s</span>
+        </div>
+        <button type="button" class="btn btn-success btn-sm" data-nav="attendance" data-att-course="${escapeHtml(openAttWindows[0].course.id)}" data-att-session="${openAttWindows[0].session.index}">
+          ${ICONS.clipboardCheck} Điểm danh ngay &rarr;
+        </button>
+      </section>
+    ` : ''}
 
     <!-- Smart Class-Day Reminder (Today / Tomorrow / Next Session) -->
     ${renderClassReminderCard(data.courses || [])}
@@ -5980,6 +8341,9 @@ function renderDashboard(container, navigate) {
         setAcademicsTab(el.dataset.acadOpen);
       } else if (el.dataset.nav === 'academics') {
         setAcademicsTab('courses');
+      }
+      if (el.dataset.nav === 'attendance' && el.dataset.attCourse) {
+        setAttendanceTarget(el.dataset.attCourse, el.dataset.attSession ? parseInt(el.dataset.attSession, 10) : null);
       }
       navigate(el.dataset.nav);
     });
@@ -7492,6 +9856,7 @@ function openEventForm(existing, onSaved) {
 
 
 
+
 const ROUTES = [
   {
     id: 'dashboard',
@@ -7501,6 +9866,15 @@ const ROUTES = [
     subtitle: 'Trường Đại học Thương mại (TMU) • Học kỳ I (2026–2027)',
     icon: ICONS.dashboard,
     render: renderDashboard
+  },
+  {
+    id: 'attendance',
+    label: 'Điểm danh Lớp',
+    shortLabel: 'Điểm danh',
+    title: 'Điểm danh Học phần Trực tuyến',
+    subtitle: 'Mở cổng 20 phút khi Giáo viên kích hoạt • Đồng bộ Cloud & Xuất Excel ĐH Thương Mại',
+    icon: ICONS.clipboardCheck,
+    render: renderAttendance
   },
   {
     id: 'academics',
@@ -7859,6 +10233,14 @@ async function bootstrap() {
     currentRoute = getRouteFromHash();
     renderShell();
     renderCurrentView();
+    initAttendanceRealtime(() => {
+      const modalOpen = !document.getElementById('modalBackdrop')?.hidden;
+      const activeTag = document.activeElement?.tagName;
+      if (!modalOpen && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+        renderShell();
+        renderCurrentView();
+      }
+    });
   } catch (err) {
     document.getElementById('mainContent').innerHTML = `
       <div class="card card-padded" style="max-width:600px;margin:40px auto;border-color:#fecaca;background:var(--danger-50);">
@@ -7872,6 +10254,7 @@ async function bootstrap() {
 
 bootstrap();
 
-  </script>
+})();
+</script>
 </body>
 </html>

@@ -3,8 +3,8 @@
     "className": "Lớp N1 - Cao học QLKT 32B (TMU)",
     "subtitle": "Trường Đại học Thương mại • Khóa 32B • Chuyên ngành Quản lý Kinh tế",
     "adminPin": "322026",
-    "lastUpdated": "2026-12-03",
-    "dataVersion": "2026-12-03-v8",
+    "lastUpdated": "2026-12-05",
+    "dataVersion": "2026-12-05-v9",
     "syncUrl": "https://script.google.com/macros/s/AKfycbz1BICSpP8PkNgkIwaBTxD7iuykwjVDVsZb76vZyGpzdwp2Aqr4pmrBUUPvoWzJ5iR5lw/exec"
   },
   "announcements": [
@@ -73,7 +73,7 @@
       "lecturerPhone": "0984675588",
       "lecturerEmail": "Uyenminh.pham@gmail.com",
       "teamsUrl": "https://teams.microsoft.com/l/team/19%3A7GQY_FWgeWw9IoXs_VVNHVFENg5ZzjO9IDfD4Jxg_6w1%40thread.tacv2/conversations?groupId=05e718d3-bff6-4013-b1ee-0b7604cac26f&tenantId=7327729a-d8b0-4a8d-ab19-7e175a6a6e30",
-      "schedule": "Thứ 5 Ca 3 (18:00 Online) & Thứ 7 Ca 1 (07:30 V702)",
+      "schedule": "Thứ 5 Ca 3 (18:00–20:30 Online) & Thứ 7 Ca 1 (08:00–10:30 V702)",
       "dateRange": "03/12/2026 - 26/12/2026",
       "sessions": [
         {
@@ -88,7 +88,7 @@
         {
           "date": "2026-12-05",
           "shift": 1,
-          "time": "07:30 - 11:30",
+          "time": "08:00 - 10:30",
           "periods": "4.5 tiết",
           "room": "Hội trường V702",
           "isOnline": false,
@@ -106,7 +106,7 @@
         {
           "date": "2026-12-12",
           "shift": 1,
-          "time": "07:30 - 11:30",
+          "time": "08:00 - 10:30",
           "periods": "4.5 tiết",
           "room": "Hội trường V702",
           "isOnline": false,
@@ -124,7 +124,7 @@
         {
           "date": "2026-12-19",
           "shift": 1,
-          "time": "07:30 - 11:30",
+          "time": "08:00 - 10:30",
           "periods": "2 LT + 2.5 TL",
           "room": "Hội trường V702",
           "isOnline": false,
@@ -142,7 +142,7 @@
         {
           "date": "2026-12-26",
           "shift": 1,
-          "time": "07:30 - 11:30",
+          "time": "08:00 - 10:30",
           "periods": "TL: 4.5 tiết",
           "room": "Hội trường V702",
           "isOnline": false,
@@ -153,6 +153,8 @@
       "deadline": "2026-12-19",
       "deadlineTitle": "Thảo luận (TL) từ 19/12 & 24–26/12/2026",
       "driveUrl": "https://drive.google.com/drive/folders/1HVQa-WuGJJZugHbDfKByYuNskaGOrnma",
+      "attendanceSheetUrl": "https://docs.google.com/spreadsheets/d/1OGevXBw_2NfMSQWjeTyCklbrLTg6ERjKjJaiysvVcCQ/edit?gid=0#gid=0",
+      "attendanceSyncUrl": "",
       "note": "Lớp HC: 32BQLKT.N1 • Lịch thi hết học phần 1 & 2 dự kiến: 10/01/2027."
     },
     {
@@ -401,5 +403,63 @@
       "order": 4
     }
   ],
-  "savedGroups": null
+  "savedGroups": null,
+  "classAttendance": {
+    "crs-nckh0218": {
+      "sessions": {
+        "1": {
+          "openUntil": 0,
+          "onlineCount": "",
+          "updatedAt": 1796342400000,
+          "records": {
+            "26BM0110001": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110002": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110005": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110009": { "status": "A", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110010": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110014": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110017": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110018": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110022": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110025": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110027": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110031": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110116": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110032": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110034": { "status": "A", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110036": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110037": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110038": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110042": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110049": { "status": "A", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110050": { "status": "A", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110051": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110054": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110055": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110056": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110057": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110058": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110061": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110120": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110068": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110069": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110070": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110071": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110074": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110075": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110077": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110080": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110094": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110124": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110097": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110098": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110100": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110106": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110108": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true },
+            "26BM0110110": { "status": "P", "note": "", "updatedAt": 1796342400000, "auditInfo": "Google Sheet Buổi 1", "byTeacher": true }
+          }
+        }
+      }
+    }
+  }
 }
