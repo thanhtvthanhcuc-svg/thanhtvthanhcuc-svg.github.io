@@ -2,9 +2,9 @@
   "meta": {
     "className": "Lớp N1 - Cao học QLKT 32B (TMU)",
     "subtitle": "Trường Đại học Thương mại • Khóa 32B • Chuyên ngành Quản lý Kinh tế",
-    "adminPin": "322026",
+    "adminPin": "2026",
     "lastUpdated": "2026-12-05",
-    "dataVersion": "2026-12-05-v10",
+    "dataVersion": "2026-12-05-v11",
     "syncUrl": "https://script.google.com/macros/s/AKfycbz1BICSpP8PkNgkIwaBTxD7iuykwjVDVsZb76vZyGpzdwp2Aqr4pmrBUUPvoWzJ5iR5lw/exec"
   },
   "announcements": [
@@ -15,7 +15,7 @@
       "date": "2026-12-03",
       "author": "Trần Văn Thành (Lớp trưởng)",
       "pinned": true,
-      "content": "Lớp 32BQLKT.N1 bắt đầu học từ Thứ 5 (03/12/2026) Ca 3 (18:00) trực tuyến qua MS Teams môn Phương pháp NCKH (TS. Phạm Thị Minh Uyên) và Thứ 6 (04/12) Ca 3 trực tuyến môn Thực hành tìm kiếm thông tin trên mạng Internet (PGS.TS. Nguyễn Trần Hưng). Thứ 7 học trực tiếp tại Hội trường V702 (Ca 1 từ 07:30, Ca 2 từ 13:30). Lịch thi dự kiến: 10/01/2027."
+      "content": "Lớp 32BQLKT.N1 bắt đầu học từ Thứ 5 (03/12/2026) Ca 3 (18:00–20:30) trực tuyến qua MS Teams môn Phương pháp NCKH (TS. Phạm Thị Minh Uyên) và Thứ 6 (04/12) Ca 3 trực tuyến môn Thực hành tìm kiếm thông tin trên mạng Internet (PGS.TS. Nguyễn Trần Hưng). Thứ 7 học trực tiếp tại Hội trường V702 (Ca 1 từ 08:00–10:30, Ca 2 từ 13:30). Lịch thi dự kiến: 10/01/2027."
     },
     {
       "id": "ann-2",

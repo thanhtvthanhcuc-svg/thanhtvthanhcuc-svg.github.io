@@ -495,79 +495,15 @@ svg {
 
   .sidebar-footer {
     margin-top: 16px;
-    padding-top: 14px;
+    padding-top: 12px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
   }
 
-  .sidebar-fund-pill {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .sidebar-fund-pill .pill-label {
-    font-size: 0.72rem;
+  .sidebar-meta-note {
+    font-size: 0.75rem;
     color: #94a3b8;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .sidebar-fund-pill .pill-value {
-    font-size: 1.05rem;
-    color: #34d399;
-    font-weight: 700;
-  }
-
-  .role-toggle-btn {
-    width: 100%;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-    border-radius: 12px;
-    padding: 11px 12px;
-    font-weight: 600;
-    font-size: 0.88rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all var(--transition);
-  }
-
-  .role-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  .role-toggle-btn.is-admin {
-    background: linear-gradient(135deg, #d97706, #b45309);
-    border-color: #fbbf24;
-  }
-
-  .sidebar-tools {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .sidebar-tools .btn-ghost {
-    color: #cbd5e1;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .sidebar-tools .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-  }
-
-  .sidebar-tools .text-danger {
-    color: #fca5a5 !important;
+    text-align: center;
+    padding: 4px 6px;
   }
 
   .main-wrapper {
@@ -580,7 +516,6 @@ svg {
   }
 
   .mobile-brand,
-  .mobile-role-btn,
   .bottom-nav {
     display: none;
   }
@@ -744,43 +679,54 @@ svg {
   color: #fff;
 }
 
-/* Role Badge in Topbar (Desktop only; mobile uses compact action button + Admin banner) */
-.role-status-badge {
+/* Unified Topbar Auth Button (responsive label) */
+.topbar-auth-desktop {
   display: none;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 600;
 }
 
-@media (min-width: 1024px) {
-  .role-status-badge {
-    display: inline-flex;
+.topbar-auth-mobile {
+  display: inline;
+}
+
+@media (min-width: 768px) {
+  .topbar-auth-desktop {
+    display: inline;
+  }
+
+  .topbar-auth-mobile {
+    display: none;
   }
 }
 
-.role-status-badge.member {
-  background: var(--navy-50);
-  color: var(--navy-900);
-  border: 1px solid var(--navy-100);
+/* Responsive table & column utilities */
+.show-sm-inline {
+  display: none;
 }
 
-.role-status-badge.admin {
-  background: var(--gold-100);
-  color: #92400e;
-  border: 1px solid #f59e0b;
+@media (max-width: 767px) {
+  .hide-sm {
+    display: none !important;
+  }
+
+  .show-sm-inline {
+    display: inline;
+  }
+
+  .select-inline {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
 }
 
-.role-status-badge svg {
-  width: 16px;
-  height: 16px;
+.evt-rsvp-table {
+  min-width: 0 !important;
 }
 
-.role-toggle-btn svg {
-  width: 17px;
-  height: 17px;
+@media (max-width: 639px) {
+  .evt-rsvp-table th,
+  .evt-rsvp-table td {
+    padding: 10px 8px;
+  }
 }
 
 .card-title svg {
@@ -2778,13 +2724,13 @@ svg {
 
 .att-stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
 }
 
 @media (min-width: 640px) {
   .att-stats-grid {
-    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
   }
 }
 
@@ -2792,13 +2738,23 @@ svg {
   background: var(--bg-surface);
   border: 1.5px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 12px 14px;
+  padding: 9px 6px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-items: center;
+  text-align: center;
   transition: all var(--transition);
-  text-align: left;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .att-stat-card {
+    padding: 12px 14px;
+    align-items: flex-start;
+    text-align: left;
+  }
 }
 
 .att-stat-card:hover {
@@ -2817,20 +2773,63 @@ svg {
 .att-stat-card.tone-a { background: #fef2f2; border-color: #fecaca; }
 
 .att-stat-label {
-  font-size: 0.76rem;
+  font-size: 0.65rem;
   font-weight: 700;
   color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
+  line-height: 1.2;
 }
 
 .att-stat-value {
-  font-size: 1.55rem;
+  font-size: 1.25rem;
   font-weight: 800;
   margin-top: 4px;
   color: var(--navy-900);
+}
+
+@media (min-width: 640px) {
+  .att-stat-label {
+    font-size: 0.76rem;
+  }
+
+  .att-stat-value {
+    font-size: 1.55rem;
+  }
+}
+
+/* Mobile-friendly attendance tables (no forced horizontal scroll on student phone view) */
+.att-student-table,
+.att-teacher-table {
+  min-width: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .att-course-pill {
+    flex: 1 1 100%;
+    padding: 8px 12px;
+  }
+
+  .att-session-card {
+    padding: 13px;
+  }
+
+  .att-student-table th,
+  .att-student-table td,
+  .att-teacher-table th,
+  .att-teacher-table td {
+    padding: 9px 7px;
+  }
+
+  .att-status-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+
+  .att-status-btn {
+    padding: 5px 6px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
 }
 
 .att-stat-card.tone-p .att-stat-value { color: #047857; }
@@ -2978,15 +2977,7 @@ svg {
       <nav class="sidebar-nav" id="sidebarNav"></nav>
 
       <div class="sidebar-footer">
-        <button type="button" class="role-toggle-btn" id="sidebarRoleBtn"></button>
-        <div class="sidebar-tools" id="sidebarAdminTools" hidden>
-          <button type="button" class="btn btn-ghost btn-sm w-full" id="btnExportAllBackup">
-            Sao lưu toàn bộ JSON
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm w-full text-danger" id="btnResetDemoData">
-            Khôi phục dữ liệu gốc
-          </button>
-        </div>
+        <div class="sidebar-meta-note">Lớp hành chính: CH32BQLKT.N1</div>
       </div>
     </aside>
 
@@ -2998,7 +2989,7 @@ svg {
           <div class="mobile-brand">
             <span class="brand-emblem brand-emblem-sm">TMU</span>
             <div>
-              <div class="mobile-brand-title">Lớp N1 - QLKT 32B</div>
+              <div class="mobile-brand-title">Lớp N1 • QLKT 32B</div>
               <div class="mobile-brand-sub" id="mobilePageTitle">Tổng quan</div>
             </div>
           </div>
@@ -3009,9 +3000,8 @@ svg {
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="sync-pill" id="topbarSyncBadge" hidden title="Bấm để đồng bộ dữ liệu mới nhất"></button>
-          <div class="role-status-badge" id="topbarRoleBadge"></div>
-          <button type="button" class="btn btn-outline btn-sm mobile-role-btn" id="topbarRoleBtn"></button>
+          <button type="button" class="sync-pill" id="topbarSyncBadge" hidden title="Bấm để làm mới dữ liệu"></button>
+          <button type="button" class="btn btn-outline btn-sm topbar-auth-btn" id="topbarRoleBtn"></button>
         </div>
       </header>
 
@@ -3020,11 +3010,11 @@ svg {
         <div class="admin-banner-inner">
           <div class="admin-banner-text">
             <span class="admin-dot"></span>
-            <strong>Chế độ Ban Cán Sự:</strong> Có quyền thêm, chỉnh sửa, xóa thông báo, thời khóa biểu, tài liệu, danh bạ và sự kiện.
+            <strong>Giảng viên / Ban Cán Sự</strong>
           </div>
           <div class="admin-banner-actions">
-            <button type="button" class="btn btn-xs btn-amber-outline" id="btnAdminSettings">Đổi PIN / Sao lưu</button>
-            <button type="button" class="btn btn-xs btn-amber-solid" id="btnExitAdmin">Thoát Admin</button>
+            <button type="button" class="btn btn-xs btn-amber-outline" id="btnAdminSettings">Cài đặt</button>
+            <button type="button" class="btn btn-xs btn-amber-solid" id="btnExitAdmin">Thoát</button>
           </div>
         </div>
       </div>
@@ -3759,7 +3749,7 @@ class PortalStore {
         }
       });
     }
-    if (Array.isArray(merged.courses) && String(merged.meta.dataVersion || '') < '2026-12-05-v9') {
+    if (Array.isArray(merged.courses)) {
       const nckh = merged.courses.find((c) => c.id === 'crs-nckh0218' || c.code === 'NCKH0218');
       if (nckh) {
         nckh.schedule = 'Thứ 5 Ca 3 (18:00–20:30 Online) & Thứ 7 Ca 1 (08:00–10:30 V702)';
@@ -3771,6 +3761,17 @@ class PortalStore {
           });
         }
       }
+    }
+    // Keep pinned announcements synced with updated 45-student roster & hours
+    if (Array.isArray(merged.announcements) && Array.isArray(seedData.announcements)) {
+      const seedAnnById = new Map(seedData.announcements.map((a) => [a.id, a]));
+      merged.announcements.forEach((a) => {
+        if (!a || !seedAnnById.has(a.id)) return;
+        const txt = String(a.content || '');
+        if (txt.includes('Lê Thảo My') || txt.includes('/46') || txt.includes('Ca 1 từ 07:30')) {
+          a.content = seedAnnById.get(a.id).content;
+        }
+      });
     }
     // Non-destructively merge seeded Buổi 1 attendance records if not already present on Cloud
     if (seedData.classAttendance && typeof seedData.classAttendance === 'object') {
@@ -3945,7 +3946,7 @@ class PortalStore {
   }
 
   _getAdminPin() {
-    return sessionStorage.getItem(STORAGE_KEY_ADMIN_PIN) || this.data?.meta?.adminPin || '322026';
+    return sessionStorage.getItem(STORAGE_KEY_ADMIN_PIN) || this.data?.meta?.adminPin || '2026';
   }
 
   _readJSON(key) {
@@ -4332,8 +4333,8 @@ class PortalStore {
 
   loginAdmin(pin) {
     const cleanPin = String(pin).trim();
-    const expected = String(this.data?.meta?.adminPin || '322026').trim();
-    if (cleanPin === expected) {
+    const expected = String(this.data?.meta?.adminPin || '2026').trim();
+    if (cleanPin && cleanPin === expected) {
       this.isAdmin = true;
       sessionStorage.setItem(STORAGE_KEY_ADMIN, 'true');
       sessionStorage.setItem(STORAGE_KEY_ADMIN_PIN, cleanPin);
@@ -4430,7 +4431,7 @@ const DAY_NAMES_VN = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5'
 const DAY_SHORT_VN = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
 const SHIFT_META = {
-  1: { label: 'Ca 1', time: '07:30 – 11:30' },
+  1: { label: 'Ca 1', time: '08:00 – 10:30' },
   2: { label: 'Ca 2', time: '13:30 – 17:30' },
   3: { label: 'Ca 3', time: '18:00 – 20:30' }
 };
@@ -4623,7 +4624,7 @@ function renderTimetableHub(courses, isAdmin) {
         </span>
       </div>
       <div class="text-muted" style="font-size:0.78rem;">
-        Ca 1: <strong>07:30</strong> · Ca 2: <strong>13:30</strong> · Ca 3 (Online): <strong>18:00</strong> · 1 tiết = 50 phút
+        Ca 1: <strong>08:00–10:30</strong> · Ca 2: <strong>13:30–17:30</strong> · Ca 3 (Online): <strong>18:00–20:30</strong>
       </div>
     </div>
   `;
@@ -6246,11 +6247,8 @@ function openDocumentForm(existing, courses, onSaved) {
 
 
 
-// SHA-256 hash of Teacher attendance password "kinhtehoc2026" (salted with TMU_SALT_2026::)
-const ATT_TEACHER_PIN_HASH = '6b9a351bee9ba892c17af9834080e86a6a21244490a439f633f6e8e8603d2837';
-const ATT_SESSION_TEACHER_KEY = 'tmu_n1_32b_att_teacher_auth_v1';
-const ATT_SESSION_TEACHER_PIN_KEY = 'tmu_n1_32b_att_teacher_pin_v1';
-const ATT_DURATION_MS = 20 * 60 * 1000; // 20 phút kể từ lúc Giáo viên bấm nút mở
+const ATT_CLOUD_SIG_SEED = 'TMU_N1_ATT_SIG::N1_32B_UNIFIED_2026';
+const ATT_DURATION_MS = 20 * 60 * 1000; // 20 phút kể từ lúc Giảng viên / BCS bấm nút mở
 const ATT_MQTT_PREFIX = 'tmu_sdh_n1_32b_class_att_v1';
 const ATT_MQTT_BROKERS = [
   'wss://broker.emqx.io:8084/mqtt',
@@ -6265,8 +6263,6 @@ const attState = {
   tab: 1, // 1..N or 'SUMMARY'
   search: '',
   statusFilter: 'ALL',
-  teacherAuth: sessionStorage.getItem(ATT_SESSION_TEACHER_KEY) === ATT_TEACHER_PIN_HASH,
-  teacherPin: sessionStorage.getItem(ATT_SESSION_TEACHER_PIN_KEY) || '',
   syncedSheetCourses: new Set(),
   mqttClients: [],
   mqttConnectedCount: 0,
@@ -6348,22 +6344,16 @@ function attSha256(ascii) {
   return result;
 }
 
-function attHashPassword(raw) {
-  return attSha256(unescape(encodeURIComponent('TMU_SALT_2026::' + String(raw || '').trim())));
-}
-
 function attGetCloudSig() {
-  return attSha256('TMU_N1_ATT_SIG::' + ATT_TEACHER_PIN_HASH).slice(0, 24);
+  return attSha256(ATT_CLOUD_SIG_SEED).slice(0, 24);
 }
 
 function attHasTeacherPrivilege() {
-  return Boolean(store.isAdmin || attState.teacherAuth);
+  return Boolean(store.isAdmin);
 }
 
 function attGetActiveTeacherPin() {
-  if (attState.teacherPin) return attState.teacherPin;
-  if (store.isAdmin) return store._getAdminPin();
-  return '';
+  return store.isAdmin ? store._getAdminPin() : '';
 }
 
 function attGetDeviceLabel() {
@@ -6819,60 +6809,6 @@ function attEnsureClockLoop() {
   }, 1000);
 }
 
-function attOpenTeacherLoginModal(container) {
-  openModal({
-    title: 'Đăng nhập Giáo viên (Điểm danh)',
-    bodyHtml: `
-      <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:12px;">
-        Dành cho <strong>Giảng viên</strong> hoặc <strong>Ban Cán Sự</strong> để chủ động mở cổng điểm danh 20 phút, đánh dấu Muộn / Phép / Vắng và xuất báo cáo Excel.
-      </p>
-      <form id="attTeacherPinForm" class="form-grid">
-        <div class="form-field">
-          <label class="form-label" for="attTeacherPinInput">Mật khẩu Giáo viên hoặc PIN Ban Cán Sự</label>
-          <input class="input" id="attTeacherPinInput" type="password" autocomplete="off" required placeholder="Nhập mật khẩu..." />
-        </div>
-        <p style="font-size:0.78rem;color:var(--text-muted);">
-          Sau khi đăng nhập, cổng điểm danh chưa tự đếm ngược — bạn chỉ cần bấm nút <strong>"Bắt đầu điểm danh 20p"</strong> đúng thời điểm mong muốn.
-        </p>
-        <div id="attTeacherPinErr" class="text-danger" style="font-size:0.82rem;" hidden>Mật khẩu không chính xác!</div>
-      </form>
-    `,
-    footerHtml: `
-      <button type="button" class="btn btn-outline" id="btnCancelAttPin">Đóng</button>
-      <button type="submit" form="attTeacherPinForm" class="btn btn-primary">${ICONS.lock} Đăng nhập</button>
-    `,
-    onOpen: (body, footer) => {
-      const inp = body.querySelector('#attTeacherPinInput');
-      const err = body.querySelector('#attTeacherPinErr');
-      setTimeout(() => inp?.focus(), 60);
-      footer.querySelector('#btnCancelAttPin')?.addEventListener('click', closeModal);
-      body.querySelector('#attTeacherPinForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const raw = String(inp.value || '').trim();
-        const hash = attHashPassword(raw);
-        if (hash === ATT_TEACHER_PIN_HASH) {
-          attState.teacherAuth = true;
-          attState.teacherPin = raw;
-          sessionStorage.setItem(ATT_SESSION_TEACHER_KEY, ATT_TEACHER_PIN_HASH);
-          sessionStorage.setItem(ATT_SESSION_TEACHER_PIN_KEY, raw);
-          closeModal();
-          showToast('Đã đăng nhập Tài khoản Giáo viên! Bấm "Bắt đầu điểm danh 20p" khi bạn muốn mở cổng.', 'success');
-          renderAttendance(container);
-          return;
-        }
-        if (store.loginAdmin(raw)) {
-          closeModal();
-          showToast('Đã đăng nhập Ban Cán Sự (toàn quyền Điểm danh & Cổng thông tin)!', 'success');
-          renderAttendance(container);
-          return;
-        }
-        err.hidden = false;
-        inp.select();
-      });
-    }
-  });
-}
-
 function attStart20MinWindow(course, sessionIdx, container) {
   const nowTs = Date.now();
   const openUntil = nowTs + ATT_DURATION_MS;
@@ -7194,32 +7130,22 @@ function renderAttendance(container) {
     })
     .join('');
 
-  // Teacher Action Buttons + Google Sheet Link
+  // Teacher Action Buttons + Google Sheet Link (single unified auth lives in Topbar)
   const sheetButtonsHtml = `
     ${course.attendanceSheetUrl ? `<a href="${escapeHtml(course.attendanceSheetUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="color:var(--success-600);border-color:#6ee7b7;">${ICONS.external} Google Sheet</a>` : ''}
-    ${course.attendanceSyncUrl ? `<button type="button" class="btn btn-soft btn-sm" id="btnAttSyncSheet" title="Tải dữ liệu checkbox mới nhất từ Google Sheet">${ICONS.check} Đồng bộ Sheet</button>` : ''}
   `;
 
   const teacherControlsHtml = isTeacher
     ? `
       <div class="flex items-center gap-2 flex-wrap">
-        ${!isSummary && currentSession ? (
-          winStatus.inWindow
-            ? `<button type="button" class="btn btn-danger btn-sm" id="btnAttToggleWindow">${ICONS.clock} Đóng / Đặt lại 20p (Buổi ${currentSession.index})</button>`
-            : `<button type="button" class="btn btn-gold btn-sm" id="btnAttToggleWindow">${ICONS.play} Bắt đầu điểm danh 20p (Buổi ${currentSession.index})</button>`
-        ) : ''}
         ${!isSummary && currentSession ? `<button type="button" class="btn btn-zalo btn-sm" id="btnAttZaloReport">${ICONS.copy} Báo cáo Zalo</button>` : ''}
-        <button type="button" class="btn btn-primary btn-sm" id="btnAttExportExcel">${ICONS.download} Xuất Excel ĐHTM</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAttExportExcel">${ICONS.download} Xuất Excel</button>
         ${sheetButtonsHtml}
-        ${!store.isAdmin ? `<button type="button" class="btn btn-outline btn-sm" id="btnAttTeacherLogout">Thoát GV</button>` : ''}
       </div>
     `
-    : `
-      <div class="flex items-center gap-2 flex-wrap">
-        ${sheetButtonsHtml}
-        <button type="button" class="btn btn-soft btn-sm" id="btnAttTeacherLogin">${ICONS.lock} Đăng nhập Giáo viên</button>
-      </div>
-    `;
+    : (course.attendanceSheetUrl
+        ? `<div class="flex items-center gap-2 flex-wrap">${sheetButtonsHtml}</div>`
+        : '');
 
   // Session Tabs
   const sessionTabsHtml =
@@ -7262,16 +7188,21 @@ function renderAttendance(container) {
     }
   }
 
-  // Banner class & inline action button
+  // Banner class & inline action button (single unmistakable Start / Stop trigger)
   let bannerClass = 'is-closed';
   let bannerActionHtml = '';
   if (winStatus) {
     if (winStatus.state === 'TEACHER_OPEN') {
       bannerClass = 'is-open';
-      bannerActionHtml = `<button type="button" class="btn btn-danger btn-xs" id="btnAttStopInline">Đóng ngay</button>`;
+      bannerActionHtml = `
+        <div class="flex items-center gap-1 flex-wrap">
+          <button type="button" class="btn btn-outline btn-xs" id="btnAttReset20Inline" title="Gia hạn đủ 20 phút mới">+20p</button>
+          <button type="button" class="btn btn-danger btn-xs" id="btnAttStopInline">Đóng cổng</button>
+        </div>
+      `;
     } else if (winStatus.state === 'TEACHER_IDLE') {
       bannerClass = 'is-teacher-idle';
-      bannerActionHtml = `<button type="button" class="btn btn-primary btn-xs" id="btnAttStartInline">${ICONS.play} Bắt đầu 20 phút</button>`;
+      bannerActionHtml = `<button type="button" class="btn btn-gold btn-sm" id="btnAttStartInline">${ICONS.play} Bắt đầu điểm danh 20p</button>`;
     } else if (winStatus.state === 'STUDENT_OPEN') {
       bannerClass = 'is-open';
     }
@@ -7383,17 +7314,11 @@ function renderAttendance(container) {
       ` : ''}
     </div>
 
-    <div class="att-tip-bar">
-      <strong>Quy định điểm danh môn ${escapeHtml(course.name)} (${escapeHtml(course.classCode || course.code)}):</strong>
-      Giờ học Tối <strong>18:00–20:30</strong> &amp; Sáng <strong>08:00–10:30</strong>. Cổng tự điểm danh mở <strong>20 phút</strong> khi Giáo viên bấm kích hoạt (mỗi thiết bị chỉ điểm danh 01 người).
-      ${dupSet.size ? `Lưu ý các học viên trùng họ tên (<em>Trần Quang Minh</em>) kiểm tra đúng <strong>STT, Mã HV &amp; Ngày sinh</strong> trước khi xác nhận.` : ''}
-    </div>
-
     <div class="card">
       <div class="table-wrap">
         ${isSummary
           ? renderAttSummaryTable(course, sessions, filteredStudents)
-          : renderAttSessionTable(course, currentSession, currentSessData, filteredStudents, isTeacher, winStatus)
+          : renderAttSessionTable(course, currentSession, currentSessData, filteredStudents, isTeacher, winStatus, dupSet)
         }
       </div>
     </div>
@@ -7402,19 +7327,19 @@ function renderAttendance(container) {
   bindAttendanceHandlers(container, course, sessions, currentSession, sortedStudents, filteredStudents, isTeacher);
 }
 
-function renderAttSessionTable(course, session, sessData, students, isTeacher, winStatus) {
+function renderAttSessionTable(course, session, sessData, students, isTeacher, winStatus, dupSet = new Set()) {
   const isLocked = !winStatus?.canMark;
   const lockKey = `TMU_N1_ATT_LOCK_${course.id}_B${session.index}`;
   const myCheckedMhv = localStorage.getItem(lockKey) || sessionStorage.getItem(lockKey) || '';
 
   if (!isTeacher) {
     return `
-      <table class="data-table">
+      <table class="data-table att-student-table">
         <thead>
           <tr>
-            <th style="width:56px;text-align:center;">STT</th>
-            <th>Họ và tên • Mã HV • Ngày sinh</th>
-            <th style="width:160px;text-align:right;">Điểm danh Buổi ${session.index}</th>
+            <th style="width:48px;text-align:center;">STT</th>
+            <th>Họ và tên • Mã HV</th>
+            <th style="width:126px;text-align:right;">Buổi ${session.index}</th>
           </tr>
         </thead>
         <tbody>
@@ -7425,32 +7350,34 @@ function renderAttSessionTable(course, session, sessData, students, isTeacher, w
                   const rec = sessData.records?.[st.mhv] || { status: '', note: '' };
                   const status = rec.status || '';
                   const isMe = myCheckedMhv && myCheckedMhv === st.mhv;
+                  const isDup = dupSet.has(normalizeText(st.hoTen));
                   let cellHtml = '';
                   if (status === 'P') {
-                    cellHtml = `<span class="badge badge-success">✓ Đã có mặt</span>`;
+                    cellHtml = `<span class="badge badge-success">✓ Có mặt</span>`;
                   } else if (status === 'L') {
-                    cellHtml = `<span class="badge badge-gold">⏱ Đi muộn</span>`;
+                    cellHtml = `<span class="badge badge-gold">⏱ Muộn</span>`;
                   } else if (status === 'E') {
-                    cellHtml = `<span class="badge badge-info">✉ Có phép</span>`;
+                    cellHtml = `<span class="badge badge-info">✉ Phép</span>`;
                   } else if (status === 'A') {
-                    cellHtml = `<span class="badge badge-danger">✕ Vắng K.Phép</span>`;
+                    cellHtml = `<span class="badge badge-danger">✕ K.Phép</span>`;
                   } else if (!isLocked) {
-                    cellHtml = `<button type="button" class="btn btn-primary btn-xs" data-att-self="${escapeHtml(st.mhv)}">👋 Điểm danh</button>`;
+                    cellHtml = `<button type="button" class="btn btn-primary btn-xs" data-att-self="${escapeHtml(st.mhv)}">Điểm danh</button>`;
                   } else {
-                    cellHtml = `<span class="badge badge-neutral">Chưa điểm danh</span>`;
+                    cellHtml = `<span class="badge badge-neutral">Chưa ĐD</span>`;
                   }
 
                   return `
                     <tr style="${isMe ? 'background:#ecfdf5;' : ''}">
                       <td style="text-align:center;"><span class="att-stt-badge ${status === 'P' ? 'is-present' : ''}">${st.attStt}</span></td>
                       <td>
-                        <div style="font-weight:700;color:var(--navy-900);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <div style="font-weight:700;color:var(--navy-900);display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                           <span>${escapeHtml(st.hoTen)}</span>
-                          ${isMe ? `<span class="badge badge-success" style="font-size:0.65rem;">Bạn</span>` : ''}
+                          ${isDup ? `<span class="badge badge-gold" style="font-size:0.64rem;padding:1px 6px;">Trùng tên</span>` : ''}
+                          ${isMe ? `<span class="badge badge-success" style="font-size:0.64rem;padding:1px 6px;">Bạn</span>` : ''}
                         </div>
-                        <div style="font-size:0.76rem;color:var(--text-muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:2px;">
+                        <div style="font-size:0.74rem;color:var(--text-muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
                           <span style="font-family:monospace;color:var(--navy-700);font-weight:600;">${escapeHtml(st.mhv)}</span>
-                          <span>🎂 ${escapeHtml(formatDateVN(st.ngaySinh))}</span>
+                          <span>${escapeHtml(formatDateVN(st.ngaySinh))}</span>
                           ${rec.note ? `<span style="color:var(--warning-600);">• ${escapeHtml(rec.note)}</span>` : ''}
                         </div>
                       </td>
@@ -7466,14 +7393,14 @@ function renderAttSessionTable(course, session, sessData, students, isTeacher, w
   }
 
   return `
-    <table class="data-table">
+    <table class="data-table att-teacher-table">
       <thead>
         <tr>
-          <th style="width:52px;text-align:center;">STT</th>
-          <th style="min-width:190px;">Họ và tên • Mã HV</th>
-          <th style="width:105px;">Ngày sinh</th>
-          <th style="text-align:center;min-width:300px;">Điểm danh Buổi ${session.index}</th>
-          <th style="min-width:170px;">Ghi chú Buổi ${session.index}</th>
+          <th style="width:46px;text-align:center;">STT</th>
+          <th style="min-width:170px;">Họ và tên • Mã HV</th>
+          <th class="hide-sm" style="width:98px;">Ngày sinh</th>
+          <th style="text-align:center;min-width:260px;">Điểm danh Buổi ${session.index}</th>
+          <th class="hide-sm" style="min-width:160px;">Ghi chú</th>
         </tr>
       </thead>
       <tbody>
@@ -7483,25 +7410,31 @@ function renderAttSessionTable(course, session, sessData, students, isTeacher, w
               .map((st) => {
                 const rec = sessData.records?.[st.mhv] || { status: '', note: '' };
                 const status = rec.status || '';
+                const isDup = dupSet.has(normalizeText(st.hoTen));
                 return `
                   <tr style="${status === 'A' ? 'background:#fef2f2;' : ''}">
                     <td style="text-align:center;font-family:monospace;font-weight:700;color:var(--text-muted);">${st.attStt}</td>
                     <td>
-                      <div style="font-weight:700;color:var(--navy-900);">${escapeHtml(st.hoTen)}</div>
-                      <div style="font-size:0.74rem;font-family:monospace;color:var(--text-muted);">${escapeHtml(st.mhv)}</div>
+                      <div style="font-weight:700;color:var(--navy-900);display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                        <span>${escapeHtml(st.hoTen)}</span>
+                        ${isDup ? `<span class="badge badge-gold" style="font-size:0.64rem;padding:1px 6px;">Trùng tên</span>` : ''}
+                      </div>
+                      <div style="font-size:0.74rem;font-family:monospace;color:var(--text-muted);">
+                        ${escapeHtml(st.mhv)} <span class="show-sm-inline">• ${escapeHtml(formatDateVN(st.ngaySinh))}</span>
+                      </div>
                     </td>
-                    <td style="font-family:monospace;font-size:0.8rem;">${escapeHtml(formatDateVN(st.ngaySinh))}</td>
+                    <td class="hide-sm" style="font-family:monospace;font-size:0.8rem;">${escapeHtml(formatDateVN(st.ngaySinh))}</td>
                     <td style="text-align:center;">
                       <div class="att-status-group">
                         <button type="button" class="att-status-btn ${status === 'P' ? 'active-P' : ''}" data-att-mark="${escapeHtml(st.mhv)}|P">${status === 'P' ? '✓ Có mặt' : 'Có mặt'}</button>
-                        <button type="button" class="att-status-btn ${status === 'L' ? 'active-L' : ''}" data-att-mark="${escapeHtml(st.mhv)}|L">Đi muộn</button>
-                        <button type="button" class="att-status-btn ${status === 'E' ? 'active-E' : ''}" data-att-mark="${escapeHtml(st.mhv)}|E">Có phép</button>
+                        <button type="button" class="att-status-btn ${status === 'L' ? 'active-L' : ''}" data-att-mark="${escapeHtml(st.mhv)}|L">Muộn</button>
+                        <button type="button" class="att-status-btn ${status === 'E' ? 'active-E' : ''}" data-att-mark="${escapeHtml(st.mhv)}|E">Phép</button>
                         <button type="button" class="att-status-btn ${status === 'A' ? 'active-A' : ''}" data-att-mark="${escapeHtml(st.mhv)}|A">K.Phép</button>
                       </div>
-                      ${rec.auditInfo && status ? `<div style="font-size:0.68rem;color:var(--text-muted);margin-top:3px;font-family:monospace;">🕒 ${escapeHtml(rec.auditInfo)}</div>` : ''}
+                      ${rec.auditInfo && status ? `<div style="font-size:0.66rem;color:var(--text-muted);margin-top:3px;font-family:monospace;">${escapeHtml(rec.auditInfo)}</div>` : ''}
                     </td>
-                    <td>
-                      <input type="text" class="input" data-att-note="${escapeHtml(st.mhv)}" value="${escapeHtml(rec.note || '')}" placeholder="Ghi chú buổi ${session.index}..." style="min-height:32px;padding:4px 8px;font-size:0.8rem;" />
+                    <td class="hide-sm">
+                      <input type="text" class="input" data-att-note="${escapeHtml(st.mhv)}" value="${escapeHtml(rec.note || '')}" placeholder="Ghi chú..." style="min-height:32px;padding:4px 8px;font-size:0.8rem;" />
                     </td>
                   </tr>
                 `;
@@ -7643,48 +7576,11 @@ function bindAttendanceHandlers(container, course, sessions, currentSession, sor
     }
   });
 
-  // Teacher login / logout
-  container.querySelector('#btnAttTeacherLogin')?.addEventListener('click', () => {
-    attOpenTeacherLoginModal(container);
-  });
-
-  container.querySelector('#btnAttTeacherLogout')?.addEventListener('click', () => {
-    attState.teacherAuth = false;
-    attState.teacherPin = '';
-    sessionStorage.removeItem(ATT_SESSION_TEACHER_KEY);
-    sessionStorage.removeItem(ATT_SESSION_TEACHER_PIN_KEY);
-    showToast('Đã chuyển về chế độ Học viên.', 'info');
-    renderAttendance(container);
-  });
-
-  // Sync live checkboxes from Google Sheet
-  container.querySelector('#btnAttSyncSheet')?.addEventListener('click', async () => {
-    showToast('Đang đồng bộ checkbox từ Google Sheet...', 'info');
-    const res = await store.syncCourseSheetAttendance(course.id);
-    if (res && res.ok) {
-      showToast('Đã đồng bộ đầy đủ 8 buổi từ Google Sheet 1NCKH32B1!', 'success');
-      renderAttendance(container);
-    } else {
-      showToast('Không thể kết nối Google Sheet. Vui lòng thử lại sau!', 'error');
-    }
-  });
-
-  // Toggle 20-minute window
-  const handleToggleWindow = () => {
-    if (!currentSession) return;
-    const win = attGetWindowStatus(course.id, currentSession.index);
-    if (win.inWindow) {
-      if (confirm(`Đang mở điểm danh Buổi ${currentSession.index}.\n- Nhấn OK để ĐÓNG điểm danh ngay.\n- Nhấn Hủy để đặt lại đủ 20 phút mới.`)) {
-        attStopWindow(course, currentSession.index, container);
-      } else {
-        attStart20MinWindow(course, currentSession.index, container);
-      }
-    } else {
-      attStart20MinWindow(course, currentSession.index, container);
-    }
-  };
-  container.querySelector('#btnAttToggleWindow')?.addEventListener('click', handleToggleWindow);
+  // Start / Reset / Stop 20-minute attendance window
   container.querySelector('#btnAttStartInline')?.addEventListener('click', () => {
+    if (currentSession) attStart20MinWindow(course, currentSession.index, container);
+  });
+  container.querySelector('#btnAttReset20Inline')?.addEventListener('click', () => {
     if (currentSession) attStart20MinWindow(course, currentSession.index, container);
   });
   container.querySelector('#btnAttStopInline')?.addEventListener('click', () => {
@@ -8105,9 +8001,6 @@ function renderReminderSessionItem(item, isToday) {
           <a class="btn btn-teams btn-xs" href="${escapeHtml(normalizeUrl(c.teamsUrl))}" target="_blank" rel="noopener">
             ${ICONS.external} Vào lớp MS Teams
           </a>
-          <button type="button" class="btn btn-outline btn-xs" data-dash-copy-teams="${escapeHtml(c.id)}">
-            ${ICONS.copy} Copy link Teams
-          </button>
         ` : ''}
         <button type="button" class="btn btn-soft btn-xs" data-nav="academics" data-acad-open="documents">
           ${ICONS.folder} Mở tài liệu môn
@@ -8677,10 +8570,9 @@ function renderDirectory(container) {
             </button>
           </div>
 
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportCSV">${ICONS.download} CSV</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnExportJSON">${ICONS.download} JSON</button>
           ${isAdmin ? `
-            <button type="button" class="btn btn-zalo btn-sm" id="btnCopyCalloutZalo">${ICONS.copy} Mời cập nhật (Zalo)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnExportCSV">${ICONS.download} Xuất CSV</button>
+            <button type="button" class="btn btn-zalo btn-sm" id="btnCopyCalloutZalo">${ICONS.copy} Mời cập nhật</button>
             <button type="button" class="btn btn-soft btn-sm" id="btnImportData">${ICONS.upload} Import</button>
             <button type="button" class="btn btn-primary btn-sm" id="btnAddStudent">${ICONS.plus} Thêm HV</button>
           ` : ''}
@@ -9685,13 +9577,13 @@ function renderInlineChecklist(evt, students, stats) {
       </div>
 
       <div class="table-wrap" data-checklist-scroll="${escapeHtml(evt.id)}" style="max-height:460px;overflow-y:auto;">
-        <table class="data-table" style="min-width:540px;">
+        <table class="data-table evt-rsvp-table">
           <thead>
             <tr>
-              <th style="width:54px;">STT</th>
+              <th style="width:46px;text-align:center;">STT</th>
               <th>Họ và tên</th>
-              <th style="width:84px;">Thế hệ</th>
-              <th style="width:230px;">Xác nhận tham gia</th>
+              <th class="hide-sm" style="width:80px;">Thế hệ</th>
+              <th style="width:185px;text-align:right;">Xác nhận</th>
             </tr>
           </thead>
           <tbody>
@@ -9704,18 +9596,17 @@ function renderInlineChecklist(evt, students, stats) {
                 const isBusy = st === 'Bận';
                 return `
                   <tr style="${isPresent ? 'background:#f0fdf4;' : isBusy ? 'background:#fef2f2;' : ''}">
-                    <td>${s.stt}</td>
+                    <td style="text-align:center;">${s.stt}</td>
                     <td>
                       <strong style="color:var(--navy-900);">${escapeHtml(s.hoTen)}</strong>
-                      <div class="text-muted" style="font-size:0.75rem;">${escapeHtml(s.mhv)}</div>
+                      <div class="text-muted" style="font-size:0.74rem;">${escapeHtml(s.mhv)}</div>
                     </td>
-                    <td><span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span></td>
-                    <td>
-                      <div class="flex gap-2">
+                    <td class="hide-sm"><span class="badge ${getGenerationBadgeClass(gen)}">${gen}</span></td>
+                    <td style="text-align:right;">
+                      <div class="flex gap-1" style="justify-content:flex-end;">
                         <button
                           type="button"
                           class="btn btn-xs ${isPresent ? 'btn-success' : 'btn-outline'}"
-                          style="min-width:94px;"
                           data-tick-att="${escapeHtml(evt.id)}|${escapeHtml(s.mhv)}|Có mặt"
                         >
                           ${isPresent ? '✓ Có mặt' : 'Có mặt'}
@@ -9723,7 +9614,6 @@ function renderInlineChecklist(evt, students, stats) {
                         <button
                           type="button"
                           class="btn btn-xs ${isBusy ? 'btn-danger' : 'btn-outline'}"
-                          style="min-width:78px;"
                           data-tick-att="${escapeHtml(evt.id)}|${escapeHtml(s.mhv)}|Bận"
                         >
                           ${isBusy ? '✕ Bận' : 'Bận'}
@@ -9968,24 +9858,14 @@ function renderShell() {
     btn.addEventListener('click', () => navigate(btn.dataset.route));
   });
 
-  // Role Badges & Buttons
-  const roleBadge = document.getElementById('topbarRoleBadge');
-  roleBadge.className = `role-status-badge ${isAdmin ? 'admin' : 'member'}`;
-  roleBadge.innerHTML = isAdmin
-    ? `${ICONS.shield} <span>Ban Cán Sự</span>`
-    : `${ICONS.users} <span>Học viên</span>`;
-
-  const sidebarRoleBtn = document.getElementById('sidebarRoleBtn');
-  sidebarRoleBtn.className = `role-toggle-btn ${isAdmin ? 'is-admin' : ''}`;
-  sidebarRoleBtn.innerHTML = isAdmin
-    ? `${ICONS.shield} Thoát chế độ Ban Cán Sự`
-    : `${ICONS.lock} Đăng nhập Ban Cán Sự`;
-
+  // Single Unified Login Button (hidden when already logged in — Admin Banner provides Cài đặt & Thoát)
   const topbarRoleBtn = document.getElementById('topbarRoleBtn');
-  topbarRoleBtn.innerHTML = isAdmin ? 'Thoát Admin' : `${ICONS.lock} Ban Cán Sự`;
+  if (topbarRoleBtn) {
+    topbarRoleBtn.hidden = isAdmin;
+    topbarRoleBtn.innerHTML = `${ICONS.lock} <span class="topbar-auth-desktop">GV / Ban Cán Sự</span><span class="topbar-auth-mobile">Quản trị</span>`;
+  }
 
   document.getElementById('adminBanner').hidden = !isAdmin;
-  document.getElementById('sidebarAdminTools').hidden = !isAdmin;
   renderSyncBadge();
 }
 
@@ -10027,32 +9907,29 @@ function renderCurrentView() {
 function handleRoleToggle() {
   if (store.isAdmin) {
     store.logoutAdmin();
-    showToast('Đã chuyển về chế độ Học viên.', 'info');
+    showToast('Đã đăng xuất chế độ quản trị.', 'info');
     renderShell();
     renderCurrentView();
     return;
   }
 
   openModal({
-    title: 'Đăng nhập Ban Cán Sự',
+    title: 'Đăng nhập Giảng viên / Ban Cán Sự',
     bodyHtml: `
-      <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:14px;">
-        Dành cho <strong>Ban Cán Sự lớp</strong> để cập nhật thông báo, thời khóa biểu, tài liệu, danh bạ và sự kiện.
+      <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:14px;">
+        Dành riêng cho <strong>Giảng viên</strong> và <strong>Ban Cán Sự</strong> để mở điểm danh và quản lý thông tin lớp.
       </p>
-      <div class="card card-padded mb-3" style="background:var(--gold-50);border-color:#fcd34d;font-size:0.84rem;color:#78350f;">
-        <strong>Mã PIN mặc định:</strong> <code>${escapeHtml(store.data.meta.adminPin || '322026')}</code> (có thể đổi trong Cài đặt sau khi đăng nhập).
-      </div>
       <form id="pinForm" class="form-grid">
         <div class="form-field">
-          <label class="form-label" for="adminPinInput">Nhập mã PIN Ban Cán Sự</label>
-          <input class="input" id="adminPinInput" type="password" inputmode="numeric" autocomplete="off" required placeholder="Nhập mã PIN..." />
+          <label class="form-label" for="adminPinInput">Mật khẩu</label>
+          <input class="input" id="adminPinInput" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu..." />
         </div>
-        <div id="pinError" class="text-danger" style="font-size:0.84rem;" hidden>Mã PIN không chính xác, vui lòng kiểm tra lại!</div>
+        <div id="pinError" class="text-danger" style="font-size:0.84rem;" hidden>Mật khẩu không chính xác. Vui lòng thử lại!</div>
       </form>
     `,
     footerHtml: `
       <button type="button" class="btn btn-outline" id="btnCancelPin">Đóng</button>
-      <button type="submit" form="pinForm" class="btn btn-gold">${ICONS.lock} Mở khóa Ban Cán Sự</button>
+      <button type="submit" form="pinForm" class="btn btn-primary">${ICONS.lock} Đăng nhập</button>
     `,
     onOpen: (body, footer) => {
       const input = body.querySelector('#adminPinInput');
@@ -10063,7 +9940,7 @@ function handleRoleToggle() {
         e.preventDefault();
         if (store.loginAdmin(input.value)) {
           closeModal();
-          showToast('Đăng nhập Ban Cán Sự thành công!', 'success');
+          showToast('Đăng nhập thành công!', 'success');
           renderShell();
           renderCurrentView();
         } else {
@@ -10077,46 +9954,38 @@ function handleRoleToggle() {
 
 function openAdminSettingsModal() {
   openModal({
-    title: 'Cài đặt Ban Cán Sự & Sao lưu Dữ liệu',
+    title: 'Cài đặt Quản trị (GV / Ban Cán Sự)',
     bodyHtml: `
       <form id="pinChangeForm" class="form-grid mb-3">
         <div class="form-field">
-          <label class="form-label">Đổi mã PIN Ban Cán Sự (tối thiểu 4 ký tự)</label>
+          <label class="form-label">Đổi mật khẩu mới</label>
           <div class="flex gap-2">
-            <input class="input" name="newPin" minlength="4" required placeholder="Nhập mã PIN mới..." />
-            <button type="submit" class="btn btn-primary">Lưu PIN</button>
+            <input class="input" type="password" name="newPin" minlength="4" autocomplete="new-password" required placeholder="Nhập mật khẩu mới..." />
+            <button type="submit" class="btn btn-primary">Lưu</button>
           </div>
         </div>
       </form>
 
-      <div class="card card-padded mb-3" style="background:var(--navy-50);border-color:var(--navy-100);">
-        <div class="flex justify-between items-center flex-wrap gap-2 mb-1">
-          <strong style="font-size:0.92rem;color:var(--navy-900);">Đồng bộ trực tuyến (Google Cloud)</strong>
-          <span class="badge ${store.syncStatus === 'synced' ? 'badge-success' : 'badge-neutral'}">${store.syncUrl ? (store.syncStatus === 'synced' ? 'Đang kết nối' : 'Đang đồng bộ / Chờ mạng') : 'Chưa bật'}</span>
-        </div>
-        <p class="text-secondary mb-2" style="font-size:0.82rem;">
-          Mọi thay đổi của Ban Cán Sự và lượt chọn <strong>Có mặt / Bận</strong> của 45 học viên được tự động lưu đồng bộ lên Google Sheet lớp.
-        </p>
-        ${store.syncUrl ? `
+      ${store.syncUrl ? `
+        <div class="card card-padded mb-3" style="background:var(--navy-50);border-color:var(--navy-100);">
+          <div class="flex justify-between items-center flex-wrap gap-2 mb-2">
+            <strong style="font-size:0.92rem;color:var(--navy-900);">Đồng bộ dữ liệu trực tuyến</strong>
+            <span class="badge ${store.syncStatus === 'synced' ? 'badge-success' : 'badge-neutral'}">${store.syncStatus === 'synced' ? 'Đang kết nối' : 'Đang đồng bộ'}</span>
+          </div>
           <div class="flex gap-2 flex-wrap">
-            <button type="button" class="btn btn-primary btn-xs" id="btnForcePushCloud">Đẩy toàn bộ dữ liệu lên Cloud</button>
+            <button type="button" class="btn btn-primary btn-xs" id="btnForcePushCloud">Đẩy dữ liệu lên Cloud</button>
             <button type="button" class="btn btn-outline btn-xs" id="btnForcePullCloud">Tải lại từ Cloud</button>
           </div>
-        ` : ''}
-      </div>
+        </div>
+      ` : ''}
 
       <div class="card card-padded" style="background:var(--bg-subtle);">
-        <h4 style="font-size:0.95rem;color:var(--navy-900);margin-bottom:8px;">Quản lý & Đồng bộ file dữ liệu</h4>
-        <p class="text-secondary mb-2" style="font-size:0.84rem;">
-          Xuất toàn bộ dữ liệu hiện tại ra JSON để lưu trữ định kỳ hoặc cập nhật lên thư mục <code>data/</code> khi triển khai web.
-        </p>
+        <h4 style="font-size:0.92rem;color:var(--navy-900);margin-bottom:8px;">Sao lưu &amp; Phục hồi dữ liệu</h4>
         <div class="flex gap-2 flex-wrap mb-3">
-          <button type="button" class="btn btn-outline btn-sm" id="btnDlStudents">${ICONS.download} Tải students.json</button>
-          <button type="button" class="btn btn-outline btn-sm" id="btnDlPortal">${ICONS.download} Tải portal-data.json</button>
-          <button type="button" class="btn btn-ghost btn-sm text-danger" id="btnResetAll">Khôi phục dữ liệu gốc</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnDlBackup">${ICONS.download} Tải bản sao lưu (.json)</button>
         </div>
         <div class="form-field" style="padding-top:10px;border-top:1px solid var(--border-color);">
-          <label class="form-label" for="restoreBackupInput">Phục hồi từ file sao lưu toàn bộ (backup-lop-n1-qlkt32b.json)</label>
+          <label class="form-label" for="restoreBackupInput">Phục hồi từ file sao lưu</label>
           <input type="file" class="input" id="restoreBackupInput" accept=".json,application/json" />
         </div>
       </div>
@@ -10126,12 +9995,12 @@ function openAdminSettingsModal() {
       footer.querySelector('#btnCloseSet')?.addEventListener('click', closeModal);
       body.querySelector('#btnForcePushCloud')?.addEventListener('click', async () => {
         const ok = await store.pushAllToCloud();
-        showToast(ok ? 'Đã đồng bộ toàn bộ dữ liệu lớp lên Google Cloud!' : 'Lỗi đồng bộ lên Cloud. Kiểm tra lại mã PIN hoặc mạng.', ok ? 'success' : 'error');
+        showToast(ok ? 'Đã đồng bộ toàn bộ dữ liệu lên Cloud!' : 'Lỗi đồng bộ lên Cloud. Kiểm tra kết nối mạng.', ok ? 'success' : 'error');
       });
       body.querySelector('#btnForcePullCloud')?.addEventListener('click', async () => {
         await store.checkForUpdates(true);
         closeModal();
-        showToast('Đã tải bản dữ liệu mới nhất từ Google Cloud!', 'success');
+        showToast('Đã tải bản dữ liệu mới nhất!', 'success');
         renderShell();
         renderCurrentView();
       });
@@ -10139,25 +10008,16 @@ function openAdminSettingsModal() {
         e.preventDefault();
         const fd = new FormData(e.target);
         if (store.updateAdminPin(fd.get('newPin'))) {
-          showToast('Đã cập nhật mã PIN Ban Cán Sự mới!', 'success');
+          showToast('Đã đổi mật khẩu mới thành công!', 'success');
           e.target.reset();
         }
       });
-      body.querySelector('#btnDlStudents')?.addEventListener('click', () => {
-        downloadFile('students.json', JSON.stringify(store.students, null, 2));
-        showToast('Đã tải file students.json.', 'success');
-      });
-      body.querySelector('#btnDlPortal')?.addEventListener('click', () => {
-        downloadFile('portal-data.json', JSON.stringify(store.data, null, 2));
-        showToast('Đã tải file portal-data.json.', 'success');
-      });
-      body.querySelector('#btnResetAll')?.addEventListener('click', async () => {
-        if (!confirm('Khôi phục toàn bộ dữ liệu về bản gốc trên hệ thống? Các chỉnh sửa lưu cục bộ trên trình duyệt sẽ bị xóa.')) return;
-        await store.resetToSeed();
-        closeModal();
-        showToast('Đã khôi phục dữ liệu gốc.', 'info');
-        renderShell();
-        renderCurrentView();
+      body.querySelector('#btnDlBackup')?.addEventListener('click', () => {
+        downloadFile(
+          'backup-lop-n1-qlkt32b.json',
+          JSON.stringify({ students: store.students, portalData: store.data }, null, 2)
+        );
+        showToast('Đã tải file sao lưu dữ liệu lớp!', 'success');
       });
       body.querySelector('#restoreBackupInput')?.addEventListener('change', async (e) => {
         const f = e.target.files?.[0];
@@ -10180,7 +10040,6 @@ function openAdminSettingsModal() {
 async function bootstrap() {
   initModalEvents();
 
-  document.getElementById('sidebarRoleBtn')?.addEventListener('click', handleRoleToggle);
   document.getElementById('topbarRoleBtn')?.addEventListener('click', handleRoleToggle);
   document.getElementById('btnExitAdmin')?.addEventListener('click', handleRoleToggle);
   document.getElementById('btnAdminSettings')?.addEventListener('click', openAdminSettingsModal);
@@ -10204,22 +10063,6 @@ async function bootstrap() {
         renderCurrentView();
       }
     }
-  });
-
-  document.getElementById('btnExportAllBackup')?.addEventListener('click', () => {
-    downloadFile(
-      'backup-lop-n1-qlkt32b.json',
-      JSON.stringify({ students: store.students, portalData: store.data }, null, 2)
-    );
-    showToast('Đã tải bản sao lưu JSON toàn bộ hệ thống!', 'success');
-  });
-
-  document.getElementById('btnResetDemoData')?.addEventListener('click', async () => {
-    if (!confirm('Khôi phục dữ liệu gốc trên hệ thống?')) return;
-    await store.resetToSeed();
-    showToast('Đã khôi phục dữ liệu gốc.', 'info');
-    renderShell();
-    renderCurrentView();
   });
 
   window.addEventListener('hashchange', () => {
